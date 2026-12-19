@@ -6,7 +6,7 @@ Strategy
 - Angle pages (small business, outsourcing, onsite, sector) beat generic location pages.
 - Merge near duplicate pages and 301 the loser (owner approves). Healthcare page absorbed a medical page this way. One menu entry per topic.
 - Keep nav and footer consistent site wide every time a page is added.
-- Pace new pages (about 2 a week); do improvements to existing pages first. Wait for Search Console readings between waves.
+- Pace new pages by readiness and quality (Adroit used about 2 a week, which is a cautious default, not a rule); do improvements to existing pages first. Wait for Search Console readings between waves.
 - Rewrite titles of pages with impressions and no clicks first: cheapest gain.
 - Only claim what is confirmed: services, hours, partnerships, software supported. Do not say publicly what you do not offer; just never claim it. Leave long standing live claims alone unless the owner asks.
 - No prices on the site if the owner says so. No client names or stories without consent.

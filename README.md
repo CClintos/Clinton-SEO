@@ -1,9 +1,15 @@
-# clintons-ai-seo
+# clintons-ai-seo (v2): organic growth and lead generation
 
-A reusable Claude skill for running SEO and AI search (AEO/GEO) work on a small business website with free tools.
+A reusable Claude skill for running SEO, local (Google Maps) and AI search work for small and medium business websites, including non IT industries, with free tools first. The aim is qualified enquiries and customers, not just traffic.
 
-Install: copy this folder into your skills directory (or upload the zip), then ask Claude to "run the SEO playbook for <site>".
+Install: copy this folder into your skills directory (or upload the zip), then ask Claude to "run the SEO playbook for <site>" or name a mode, for example "seo quick-audit for <site>".
 
-Contents: SKILL.md (entry point), references/ (13 files: phases, Semrush trial playbook, audit triage and 404 redirects, AI visibility, copy and block quality, lessons), templates/ (profile, change log, decisions, page brief, FAQ and schema snippets, llms.txt, trial capture plan, AI prompt tracker, recheck calendar, block QA), scripts/ (copy, html structure, sitemap, redirect, IndexNow, backup helpers). Industry neutral.
+Contents
+- SKILL.md: entry point, modes, phases, non negotiables.
+- references/ (21 files): phases 0 to 7, trial playbook, audit triage, AI visibility, copy quality, lessons, plus v2 modules: commercial opportunity, CRO, lead tracking, advanced local, competitors, original content, rule corrections, campaign loop.
+- playbooks/industries/ and playbooks/platforms/: what to emphasise per industry, and per CMS.
+- templates/: profile, change log, decisions, briefs, registers, report, CRO review, competitor matrix.
+- scripts/: python 3 standard library only (crawl, links, Search Console opportunities, clusters, overlap, schema, conversion, diff, performance, decay, lead report, plus the publishing safety checks). Self test: `python3 tests/test_scripts.py`.
+- integrations/, sources/, examples/, CHANGELOG.md.
 
-Contains no client names, credentials or emails. Fill in the business profile per site.
+Contains no client names, credentials or personal lead data. Fill in the business profile per site.

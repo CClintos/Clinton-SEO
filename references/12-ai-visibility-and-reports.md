@@ -29,3 +29,11 @@ Template: templates/ai-visibility-tracker.csv.
 
 ## Local and country sources
 Cite official sources from the business's own country (regulator, government statistics, standards bodies). Label overseas data as overseas. Check consumer, marketing and privacy rules before surveys or outreach (consent, unsubscribe, sender identity, de-identify results, suppress small groups, say "respondents", minimum sample).
+
+## Fixed AI visibility benchmark (reproducible)
+Keep results comparable month to month. Record in templates/ai-visibility-tracker.csv with these fixed fields: date, platform and mode, location setting, logged in or out, exact prompt text, result (named yes or no, position in list), cited URLs, inaccurate facts about the client, and who else was named.
+- Run each prompt twice in the same session window; note if the answer changes on repeat. Differences by area and buyer scenario (home owner vs business) are worth testing for important prompts.
+- Source analysis: list the external sites cited. If a particular association, directory or publisher keeps getting cited for the client's category, find out whether the client can legitimately be included there (membership, listing, expert quote, case study). Never buy or fake mentions.
+- Accuracy: if an AI tool states wrong business information, fix the source it draws on (website, listings, profiles), then recheck.
+- Referral value: check GA4 for AI referrals and the "how did you hear about us" answers. Report whether AI visits produce enquiries, not just visits.
+- Google's guidance for AI search is the same foundations: useful content, accurate business information, normal ranking. Treat special AI only tricks as experimental (references/20).

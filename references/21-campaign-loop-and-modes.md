@@ -1,0 +1,41 @@
+# Ongoing campaign loop and operating modes
+
+## Adaptive loop (run monthly, light version weekly)
+1. Collect latest data: GSC export, GA4 or Clarity, lead register, GBP numbers, crawl (scripts/crawl_audit.py), AI visibility prompts (references/12).
+2. Find the biggest constraint on leads, in this order:
+| Symptom | Constraint | Action |
+|---|---|---|
+| Key pages not indexed | Technical | Fix crawl, indexing, canonical, sitemap (references/03, 11) |
+| Few impressions for valuable searches | Visibility | Better or new content, internal links, listings, local signals |
+| Impressions but few clicks | Result messaging | Rewrite titles and descriptions (scripts/gsc_opportunities.py) |
+| Clicks but few enquiries | Conversion | CRO (references/15), fix forms and tracking |
+| Enquiries but poor quality | Targeting | Qualify on page and form, adjust keywords and areas |
+| Good leads but few customers | Enquiry handling | Speed to respond, quote follow up (business side, tell the owner) |
+3. Prioritise by lead value (references/14), implement safely (06), verify, measure.
+4. Log in the change log. Update the decisions list.
+
+## Seasonality
+Check the previous year before declaring success or failure. December vs November can mislead for seasonal trades. Use scripts/content_decay.py on same period exports. Rule out tracking changes first.
+
+## Regression guard
+Before any template, plugin, theme or migration change run `scripts/seo_diff.py snap` on key pages, and `diff` after. Run `scripts/performance_check.py` on one page per template. For automated checks on a staging build, Lighthouse CI can be added by a developer; optional.
+
+## Operating modes
+Ask which the owner wants so the whole audit is not run every time.
+| Mode | Do |
+|---|---|
+| quick-audit | Crawl, GSC opportunities, conversion check, top 10 actions |
+| full-audit | references/03 plus 15, 17, 18 and scripts |
+| strategy | references/14, 18, industry playbook, roadmap |
+| local | references/17 |
+| keywords | scripts/keyword_cluster.py, references/14 |
+| content | references/19, templates/page-brief.md |
+| cro | references/15 |
+| tracking | references/16 |
+| ai-visibility | references/12, benchmark in that file |
+| publish | references/06 |
+| review | This file, loop above |
+| report | templates/client-monthly-report.md, scripts/lead_report.py |
+
+## Cadence
+Weekly 30 minutes (references/08). Monthly report to the client. Quarterly: re-read the industry playbook, re-check rules in references/20, re-run the commercial register.

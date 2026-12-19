@@ -1,0 +1,15 @@
+# Optional integrations
+
+The skill works with no connections (free standalone mode): CSV exports, the crawler, public data and browser checks. Connect these only when the owner authorises access, read only where possible.
+
+| Source | Standalone way | Connected way |
+|---|---|---|
+| Search Console | Performance export CSV into scripts/gsc_opportunities.py and content_decay.py | Search Console MCP or API (note query level data can be omitted) |
+| GA4 | Export of acquisition and key events | GA4 MCP or Data API (generate_lead, qualify_lead, close_convert_lead) |
+| Clarity | Recordings watched manually | Clarity MCP |
+| PageSpeed | scripts/performance_check.py (free API key optional) | CrUX API for field data |
+| Rankings, backlinks | Semrush or similar trial (references/10), free checkers | Provider API or MCP with owner approved budget |
+| Maps grid | Manual sample of 5 to 9 points | seo-maps style tool if approved |
+| CRM or leads | templates/lead-register.csv | CRM export into scripts/lead_report.py |
+
+Never store API keys, tokens or client data in this repository. Use environment variables (for example PSI_API_KEY) or the local MCP configuration.

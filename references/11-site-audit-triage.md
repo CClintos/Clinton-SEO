@@ -3,7 +3,7 @@
 Free audits (for example Ahrefs Webmaster Tools Site Audit on a verified site) list hundreds of rows. Most are noise. Triage them.
 
 ## Fix (real)
-- Title too long (over about 60 characters) or too short; meta description too long (over about 155) or missing. Keep og: and twitter: tags in step.
+- Title or description missing, duplicated or clearly truncated (over about 60 and 155 characters are display guidelines, low priority unless the message is cut off). Keep og: and twitter: tags in step.
 - Missing or duplicate H1, missing canonical, canonical mismatch.
 - Broken internal or external links (replace dead external links with the current official page).
 - Orphan pages or pages with one internal link: add links from hubs and related guides.

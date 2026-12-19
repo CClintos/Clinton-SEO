@@ -17,5 +17,14 @@
 - Free offer (exact wording approved):
 - Site stack, host, deploy method, CSP or cache notes:
 - Past incidents:
+- Industry playbook and platform playbook chosen (playbooks/):
+- Most profitable services / services to grow / enquiries not wanted:
+- Average job or customer value / enquiry to sale rate (labelled guess if unknown) / spare capacity:
+- Best customer types and areas worth serving:
+- Primary conversion action (call, booking, quote, consultation):
+- Lead outcome updates: who records qualified and won, how often:
+- Regulated advertising rules (health, legal, finance, building licences):
+- Storefront, service area or hybrid (Business Profile eligibility):
+- Seasonality (peak and quiet months):
 - Goal and date:
 - Baseline: GSC clicks / impressions, GA4 leads, calls, reviews, indexed pages

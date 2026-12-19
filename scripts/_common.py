@@ -1,0 +1,94 @@
+"""Shared helpers (standard library only)."""
+import csv, re, sys, urllib.request, urllib.parse, urllib.error
+from html.parser import HTMLParser
+
+UA = "ClintonSEO-audit/2.0 (+owner-authorised site audit)"
+
+def fetch(url, timeout=20):
+    """Return (status, final_url, headers, body_text). Never raises."""
+    req = urllib.request.Request(url, headers={"User-Agent": UA})
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            body = r.read(3_000_000).decode(r.headers.get_content_charset() or "utf-8", "ignore")
+            return r.status, r.geturl(), dict(r.headers), body
+    except urllib.error.HTTPError as e:
+        return e.code, url, dict(e.headers or {}), ""
+    except Exception:
+        return 0, url, {}, ""
+
+class Page(HTMLParser):
+    """Light HTML extractor: title, meta, h1, h2, canonical, links, images, forms, jsonld, text."""
+    def __init__(s):
+        super().__init__(convert_charrefs=True)
+        s.title = ""; s.meta = {}; s.h1 = []; s.h2 = []; s.canonical = ""
+        s.links = []; s.imgs = []; s.forms = []; s.jsonld = []; s.text = []
+        s._tag = None; s._buf = ""; s._skip = 0; s._a = None; s._form = None
+    def handle_starttag(s, t, a):
+        a = dict(a)
+        if t in ("script", "style", "noscript"):
+            s._skip += 1
+            if t == "script" and "ld+json" in (a.get("type") or ""):
+                s._tag = "ld"; s._buf = ""
+            return
+        if t == "meta":
+            k = (a.get("name") or a.get("property") or "").lower()
+            if k: s.meta[k] = a.get("content", "")
+        elif t == "link" and "canonical" in (a.get("rel") or "").lower():
+            s.canonical = a.get("href", "")
+        elif t in ("title", "h1", "h2"):
+            s._tag = t; s._buf = ""
+        elif t == "a":
+            s._a = {"href": a.get("href") or "", "text": ""}
+        elif t == "img":
+            s.imgs.append(a)
+        elif t == "form":
+            s._form = {"action": a.get("action") or "", "method": a.get("method") or "get", "fields": 0, "submit": False}
+            s.forms.append(s._form)
+        elif t in ("input", "select", "textarea") and s._form is not None:
+            ty = a.get("type") or "text"
+            if ty in ("submit", "button", "image"): s._form["submit"] = True
+            elif ty != "hidden": s._form["fields"] += 1
+        elif t == "button" and s._form is not None:
+            s._form["submit"] = True
+    def handle_endtag(s, t):
+        if t in ("script", "style", "noscript"):
+            s._skip = max(0, s._skip - 1)
+            if t == "script" and s._tag == "ld":
+                s.jsonld.append(s._buf); s._tag = None
+            return
+        if t == s._tag:
+            if t == "title": s.title = s._buf.strip()
+            elif t == "h1": s.h1.append(s._buf.strip())
+            elif t == "h2": s.h2.append(s._buf.strip())
+            s._tag = None
+        if t == "a" and s._a is not None:
+            s.links.append(s._a); s._a = None
+        if t == "form": s._form = None
+    def handle_data(s, d):
+        if s._tag in ("title", "h1", "h2", "ld"): s._buf += d
+        if s._skip: return
+        s.text.append(d)
+        if s._a is not None: s._a["text"] += d
+    def words(s): return re.findall(r"[A-Za-z0-9']+", " ".join(s.text))
+
+def parse(html):
+    p = Page(); p.feed(html); return p
+
+def read_csv(path):
+    with open(path, newline="", encoding="utf-8-sig") as f:
+        return list(csv.DictReader(f))
+
+def num(v, default=0.0):
+    try: return float(str(v).replace(",", "").replace("%", "").replace("$", "").strip())
+    except Exception: return default
+
+def pick(row, *names):
+    """Case-insensitive column pick."""
+    low = {k.lower().strip(): v for k, v in row.items() if k}
+    for n in names:
+        if n.lower() in low: return low[n.lower()]
+    return ""
+
+def norm_host(u):
+    h = urllib.parse.urlparse(u).netloc.lower()
+    return h[4:] if h.startswith("www.") else h

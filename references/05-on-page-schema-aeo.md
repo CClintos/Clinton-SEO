@@ -1,15 +1,15 @@
 # Phase 4: on page, schema and AI search
 
 ## Titles and descriptions
-- Title 50 to 60 characters, key phrase first, then a qualifier, then brand. Match what people actually type.
-- Description 140 to 155 characters, plain benefit and a call to action. Rewrite pages with impressions and no clicks first.
+- Title: accurate and specific, key phrase first, then a qualifier, then brand. About 50 to 60 characters avoids truncation but Google sets no fixed limit. Match what people actually type.
+- Description: accurate, plain benefit and a reason to click (about 140 to 155 characters displays fully; Google may rewrite it). Rewrite pages with impressions and no clicks first.
 - Keep body copy the owner wrote unless asked; tune titles first.
 
 ## Structure for answers (helps Google and AI tools)
 - Direct answer in the first paragraph or a short answer box.
 - Headings phrased as questions where natural.
-- FAQ of 5 to 8 real questions, answers 2 to 4 sentences. Visible FAQ must match FAQPage schema.
-- Named author and visible "published" and "reviewed" dates. Update the reviewed date only when you really reviewed.
+- FAQ only where it genuinely helps buyers (real questions, answers 2 to 4 sentences). If FAQPage schema is used it must match the visible text. FAQ rich results are limited mostly to authoritative government and health sites, so schema is optional.
+- Named author and visible dates where they add trust (expert, health, finance, legal, technical, dated content). Update the reviewed date only when you really reviewed.
 - Tables for criteria and comparisons; checklists; "what to ask" and "red flags" lists.
 - Facts consistent site wide (templates/faq-answer-bank.md keeps one approved answer per question).
 - Cite official sources for regulations and dates and recheck them on publishing day.
@@ -18,12 +18,12 @@
 - Homepage: LocalBusiness subtype (or Organization) with @id like https://example.com/#business, name, url, logo, address, telephone, areaServed, sameAs (real profiles), identifier (ABN or similar).
 - Service pages: Service with provider referencing the @id.
 - Guides: Article with headline, author, publisher, datePublished, dateModified.
-- FAQPage, BreadcrumbList (canonical equals last breadcrumb).
+- BreadcrumbList (canonical equals last breadcrumb). FAQPage optional and low priority.
 - Do not mark up what is not visible. No fake review or rating schema. Parse and test every block.
 Snippets: templates/jsonld-snippets.html.
 
 ## llms.txt
-Optional plain file at /llms.txt: business summary, services, areas, key pages with one line each, contact. Google says no special file is needed; it is cheap and some tools read it. Update when pages go live. Template: templates/llms.txt.
+Optional and experimental. Google says it does not use llms.txt for Search or its AI features; some third party tools may read it. Low priority, no promised benefit. Content: business summary, services, areas, key pages with one line each, contact. Update when pages go live. Template: templates/llms.txt.
 
 ## Internal linking
 One natural sentence per source page with descriptive anchor text. Map source, target, anchor in a CSV. Hubs link to children, children link back to the hub and to related guides. Nav and footer must be identical site wide; when adding a page to nav, update every page.
@@ -34,6 +34,9 @@ See references/13-copy-and-block-quality.md for the full bar (hand written agenc
 - Follow the owner's punctuation rule (one owner banned dashes and hyphens in published copy because it looks AI written; keep exceptions like proper nouns). Check with scripts/check_copy.py.
 - No prices unless the owner allows. No claims that are unconfirmed.
 - Have the owner read the first paragraph of each guide aloud once.
+
+## Original content
+See references/19: real expertise and information the competitors lack beats generic articles. Check regulated industries (playbooks/industries) before using testimonials or claims.
 
 ## Forms
 Each page's form needs its own id and data attribute naming the page, so enquiries say where they came from. Fewer fields convert better on mobile. Verify visually.

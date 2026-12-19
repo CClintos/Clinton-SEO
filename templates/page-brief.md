@@ -1,13 +1,18 @@
 # Page brief
 - URL / page type:
 - Target search and intent (evidence: GSC, autocomplete, competitor):
+- Commercial value (register row, expected lead value, business fit):
+- Information gain (what this page has that the top results lack):
+- Original input from the business (questions, photos, project, data):
 - Reader and situation:
 - Direct answer (2 sentences):
 - Sections:
-- FAQs (5 to 8, from faq-answer-bank):
+- FAQs (only real buyer questions, from faq-answer-bank, may be none):
 - Proof allowed:
 - Facts to verify (source, date):
-- Internal links in (3 or more) and out:
-- Title (50 to 60) / description (140 to 155):
-- Schema: Article or Service, FAQPage, BreadcrumbList
+- Internal links in (from relevant pages) and out:
+- Title / description (accurate first; about 50 to 60 and 140 to 155 characters is a display guide):
+- Primary conversion action (references/15):
+- Compliance check (regulated industry?):
+- Schema: Article or Service, BreadcrumbList (FAQPage optional)
 - Owner approval:
