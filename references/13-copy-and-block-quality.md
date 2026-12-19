@@ -1,0 +1,23 @@
+# Copy and inserted block quality
+
+The owner's bar: copy must read as if an agency copywriter wrote it by hand. If it looks like AI filler, it will be called slop and rejected.
+
+## Copy
+- Plain, specific, human. Say who, what, when, how long. Cut buzzwords (seamless, robust, leverage, ensure, comprehensive, tailored, solutions-driven, empower, journey, peace of mind, "in today's fast paced world").
+- Vary openings. Do not start every page with the same company sentence. Vary repeated paragraphs (start steps, FAQ answers, "how we can help").
+- Headings and card titles in Title Case. No labels like "Step 1: check...". No lowercase starts in lists unless the site already does it.
+- Follow the owner's punctuation and spelling rules. Check with scripts/check_copy.py.
+- Do not state what the business does not offer. Just never claim it. Do not write "9 to 5 with 24/7" style contradictions: confirm hours wording with the owner.
+- No prices, staff counts, size ranges or client details the owner has not approved. Remove them everywhere when told.
+- Guides: informative pieces people will read to the end, written by a named person with consent. Do not publish "checklist" or "template" guides unless there is real search demand and real substance. Reframe weak topics to another angle.
+- Brochure phrases (Ready to Get Started?, Partner With Us) become plain ones (Talk to us). Keep a before and after file for approval.
+
+## Inserted blocks (answer boxes, at a glance lists, FAQs, cards)
+1. Reuse the site's existing components, classes and spacing. Never invent a new layout. If new CSS is truly needed, add one small stylesheet and bust the cache.
+2. No label:value walls. Use real sentences, proper capitalisation, cards or lists the site already uses.
+3. Check each block on the live page at desktop and mobile width before calling it done. Screenshots before and after.
+4. After any block insert, run the structure check (scripts/html_check.py): balanced tags, one H1, nav and footer present.
+5. Audit all blocks added in earlier waves when one is rejected; fix the pattern, not one page.
+
+## Missing tag breakage (a real failure)
+A missing closing nav tag silently blanked five pages for days because the page rendered but the main content sat inside an unclosed element. It was found only when someone looked at the live pages. So: run html_check.py on every changed file, look at every new page visually on the live site, and re check a sample of pages a few days later in Search Console (indexed but empty pages are a warning sign).

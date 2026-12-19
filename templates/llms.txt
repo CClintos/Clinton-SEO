@@ -1,0 +1,14 @@
+# BUSINESS NAME
+> One or two sentence summary: what the business does, for whom, where.
+
+## Services
+- [Service](https://EXAMPLE.com/service/): one line
+
+## Areas
+- [Area](https://EXAMPLE.com/locations/area/): one line
+
+## Guides
+- [Guide title](https://EXAMPLE.com/guides/slug/): one line
+
+## Contact
+Phone, public email, address, hours.

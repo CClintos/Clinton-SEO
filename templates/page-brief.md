@@ -1,0 +1,13 @@
+# Page brief
+- URL / page type:
+- Target search and intent (evidence: GSC, autocomplete, competitor):
+- Reader and situation:
+- Direct answer (2 sentences):
+- Sections:
+- FAQs (5 to 8, from faq-answer-bank):
+- Proof allowed:
+- Facts to verify (source, date):
+- Internal links in (3 or more) and out:
+- Title (50 to 60) / description (140 to 155):
+- Schema: Article or Service, FAQPage, BreadcrumbList
+- Owner approval:

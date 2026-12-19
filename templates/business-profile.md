@@ -1,0 +1,21 @@
+# Business profile (fill in per site)
+- Legal name / trading name:
+- ABN or company number:
+- Founded (confirmed?):
+- Address / phone / public email (used everywhere, identical):
+- Account email (for signups, not shown publicly):
+- Service area and priority hubs:
+- Services offered:
+- Services NOT offered (never claim):
+- Customer types:
+- Hours (opening / after hours / emergency):
+- Proof allowed: reviews (rating, count as on Google), approved case studies, certifications, memberships
+- Do NOT claim: partnerships, awards, prices, unconfirmed services
+- Named expert or author (consented):
+- Copy rules (punctuation, tone, spelling):
+- Price rule:
+- Free offer (exact wording approved):
+- Site stack, host, deploy method, CSP or cache notes:
+- Past incidents:
+- Goal and date:
+- Baseline: GSC clicks / impressions, GA4 leads, calls, reviews, indexed pages
