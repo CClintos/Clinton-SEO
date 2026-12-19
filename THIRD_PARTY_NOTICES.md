@@ -1,0 +1,22 @@
+# Third party notices and credits
+
+This skill learns from other open source projects. Where code or substantial structure was reused, the licence is kept in licenses/. Everything else is original wording.
+
+## Copied unchanged
+**Marketing Skills by Corey Haines**: https://github.com/coreyhaines31/marketingskills (MIT, copyright 2025 Corey Haines, text in licenses/marketingskills-MIT.txt)
+- tracking/snippets/*.js: the conversion-tracking detection snippets (phone-click, thank-you-page, generic-ajax-form, gravity-forms, contact-form-7, wpforms, elementor-forms, file-download).
+
+## Adapted (rewritten in our own words, ideas and structure from)
+**Marketing Skills by Corey Haines** (MIT): form field cost rule and mobile form guidance, phone width first screen check (references/15); event and reliability tiers for tracking (tracking/README.md).
+**claude-seo-skill by Esha Sabir**: https://github.com/EshaRana17/claude-seo-skill (MIT, copyright 2026 Esha Sabir, text in licenses/claude-seo-skill-MIT.txt)
+- Keyword data honesty policy and the estimate scale, modifier families for expanding a seed topic, intent classes, URL mapping statuses, cannibalisation remedies (references/14); brief sections for questions, evidence and out of scope (templates/page-brief.md).
+
+## Optional external tools (referenced, not bundled)
+- SiteOne Crawler by Jan Reges (MIT): https://github.com/janreges/siteone-website-crawler
+- Lighthouse CI by the Chrome team (Apache 2.0): https://github.com/GoogleChrome/lighthouse-ci
+- Unlighthouse (MIT) via the seo-unlighthouse skill, where installed.
+
+## Reviewed, nothing taken
+- AgriciDaniel/claude-seo (MIT): a large modular SEO skill. Its architecture was noted from a summary only and no content was reused.
+
+Thank you to these authors.

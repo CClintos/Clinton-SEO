@@ -29,3 +29,6 @@ Illustrative funnel shape: 25,000 impressions, 1,500 visits, 60 enquiries, 35 qu
 - Consent banners reduce measured traffic. Note it.
 - Small numbers: do not draw conclusions from a handful of leads. Show counts, not just percentages.
 - Tracking started late means earlier leads have no source. Fix tracking first (references/08).
+
+## Ready to use tracking code
+tracking/README.md explains the tested snippets (Gravity Forms, Contact Form 7, WPForms, Elementor, generic AJAX forms, thank you page, phone tap, file download) and ga4-bridge.js, which forwards them to GA4 on sites without Google Tag Manager. Snippets are from the MIT licensed Marketing Skills project (THIRD_PARTY_NOTICES.md). Install needs owner approval and a backup first; test every form with a real submission.

@@ -17,6 +17,8 @@
 - Ahrefs Webmaster Tools (own site, verify via GSC import): site audit, backlinks.
 - Moz link explorer free, Seobility free, SEO PowerSuite Rank Tracker free: second opinions only.
 - Lighthouse, PageSpeed Insights (needs free API key for API use).
+- Optional heavy crawler: SiteOne Crawler (free, MIT, desktop and command line, Windows, macOS, Linux). Example: `siteone-crawler --url=https://example.com --device=mobile`; add `--browser` for JavaScript heavy sites. It reports SEO, security, accessibility and performance findings and can export an HTML report. Use it when scripts/crawl_audit.py (raw HTML only, standard library) is not enough. Check its README for the current options.
+- Optional regression testing: Lighthouse CI (free, Apache 2.0, needs Node). Start from integrations/lighthouserc.example.json: tests one page per template and fails on SEO regressions. Mostly for developer run staging sites; for static client sites use staticDistDir.
 - AI visibility: run a fixed list of about 10 buyer questions by hand monthly in ChatGPT, Copilot, Gemini, Perplexity and record who is named. Free capped AI prompt trackers exist but are weak.
 
 - Ahrefs Webmaster Tools Site Audit (free for verified sites): triage with references/11-site-audit-triage.md.

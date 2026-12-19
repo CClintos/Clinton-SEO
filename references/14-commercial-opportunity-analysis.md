@@ -34,3 +34,30 @@ Always present this as a scenario with the inputs visible. Never promise it as a
 
 ## Output
 A ranked register, the top 5 to 10 pages or upgrades with the reason for each, and a short list of searches deliberately skipped (low value, wrong customer) so they are not re-litigated.
+
+## Keyword data honesty (adapted from claude-seo-skill by Esha Sabir, MIT; see THIRD_PARTY_NOTICES.md)
+A keyword map is only as honest as its data. Never fill a metrics column with invented numbers.
+| Situation | Write |
+|---|---|
+| Keyword tool export supplied | The figure plus tool and date, for example `1,900 (Semrush export, 2026-12)` |
+| Search Console data | Impressions, clicks and position as given, labelled GSC with the date range |
+| Tool available in the session | Use it and cite it |
+| Web search only | Record observed results page features and autocomplete wording; volume stays `unknown` |
+| No data | `unknown`. A relative estimate (`est. high`, `est. medium`, `est. low`) only if labelled as reasoning, with the basis in a phrase |
+Also never invent keyword difficulty, CPC, competitor traffic, ranking positions or "this will get N visits" forecasts. Search Console impressions are real demand for queries the site already appears for: use them before any estimate.
+
+## Expanding a seed topic (modifier families)
+Definition and how to; problem or pain; comparison (vs, best, alternatives); audience; attribute; price and cost; location (only for local businesses); format (checklist, calculator, template); questions (who, what, when, why, how, can, should). Real phrasing sources, most reliable first: the site's own Search Console queries, site search, customer emails and sales calls, a keyword tool, live results (autocomplete, related searches, People Also Ask), forums.
+
+## Map keywords to URLs
+One primary cluster per URL. Status per row: `existing - optimise`, `existing - expand`, `new`, `merge into X`, `retire and redirect`. Map to existing pages first. Two queries share a cluster when one page could fully satisfy both; split them when the intent or the answer changes. If you cannot see the results page, say the clustering is unvalidated (scripts/keyword_cluster.py is wording based).
+
+## Cannibalisation remedies (when two of your URLs target the same intent), in order
+1. Merge the weaker page into the stronger and 301 redirect (owner approves).
+2. Differentiate so each page serves a distinct intent, and rewrite titles and H1s.
+3. Re-point internal link anchors to the chosen page.
+4. Canonicalise near duplicates that must stay live.
+5. Noindex only pages with no search purpose.
+Overlap is not always a problem: a category page and a buying guide can both appear if they serve different intents. Detect with scripts/content_overlap.py and the Search Console Pages tab filtered by query.
+
+End every keyword deliverable with "Gaps and next data to collect" (for example: export 16 months of GSC queries for this service to validate demand and spot cannibalisation).

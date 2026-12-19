@@ -37,3 +37,13 @@ For each issue deliver the actual proposed headline, button text, form field lis
 ## Rules
 - No fake urgency, fake scarcity, fake counts or invented testimonials.
 - Do not change a live form without a backup and a delivery test afterwards.
+
+## Form rules (adapted from Marketing Skills by Corey Haines, MIT; see THIRD_PARTY_NOTICES.md)
+- Every field has a cost. Rule of thumb from that project: about 3 fields is the baseline, 4 to 6 fields lose roughly 10 to 25 percent of completions, 7 or more can lose 25 to 50 percent or more. It is a rough guide, not a measured result for your client; test with the client's own numbers.
+- For each field ask: do we need it before we can help? Can we get it another way or later?
+- Single Name field unless the business really needs first and last separately. Phone optional unless the business always calls back; say why if required. Message box optional.
+- Right mobile keyboards, inline validation, plain error messages that say how to fix it, submit button text that states the outcome ("Request my quote"), not "Submit".
+- Say what happens next and when, near the button.
+- Phone width first screen test: before scrolling, the promise, one proof point and the phone number or primary action must all be visible.
+- Three answers test for a busy screen: what is this, who is it for, what do I do next. If the page cannot answer all three at a glance, cut or reorder.
+- Measure form success and phone taps with the tested snippets in tracking/ (references/16). Experiment ideas by page type: see the upstream project's cro/references/experiments.md. Test one change at a time; with small traffic judge by qualified enquiries over weeks.

@@ -9,6 +9,9 @@ The skill works with no connections (free standalone mode): CSV exports, the cra
 | Clarity | Recordings watched manually | Clarity MCP |
 | PageSpeed | scripts/performance_check.py (free API key optional) | CrUX API for field data |
 | Rankings, backlinks | Semrush or similar trial (references/10), free checkers | Provider API or MCP with owner approved budget |
+| Full crawl | scripts/crawl_audit.py | SiteOne Crawler (references/02) |
+| Regression tests | scripts/seo_diff.py, performance_check.py | Lighthouse CI (integrations/lighthouserc.example.json) |
+| Lead events in GA4 | tracking/ga4-bridge.js and snippets | GTM recipes from Marketing Skills |
 | Maps grid | Manual sample of 5 to 9 points | seo-maps style tool if approved |
 | CRM or leads | templates/lead-register.csv | CRM export into scripts/lead_report.py |
 

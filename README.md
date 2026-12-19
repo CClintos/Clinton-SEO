@@ -10,6 +10,9 @@ Contents
 - playbooks/industries/ and playbooks/platforms/: what to emphasise per industry, and per CMS.
 - templates/: profile, change log, decisions, briefs, registers, report, CRO review, competitor matrix.
 - scripts/: python 3 standard library only (crawl, links, Search Console opportunities, clusters, overlap, schema, conversion, diff, performance, decay, lead report, plus the publishing safety checks). Self test: `python3 tests/test_scripts.py`.
-- integrations/, sources/, examples/, CHANGELOG.md.
+- tracking/: tested GA4 lead event snippets (forms, phone taps, thank you page, downloads) and a GA4 bridge.
+- integrations/, sources/, examples/, licenses/, CHANGELOG.md, THIRD_PARTY_NOTICES.md.
+
+Credits: parts adapted from Marketing Skills by Corey Haines and claude-seo-skill by Esha Sabir (both MIT), and optional use of SiteOne Crawler and Lighthouse CI. See THIRD_PARTY_NOTICES.md.
 
 Contains no client names, credentials or personal lead data. Fill in the business profile per site.

@@ -15,4 +15,10 @@
 - Primary conversion action (references/15):
 - Compliance check (regulated industry?):
 - Schema: Article or Service, BreadcrumbList (FAQPage optional)
+- Questions to answer (observed in Search Console, customer emails or People Also Ask, or anticipated; note which):
+- Evidence and assets needed (photos, data, quotes, sources, primary sources preferred):
+- Out of scope (topics left to other pages to avoid cannibalisation):
+- Outline: H1, direct answer first, H2s that make sense when skimmed alone, where a table, checklist or calculator beats prose. No word count target.
 - Owner approval:
+
+(Sections for questions, evidence and out of scope adapted from claude-seo-skill by Esha Sabir, MIT.)

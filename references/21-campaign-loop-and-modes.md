@@ -18,7 +18,7 @@
 Check the previous year before declaring success or failure. December vs November can mislead for seasonal trades. Use scripts/content_decay.py on same period exports. Rule out tracking changes first.
 
 ## Regression guard
-Before any template, plugin, theme or migration change run `scripts/seo_diff.py snap` on key pages, and `diff` after. Run `scripts/performance_check.py` on one page per template. For automated checks on a staging build, Lighthouse CI can be added by a developer; optional.
+Before any template, plugin, theme or migration change run `scripts/seo_diff.py snap` on key pages, and `diff` after. Run `scripts/performance_check.py` on one page per template. For automated checks on a staging build use Lighthouse CI (integrations/lighthouserc.example.json, adapted from the Lighthouse CI docs) and keep reports local, not on public storage, for client sites. For a deeper full site crawl use SiteOne Crawler (references/02).
 
 ## Operating modes
 Ask which the owner wants so the whole audit is not run every time.

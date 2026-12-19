@@ -19,10 +19,5 @@ Authoritative sources behind the rule corrections in references/20. These came f
 | Testimonials restrictions for regulated health services (Australia) | Ahpra advertising guidelines | Healthcare playbook | Confirmed | |
 | AI answers follow ranking and third party mentions | Large sample study cited in references/12 | AI visibility strategy | Evidence informed (one study) | |
 
-## Related projects studied for ideas (not installed)
-- AgriciDaniel/claude-seo: modular agent architecture, Google API integrations.
-- coreyhaines31/marketingskills: conversion, copy, tracking, experiments.
-- EshaRana17/claude-seo-skill: intent mapping, briefs, rules against invented volumes.
-- SiteOne Crawler: free structured crawl data.
-- GoogleChrome/lighthouse-ci: regression detection.
-Adapt concepts, keep one set of instructions in this skill to avoid contradictory guidance.
+## Related projects and what was actually used
+See THIRD_PARTY_NOTICES.md for licences and credit. Read in full for v2.1: coreyhaines31/marketingskills (CRO, form, conversion tracking snippets), EshaRana17/claude-seo-skill (keywords, brief), SiteOne Crawler and Lighthouse CI (README and configuration docs). AgriciDaniel/claude-seo was only seen in a summary; nothing taken. Keep one set of instructions in this skill to avoid contradictory guidance from overlapping skills.

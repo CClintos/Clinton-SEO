@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.1 (Dec 2026): credits and external skills folded in
+- tracking/: 8 MIT licensed event snippets copied unchanged from Marketing Skills (Corey Haines) plus our own tested ga4-bridge.js.
+- references/14 keyword data honesty policy, modifier families, URL mapping statuses, cannibalisation remedies (adapted from claude-seo-skill by Esha Sabir, MIT). references/15 form rules and first screen tests (adapted from Marketing Skills). Page brief gains questions, evidence and out of scope sections.
+- SiteOne Crawler and Lighthouse CI added as optional tools (references/02, 21, integrations/lighthouserc.example.json).
+- THIRD_PARTY_NOTICES.md and licenses/. Evidence register corrected: v2.0 listed these projects as studied but they were only seen in a summary.
+
 ## 2.0 (Dec 2026): Organic growth and lead generation
 Added
 - references/14 commercial opportunity analysis, 15 conversion optimisation, 16 lead tracking and attribution, 17 advanced local SEO, 18 competitor intelligence, 19 original content and expertise, 20 rule corrections and confidence labels, 21 campaign loop and operating modes.

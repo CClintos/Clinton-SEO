@@ -77,6 +77,7 @@ Evidence and opportunities:
 - performance_check.py: PageSpeed Insights spot check by template, with compare.
 - content_decay.py: pages or queries losing clicks between two exports.
 - lead_report.py: funnel from a lead register: enquiries, qualified, customers, revenue by channel and page.
+Tracking code: tracking/ (GA4 lead event snippets plus ga4-bridge.js, with credits in THIRD_PARTY_NOTICES.md). Optional tools: SiteOne Crawler and Lighthouse CI (references/02, integrations/).
 Two modes: free standalone (CSV exports, crawls, public data) and connected (Search Console, GA4 and similar via MCP or API, when the owner authorises it). See integrations/README.md.
 
 ## Output habits
