@@ -11,6 +11,7 @@ Modes:
   absent     no line in any matched file matches pattern
   present    at least one matched file contains pattern (fails if the glob matches no files)
   only_with  every line that matches pattern also matches "with"
+"glob" may be one pattern or a list; optional "exclude" is a list of patterns whose files are skipped.
 Globs are relative to the root and use pathlib syntax ("**" recurses). Files are read as UTF-8."""
 import json, pathlib, re, sys
 
@@ -41,7 +42,9 @@ def check(rules, root):
         flags = re.I if "i" in r.get("flags", "") else 0
         pat = re.compile(r["pattern"], flags)
         withp = re.compile(r["with"], flags) if r.get("with") else None
-        files = sorted(p for p in root.glob(r["glob"]) if p.is_file())
+        globs = r["glob"] if isinstance(r["glob"], list) else [r["glob"]]
+        skip = {p for g in r.get("exclude", []) for p in root.glob(g)}
+        files = sorted({p for g in globs for p in root.glob(g) if p.is_file() and p not in skip})
         if r["mode"] == "present":
             if not files:
                 fails.append(f"{r['id']} ({r['wp']}): glob {r['glob']} matched no files")

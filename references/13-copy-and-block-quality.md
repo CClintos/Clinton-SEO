@@ -5,8 +5,8 @@ The owner's bar: copy must read as if an agency copywriter wrote it by hand. If 
 ## Copy
 - Plain, specific, human. Say who, what, when, how long. Cut buzzwords (seamless, robust, leverage, ensure, comprehensive, tailored, solutions-driven, empower, journey, peace of mind, "in today's fast paced world").
 - Vary openings. Do not start every page with the same company sentence. Vary repeated paragraphs (start steps, FAQ answers, "how we can help").
-- Headings and card titles in Title Case. No labels like "Step 1: check...". No lowercase starts in lists unless the site already does it.
-- Follow the owner's punctuation and spelling rules. Check with scripts/check_copy.py.
+- Headings and card titles follow the client's chosen case (Title Case or sentence case), recorded in their style file. No labels like "Step 1: check...". No lowercase starts in lists unless the site already does it.
+- Follow the owner's punctuation, spelling and banned-word rules. These are per client, not universal: record them in a style file (start from templates/style-rules.example.json) and check with `scripts/check_copy.py --style FILE`. Without a style file only the generic checks run (buzzwords, long sentences, title and H1).
 - Do not state what the business does not offer. Just never claim it. Do not write "9 to 5 with 24/7" style contradictions: confirm hours wording with the owner.
 - No prices, staff counts, size ranges or client details the owner has not approved. Remove them everywhere when told.
 - Guides: informative pieces people will read to the end, written by a named person with consent. Do not publish "checklist" or "template" guides unless there is real search demand and real substance. Reframe weak topics to another angle.

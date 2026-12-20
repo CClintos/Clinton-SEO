@@ -29,9 +29,9 @@ Optional and experimental. Google says it does not use llms.txt for Search or it
 One natural sentence per source page with descriptive anchor text. Map source, target, anchor in a CSV. Hubs link to children, children link back to the hub and to related guides. Nav and footer must be identical site wide; when adding a page to nav, update every page.
 
 ## Copy rules
-See references/13-copy-and-block-quality.md for the full bar (hand written agency quality, Title Case headings, inserted block rules).
+See references/13-copy-and-block-quality.md for the full bar (hand written agency quality, the client's heading case, inserted block rules).
 - Plain, human voice in the owner's spelling variant. Short sentences. No stock AI phrases (seamless, robust, leverage, ensure, comprehensive, tailored, journey, peace of mind, "whether you..." openers, "it is not X, it is Y").
-- Follow the owner's punctuation rule (one owner banned dashes and hyphens in published copy because it looks AI written; keep exceptions like proper nouns). Check with scripts/check_copy.py.
+- Follow the owner's punctuation rule (one owner banned dashes and hyphens in published copy because it looks AI written; keep exceptions like proper nouns). Record it in the client style file and check with scripts/check_copy.py --style FILE.
 - No prices unless the owner allows. No claims that are unconfirmed.
 - Have the owner read the first paragraph of each guide aloud once.
 

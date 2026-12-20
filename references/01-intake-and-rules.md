@@ -12,7 +12,7 @@
 
 ## Owner rules to ask for up front
 - Free or paid tools? Any ads allowed?
-- Copy style rules (for example avoid dashes, avoid stock AI phrases, spelling variant, tone).
+- Copy style rules (for example avoid dashes, avoid stock AI phrases, spelling variant, tone, heading case). Record them in a per-client style file (templates/style-rules.example.json) so check_copy.py --style enforces them.
 - Price display rule (show, show ranges, never show).
 - What may be claimed publicly and what must never be claimed.
 - Approval rule: what the agent may do alone vs must ask (default in 06).

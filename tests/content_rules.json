@@ -6,5 +6,25 @@
   "mode": "absent",
   "pattern": "errors\\s*=\\s*[\"']ignore[\"']|decode\\([^)]*[\"']ignore[\"']\\)",
   "note": "never drop undecodable bytes; use _common.read_text_any or decode_bytes"
+ },
+ {
+  "id": "CR-07",
+  "wp": "A2",
+  "glob": [
+   "SKILL.md",
+   "README.md",
+   "references/**/*.md",
+   "templates/**/*.md",
+   "playbooks/**/*.md",
+   "examples/**/*.md"
+  ],
+  "mode": "only_with",
+  "pattern": "\\b(2|two) (new )?(pages|guides)? ?a week|about 2 a week",
+  "with": "example default, set per client",
+  "flags": "i",
+  "note": "no universal publishing pace (references/20); a weekly figure may appear only as a per-client example; references/20 is excluded because its corrections table quotes the old rule",
+  "exclude": [
+   "references/20-rule-corrections-and-confidence.md"
+  ]
  }
 ]

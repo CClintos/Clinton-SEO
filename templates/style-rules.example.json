@@ -1,0 +1,9 @@
+{
+ "_note": "Example only. Copy per client (for example clients/acme/style-rules.json), set what that client actually wants, and run: python scripts/check_copy.py --style clients/acme/style-rules.json site/. Every rule below is off unless set here.",
+ "client": "Example Plumbing",
+ "no_dashes": true,
+ "no_hyphens": false,
+ "heading_case": "title",
+ "stock_phrases": true,
+ "banned": ["utilise", "solutions", "one-stop shop", "world-class"]
+}

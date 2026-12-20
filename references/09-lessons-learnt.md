@@ -6,11 +6,11 @@ Strategy
 - Angle pages (small business, outsourcing, onsite, sector) beat generic location pages.
 - Merge near duplicate pages and 301 the loser (owner approves). Healthcare page absorbed a medical page this way. One menu entry per topic.
 - Keep nav and footer consistent site wide every time a page is added.
-- Pace new pages by readiness and quality (Adroit used about 2 a week, which is a cautious default, not a rule); do improvements to existing pages first. Wait for Search Console readings between waves.
+- Pace new pages by readiness and quality; pace is set per client (example default, set per client: 2 a week); do improvements to existing pages first. Wait for Search Console readings between waves.
 - Rewrite titles of pages with impressions and no clicks first: cheapest gain.
 - Only claim what is confirmed: services, hours, partnerships, software supported. Do not say publicly what you do not offer; just never claim it. Leave long standing live claims alone unless the owner asks.
 - No prices on the site if the owner says so. No client names or stories without consent.
-- Copy style: owner's rules win (for example no dashes or hyphens, human Aussie voice). Scan every file before publishing.
+- Copy style: owner's rules win (one owner wanted no dashes or hyphens and a human Aussie voice; another may not). Record them in the client's style file and scan every file with check_copy.py --style before publishing.
 - Free offers need a specific, deliverable promise approved by the owner.
 
 Process
@@ -37,9 +37,9 @@ Added after the first real runs
 - Free audit rows are mostly noise; fix titles, metas, schema dates, broken links, orphan pages, real 404s. See 11.
 - GA4 "Page Not Found" showed real people hitting old URLs: 301 them (23 rules in one batch), test, recheck.
 - A missing closing tag blanked pages for days. Run html_check.py and look at the live page every time.
-- Inserted blocks that look generated (label:value walls, odd capitalisation, broken layout) are rejected. Reuse site components; Title Case; view desktop and mobile.
+- Inserted blocks that look generated (label:value walls, odd capitalisation, broken layout) are rejected. Reuse site components; the client's heading case; view desktop and mobile.
 - Agency quality bar: no buzzwords, no brochure phrases, varied wording across pages, consistent facts (hours, size claims removed when the owner objects).
-- Pace: about 2 guides a week at most; owner comfort beats speed.
+- Pace: owner comfort beats speed; pace is set per client (example default, set per client: 2 a week).
 - Do research before proposing: search existing files and the live site first; a proposal that repeats work already done or already installed is "low quality".
 - AI visibility: be named on third party sites, rank, and write answer first pages; markup alone did not show an effect. Track by a fixed prompt list monthly. See 12.
 - Use the owner's country for sources and examples; label overseas evidence.

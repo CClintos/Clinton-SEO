@@ -181,10 +181,35 @@ def utf8_pages_read_the_same_everywhere():
     run_script("schema_validate.py", page, rc=0)
 
 
-@test(xfail="A2", why="the dash rule is always on (nod = ... or True); it should only apply with --no-dashes or a style file")
-def check_copy_dash_rule_off_by_default():
-    # HTML entities, so the A1 encoding defect cannot hide the dash
+@test
+def check_copy_style_rules_off_by_default():
+    # A2: house style is per client. No style file means no dash, case or banned-word findings.
     run_script("check_copy.py", PAGES / "dash-entity.html", expect_not=["em/en dash"], rc=None)
+    run_script("check_copy.py", PAGES / "style-mix.html", rc=0, expect_not=["em/en dash", "heading not", "banned word"])
+
+
+@test
+def check_copy_style_file_turns_rules_on():
+    run_script("check_copy.py", "--style", ROOT / "templates" / "style-rules.example.json", PAGES / "style-mix.html", rc=1,
+               expect=["em/en dash", "heading not title case: our same day service", "banned word: utilise"],
+               expect_not=["Hot Water Repairs"])
+
+
+@test
+def check_copy_no_dashes_flag_alone():
+    run_script("check_copy.py", "--no-dashes", PAGES / "style-mix.html", rc=1,
+               expect=["em/en dash"], expect_not=["heading not", "banned word"])
+
+
+@test
+def check_copy_sentence_case_and_bad_style():
+    d = tempdir()
+    (d / "s.json").write_text('{"heading_case": "sentence"}', encoding="utf-8")
+    (d / "p.html").write_text("<title>t</title><h1>Hot water repairs in Sydney</h1><h2>Our Same Day Service Promise</h2>", encoding="utf-8")
+    run_script("check_copy.py", "--style", d / "s.json", d / "p.html", rc=1,
+               expect=["heading not sentence case: Our Same Day Service Promise"], expect_not=["Hot water repairs"])
+    (d / "bad.json").write_text('{"heading_case": "upper"}', encoding="utf-8")
+    run_script("check_copy.py", "--style", d / "bad.json", d / "p.html", rc=1, expect=["heading_case must be"])
 
 
 @test

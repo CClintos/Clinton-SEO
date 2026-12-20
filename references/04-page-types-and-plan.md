@@ -25,7 +25,7 @@
 Make one concrete, deliverable promise (for example "one page summary in 5 business days"). Owner approves the exact wording. No fake urgency.
 
 ## Stagger publishing
-- Improve existing pages first (titles, sections, proof, conversion), then add new pages as they are ready. There is no universal pages per week figure: pace by quality, demand, approval and risk (references/20). The Adroit programme used about 2 a week as a cautious default.
+- Improve existing pages first (titles, sections, proof, conversion), then add new pages as they are ready. There is no universal pages per week figure: pace by quality, demand, approval and risk (references/20). Record the pace each owner is comfortable with in their business profile (example default, set per client: 2 a week).
 - Wait for Search Console readings between waves. If crawl or indexing problems appear, pause new pages.
 - A page goes live only after the pages it links to are live. Link each new page from relevant live pages so it is discoverable (no fixed number; check with scripts/internal_links.py).
 - Request indexing for only 2 to 3 URLs a day.

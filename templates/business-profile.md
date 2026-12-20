@@ -28,3 +28,11 @@
 - Seasonality (peak and quiet months):
 - Goal and date:
 - Baseline: GSC clicks / impressions, GA4 leads, calls, reviews, indexed pages
+
+## Style (per client; copy templates/style-rules.example.json and fill in)
+- Style file path:
+- Heading case: Title Case / sentence case / no rule
+- Dashes and hyphens allowed?
+- Banned words or phrases:
+- Spelling (Australian English unless told otherwise) and voice notes:
+- Publishing pace the owner is comfortable with (no universal rate; see references/20):
