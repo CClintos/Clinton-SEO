@@ -93,7 +93,7 @@ Every WP also has to:
 Each release is tagged only when all its WPs are done, tests and content rules pass on Windows and Linux (F5), and CHANGELOG is updated. Within a release, build in the order listed: every WP appears after the WPs it depends on.
 
 1. **v2.2.0: foundations and fixes.** C15 (P0, harness first), F5 (CI), A1, A2, A3, A4, A5, A6, A7, A8, E2, E6, E1, F1 (router, rename and reference index scaffold; each later WP adds its row). Tag v2.2.0.
-2. **v2.3.0: core local, AI and measurement (P0).** D5, C4, C2, C1, B1, B2, B4, B6, C12, B7, B8, B20, D6. Tag v2.3.0.
+2. **v2.3.0: core local, AI and measurement (P0).** D5, C4, C2, C1, B25, B1, B2, B4, B6, C12, B7, B8, B20, D6. Tag v2.3.0.
 3. **v2.4.0: depth and automation (P1).** D2, B3, B5, B9, B10, B21, C3, C5, C6, C7, C8, C9, C10, C11, C13, B11, B12, B13, B15, B18, B23, D1, D4, E3, E4, E7, F2, F3. Tag v2.4.0.
 4. **v3.0.0: breadth (P2 and P3).** B14, B16, B17, B19, B22, B24, C14, C16, C17, D3, D7, E5, F4. Then run the full release gate (F2 lint, F3 evals, F5 CI) and tag v3.0.0.
 
@@ -775,6 +775,17 @@ Each release is tagged only when all its WPs are done, tests and content rules p
 - **Sources:** Google Search Central docs for job posting, event, title links, site names and favicon (CC BY 4.0, paraphrase); GBP help for menus, bookings, products and services (paraphrase).
 - **Acceptance:** JobPosting and Event snippets pass `schema_validate`; `title_rewrite_check` fixture flags a rewritten title; CR-45: unverified AU availability claims are labelled. EV-26 passes.
 - **Depends on:** A5, C1, C7. **Effort:** M. **Priority:** P1.
+
+#### B25. Parasite SEO, site reputation abuse and aged-domain checks
+- **Why:** "Parasite SEO" means publishing content on a high-authority third-party site (or a section of one) to borrow its ranking power. Google's site reputation abuse policy targets third-party content hosted on a site to exploit that site's ranking signals with little first-party oversight. The skill must never recommend it, must never host such content on a client site, and must spot it on a client domain (hacked or abused sections). Buying an aged or expired domain for a new use is a related risk.
+- **Files:**
+  - `references/20-rule-corrections-and-confidence.md`: row "Rent a subfolder or publish on an authority site to rank" (do not recommend; allowed alternatives: genuine expert guest articles, directory and Business Profile listings, supervised partner content with first-party oversight).
+  - `scripts/crawl_audit.py` (built inside C1): `--topic-check` groups URLs by first path segment, compares each group's titles with the site's main topic, and flags off-topic sections and spam vocabulary or language mismatches. Candidates only, human decides.
+  - `templates/domain-purchase-check.md` (new): before a client buys an aged or expired domain compare its age and archive history with the planned use; auDA WHOIS has limited dates for .au names, so rely on archive history; never recommend expired-domain abuse.
+  - `sources/evidence-register.md`: site reputation abuse row.
+- **Sources:** developers.google.com/search/docs/essentials/spam-policies (paraphrase); claude-seo `parasite_risk.py` and `domain_history.py` (MIT, idea only).
+- **Acceptance:** CR-60 (no reference recommends parasite or site-reputation-abuse tactics except as "do not"); a crawl fixture with a spam subfolder is flagged by `--topic-check` and a clean fixture is not; the domain-purchase template contains the history comparison step.
+- **Depends on:** A5, C1 (crawl part). **Effort:** S. **Priority:** P0.
 
 #### B24. Social profiles and entity workstream
 - **Why:** Social profiles are citation sources for AI answers, trust signals for buyers and, for some industries, search engines in their own right (TikTok and Instagram for hospitality and beauty).

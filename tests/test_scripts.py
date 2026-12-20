@@ -466,6 +466,40 @@ def lead_report_redact():
     run_script("lead_report.py", out, expect=["Enquiries           : 2"])
 
 
+@test
+def updates_data_schema():
+    import urllib.parse, datetime
+    data = json.loads((ROOT / "data" / "google-updates.json").read_text(encoding="utf-8"))
+    hosts = {"developers.google.com", "status.search.google.com", "blog.google", "support.google.com", "search.google.com",
+             "web.dev", "developer.chrome.com", "static.googleusercontent.com", "research.google"}
+    kinds = {"core", "spam", "core+spam", "policy", "qrg", "product", "schema", "cwv", "discover", "documentation"}
+    assert data["updates"] and data.get("last_verified") and "claude-seo" in data["credit"]
+    seen = set()
+    for u in data["updates"]:
+        p = urllib.parse.urlparse(u["source"])
+        assert p.scheme == "https" and p.hostname in hosts, f"not a Google URL: {u['name']} {u['source']}"
+        assert u["kind"] in kinds, u
+        d = datetime.date.fromisoformat(u["date"])
+        if u.get("end_date"):
+            assert datetime.date.fromisoformat(u["end_date"]) >= d, u
+        assert (u["date"], u["name"]) not in seen, f"duplicate {u['name']}"
+        seen.add((u["date"], u["name"]))
+    for x in data.get("unverified", []):
+        assert "status" in x and "third_party_sources" in x
+    assert (ROOT / "licenses" / "claude-seo-MIT.txt").exists()
+
+
+@test
+def updates_check_overlap():
+    out = run_script("updates_check.py", "2025-03-01", "2025-04-30", expect=["March 2025 Core Update", "status.search.google.com", "lead, not proof"])
+    assert "[core]" in out
+    run_script("updates_check.py", "2025-03-01", "2025-04-30", "--kind", "spam", expect=["0 confirmed update(s)"], expect_not=["March 2025 Core"])
+    run_script("updates_check.py", "--around", "2025-03-20", "--days", "10", expect=["March 2025 Core Update"])
+    run_script("updates_check.py", "2026-01-02", "2025-01-01", rc=2, expect=["END is before START"])
+    run_script("updates_check.py", "not-a-date", "2025-01-01", rc=2, expect=["not a YYYY-MM-DD date"])
+    run_script("updates_check.py", "2099-01-01", "2099-02-01", expect=["0 confirmed update(s)", "past the log's last check"])
+
+
 # ---------------- repo hygiene (E2; gathered into test_repo_lint.py by F2) ----------------
 @test
 def no_client_data_tracked():

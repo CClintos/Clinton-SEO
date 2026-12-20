@@ -314,5 +314,22 @@
   "mode": "present",
   "pattern": "(?m)^## Retention and deletion$",
   "note": "references/36 must keep each E6 rule heading"
+ },
+ {
+  "id": "CR-60",
+  "wp": "B25",
+  "glob": [
+   "SKILL.md",
+   "README.md",
+   "references/**/*.md",
+   "templates/**/*",
+   "playbooks/**/*.md",
+   "examples/**/*.md"
+  ],
+  "mode": "only_with",
+  "flags": "i",
+  "pattern": "parasite seo|site reputation abuse|expired domain",
+  "with": "do not|never|abuse|not abuse|policy|only for|avoid|targets|risk|ranking signals|manual action|check",
+  "note": "parasite SEO and expired-domain abuse may be mentioned only as things not to do or to check"
  }
 ]

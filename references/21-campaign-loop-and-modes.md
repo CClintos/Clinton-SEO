@@ -20,6 +20,9 @@ New client: copy templates/client-brief.md and ask its 5 first-run questions fir
 3. Prioritise by lead value (references/14), implement safely (06), verify, measure.
 4. Log in the change log. Update the decisions list.
 
+## Traffic drop: check updates first
+Before blaming a site change, check whether Google announced an update that overlaps the drop: `python scripts/updates_check.py START END` (log in data/google-updates.json; also read status.search.google.com). Annotate the date in GA4 and Search Console so the next review sees it. An overlap is a lead, not proof: Google publishes no per-industry drop figures, a rollout can take weeks, and tracking breaks, site changes and seasonality come first. For a core update, wait until the rollout finishes plus a week before judging.
+
 ## Seasonality
 Check the previous year before declaring success or failure. December vs November can mislead for seasonal trades. Use scripts/content_decay.py on same period exports. Rule out tracking changes first.
 

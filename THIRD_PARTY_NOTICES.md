@@ -6,6 +6,9 @@ This skill learns from other open source projects. Where code or substantial str
 **Marketing Skills by Corey Haines**: https://github.com/coreyhaines31/marketingskills (MIT, copyright 2025 Corey Haines, text in licenses/marketingskills-MIT.txt)
 - tracking/snippets/*.js: the conversion-tracking detection snippets (phone-click, thank-you-page, generic-ajax-form, gravity-forms, contact-form-7, wpforms, elementor-forms, file-download).
 
+**claude-seo by AgriciDaniel**: https://github.com/AgriciDaniel/claude-seo (MIT, copyright 2026 AgriciDaniel, text in licenses/claude-seo-MIT.txt)
+- data/google-updates.json: copied as the seed of our Google updates log (63 entries to 2026-10-21, each citing a Google-owned URL, plus its separate unverified list). Later entries and the lookup script scripts/updates_check.py are ours.
+
 ## Adapted (rewritten in our own words, ideas and structure from)
 **Marketing Skills by Corey Haines** (MIT): form field cost rule and mobile form guidance, phone width first screen check (references/15); event and reliability tiers for tracking (tracking/README.md).
 **claude-seo-skill by Esha Sabir**: https://github.com/EshaRana17/claude-seo-skill (MIT, copyright 2026 Esha Sabir, text in licenses/claude-seo-skill-MIT.txt)
@@ -23,6 +26,6 @@ This skill learns from other open source projects. Where code or substantial str
 - Unlighthouse (MIT) via the seo-unlighthouse skill, where installed.
 
 ## Reviewed, nothing taken
-- AgriciDaniel/claude-seo (MIT): a large modular SEO skill. Its architecture was noted from a summary only and no content was reused.
+- AgriciDaniel/claude-seo (MIT): apart from the updates data file credited above, nothing else was reused; its architecture was noted from a summary only.
 
 Thank you to these authors.
