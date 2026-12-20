@@ -111,10 +111,39 @@ class FixtureServer:
         self.httpd.server_close()
 
 
+_BASH = []
+
+
+def bash_path():
+    """A bash that actually runs, or None. On Windows, plain "bash" can be the WSL launcher with no
+    Linux installed (as on GitHub's Windows runners), so prefer Git Bash and test with a real command."""
+    if _BASH:
+        return _BASH[0]
+    cands = []
+    if os.name == "nt":
+        for base in (os.environ.get("ProgramFiles", r"C:\Program Files"), os.environ.get("ProgramFiles(x86)", "")):
+            if base:
+                cands.append(os.path.join(base, "Git", "bin", "bash.exe"))
+    cands.append(shutil.which("bash"))
+    found = None
+    for c in cands:
+        if not c or not os.path.exists(c):
+            continue
+        try:
+            r = subprocess.run([c, "-c", "echo ok"], capture_output=True, text=True, timeout=20)
+        except Exception:
+            continue
+        if r.returncode == 0 and r.stdout.strip() == "ok":
+            found = c
+            break
+    _BASH.append(found)
+    return found
+
+
 def run_script(name, *args, rc=0, expect=(), expect_not=(), env=None, cwd=None, timeout=120):
     """Run scripts/<name> (or a .sh with bash). Asserts exit code and output substrings. Returns output."""
     path = SCRIPTS / name
-    cmd = (["bash", str(path)] if name.endswith(".sh") else [sys.executable, "-I", str(path)]) + [str(a) for a in args]
+    cmd = ([bash_path() or "bash", str(path)] if name.endswith(".sh") else [sys.executable, "-I", str(path)]) + [str(a) for a in args]
     e = dict(os.environ)
     e.update(env or {})
     r = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=timeout, env=e, cwd=cwd)

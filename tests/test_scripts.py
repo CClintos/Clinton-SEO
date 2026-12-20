@@ -5,7 +5,7 @@ Known defects are marked xfail with the work package that owns the fix (see ROAD
 No test touches the internet: everything runs against tests/fixtures on 127.0.0.1."""
 import json, os, pathlib, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from harness import FixtureServer, FIXTURES, ROOT, SCRIPTS, have, main, run_script, skip, tempdir, test
+from harness import FixtureServer, bash_path, FIXTURES, ROOT, SCRIPTS, have, main, run_script, skip, tempdir, test
 
 sys.path.insert(0, str(SCRIPTS))
 import _common  # noqa: E402
@@ -126,8 +126,9 @@ def indexnow_posts_payload():
 
 @test
 def backup_verify_sh():
-    if not have("bash") or not have("sha256sum"):
-        skip("bash or sha256sum not available (A4 adds a Python version)")
+    bash = bash_path()
+    if not bash or subprocess.run([bash, "-c", "command -v sha256sum"], capture_output=True).returncode != 0:
+        skip("no working bash with sha256sum (A4 adds a Python version)")
     d = tempdir()
     f = d / "page.html"
     f.write_text("<p>hello</p>", encoding="utf-8")
