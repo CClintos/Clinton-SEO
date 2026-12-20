@@ -1,5 +1,5 @@
 """Shared helpers (standard library only)."""
-import csv, pathlib, re, sys, urllib.request, urllib.parse, urllib.error
+import csv, gzip, pathlib, re, sys, urllib.request, urllib.parse, urllib.error
 from html.parser import HTMLParser
 
 # Printing non-ASCII text to a Windows console or pipe (cp1252) must not crash a check.
@@ -27,6 +27,37 @@ def read_text_any(path):
     UTF-8 with replacement characters so bad bytes show up as \ufffd instead of vanishing.
     Never depends on the Windows code page (cp1252), which turns an em dash into mojibake."""
     return decode_bytes(pathlib.Path(path).read_bytes())
+
+
+class _NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, *a, **k):
+        return None
+
+
+def fetch_bytes(url, timeout=20, follow=True, headers=False, limit=10_000_000):
+    """Return (status, body_bytes) or, with headers=True, (status, body_bytes, headers). Never raises:
+    status 0 means no response. Gzip bodies (.xml.gz sitemaps) are unpacked. follow=False returns the
+    3xx response itself so callers can walk redirect chains hop by hop."""
+    req = urllib.request.Request(url, headers={"User-Agent": UA})
+    opener = urllib.request.build_opener() if follow else urllib.request.build_opener(_NoRedirect)
+    st, body, hdr = 0, b"", {}
+    try:
+        with opener.open(req, timeout=timeout) as r:
+            st, body, hdr = r.status, r.read(limit), dict(r.headers)
+    except urllib.error.HTTPError as e:
+        st, hdr = e.code, dict(e.headers or {})
+        try:
+            body = e.read(limit)
+        except Exception:
+            body = b""
+    except Exception:
+        pass
+    if body[:2] == b"\x1f\x8b":
+        try:
+            body = gzip.decompress(body)
+        except Exception:
+            pass
+    return (st, body, hdr) if headers else (st, body)
 
 
 def fetch(url, timeout=20):

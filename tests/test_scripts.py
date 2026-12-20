@@ -87,41 +87,64 @@ def sitemap_check_static():
         run_script("sitemap_check.py", s.url("/sitemap.xml"), expect=["4 urls", "200", "Blocked drain plumber Sydney"])
 
 
-@test(xfail="A4", why="sitemap_check does not expand sitemap indexes")
+@test
 def sitemap_check_index():
     with FixtureServer("site-wp-like") as s:
-        run_script("sitemap_check.py", s.url("/sitemap_index.xml"), expect=["/blog/hello/", "/orphan/"])
+        run_script("sitemap_check.py", s.url("/sitemap_index.xml"), "--delay", "0", rc=1,
+                   expect=["index ", "2 child sitemap(s)", "/blog/hello/", "/orphan/", "noindex page listed in sitemap"])
 
 
-@test(xfail="A4", why="sitemap_check crashes with a traceback when the sitemap fetch fails (should exit 2 with one line)")
+@test
+def sitemap_check_robots_lastmod_and_gzip():
+    with FixtureServer("site-wp-like") as s:
+        run_script("sitemap_check.py", s.url("/"), "--no-pages", expect=["robots.txt lists 1 sitemap(s)", "2 child sitemap(s)"])
+    with FixtureServer("site-static") as s:
+        run_script("sitemap_check.py", s.url("/bad-lastmod.xml"), "--no-pages", rc=1,
+                   expect=["'01/12/2026' is not a W3C date"], expect_not=["+11:00' is not"])
+        st, body = _common.fetch_bytes(s.url("/tiny.xml.gz"))
+        assert st == 200 and body.startswith(b"<urlset>"), body[:40]
+
+
+@test
 def sitemap_check_failed_fetch():
-    out = run_script("sitemap_check.py", "http://127.0.0.1:9/sitemap.xml", rc=2)
-    assert "Traceback" not in out
+    out = run_script("sitemap_check.py", "http://127.0.0.1:9/sitemap.xml", rc=2, expect=["error: could not read sitemap"])
+    assert "Traceback" not in out and len(out.strip().splitlines()) == 1, out
 
 
 @test
 def redirect_check_301_and_302():
     with FixtureServer("site-static") as s:
-        out = run_script("redirect_check.py", s.base, DATA / "redirects-static.csv")
-    assert "OK  /old.html 301" in out and "BAD /temp.html 302" in out
+        out = run_script("redirect_check.py", s.base, DATA / "redirects-static.csv", rc=1)
+    assert "OK  /old.html 301" in out and "BAD /temp.html 302" in out and "temporary redirect" in out, out
 
 
-@test(xfail="A4", why="redirect_check treats a permanent 308 as BAD")
+@test
 def redirect_check_308_passes():
     with FixtureServer("site-static") as s:
         run_script("redirect_check.py", s.base, DATA / "redirects-308.csv", expect=["OK"], expect_not=["BAD"])
 
 
-@test(xfail="A4", why="redirect_check does not follow and report a full chain")
+@test
 def redirect_check_chain_reported():
     with FixtureServer("site-wp-like") as s:
-        run_script("redirect_check.py", s.base, DATA / "redirects-chain.csv", expect=["/older-services/", "/services-v2/", "3 hops"])
+        run_script("redirect_check.py", s.base, DATA / "redirects-chain.csv", rc=1,
+                   expect=["chain of 3 hops: /old-services/ 301 -> /older-services/ 302 -> /services-v2/ 308 -> /services/", "temporary redirect"])
 
 
-@test(xfail="A4", why="redirect_check does not detect loops")
+@test
 def redirect_check_loop_detected():
     with FixtureServer("site-wp-like") as s:
-        run_script("redirect_check.py", s.base, DATA / "redirects-loop.csv", expect=["loop detected"])
+        run_script("redirect_check.py", s.base, DATA / "redirects-loop.csv", rc=1, expect=["loop detected"])
+
+
+@test
+def redirect_check_unreachable_and_header():
+    d = tempdir()
+    (d / "r.csv").write_text("old_path,new_path\n# comment\n/old.html,/new.html\n", encoding="utf-8")
+    out = run_script("redirect_check.py", "http://127.0.0.1:9", d / "r.csv", rc=2, expect=["could not be reached"])
+    assert "Traceback" not in out
+    with FixtureServer("site-static") as s:
+        run_script("redirect_check.py", s.base, d / "r.csv", rc=0, expect=["OK  /old.html 301"], expect_not=["old_path", "comment"])
 
 
 @test
@@ -134,6 +157,28 @@ def indexnow_posts_payload():
     body = json.loads(posts[0]["body"])
     assert body["host"] == "example.com.au" and body["key"] == "abc123" and len(body["urlList"]) == 2
     assert body["keyLocation"] == "https://example.com.au/abc123.txt"
+
+
+@test
+def backup_verify_py_hashes_and_backup():
+    src = FIXTURES / "backup" / "site"
+    expected = (FIXTURES / "backup" / "expected-sha256.txt").read_text(encoding="utf-8")
+    out = run_script("backup_verify.py", "--hash", src)
+    assert out.strip().splitlines() == expected.strip().splitlines(), out
+    d = tempdir()
+    import shutil
+    shutil.copytree(src, d / "site")
+    run_script("backup_verify.py", d / "site", "pre-edit", expect=["OK ", "(2 files, sha256 match)"])
+    run_script("backup_verify.py", d / "site", "pre-edit", rc=1, expect=["backup exists"])
+    (d / "one.html").write_text("x", encoding="utf-8")
+    run_script("backup_verify.py", d / "one.html", "t", expect=["(1 file, sha256 match)"])
+    run_script("backup_verify.py", d / "missing.html", "t", rc=2, expect=["not found"])
+    bash = bash_path()
+    if not bash or subprocess.run([bash, "-c", "command -v sha256sum"], capture_output=True).returncode != 0:
+        skip("python hashes match the stored list; no working bash with sha256sum to compare the .sh output")
+    rel = "index.html"
+    sh = subprocess.run([bash, "-c", 'sha256sum < "$1"', "_", str(src / rel)], capture_output=True, text=True).stdout.split()[0]
+    assert sh + "  " + rel in out, (sh, out)
 
 
 @test

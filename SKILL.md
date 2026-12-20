@@ -65,7 +65,7 @@ Goal: more qualified enquiries and customers from organic search, Google Maps an
 
 ## Scripts (Python 3.10+, standard library only)
 Run them with `python scripts/NAME.py` on Windows and `python3 scripts/NAME.py` on macOS and Linux (on Windows, `python3` is often the Microsoft Store stub, not Python). Self test: `python -I tests/test_scripts.py` (Windows) or `python3 -I tests/test_scripts.py`. Files are read as UTF-8 on every platform.
-Publishing and safety: check_copy.py, html_check.py, sitemap_check.py, redirect_check.py, indexnow.py, backup_verify.sh.
+Publishing and safety: check_copy.py, html_check.py, sitemap_check.py, redirect_check.py, indexnow.py, backup_verify.py (any OS; backup_verify.sh is the older bash version).
 Evidence and opportunities:
 - crawl_audit.py: crawl a site (plus sitemap), indexability, titles, h1, canonicals, thin pages, forms, tel links; writes crawl.csv and links.csv.
 - internal_links.py: orphans, weakly linked pages, suggested links (uses the crawl output).
