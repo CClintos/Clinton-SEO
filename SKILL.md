@@ -47,7 +47,7 @@ Other SEO skills may be installed (for example seo-technical, seo-schema, seo-lo
 
 ## Scripts (Python 3.10+, standard library only)
 Run with `python scripts/NAME.py` on Windows and `python3 scripts/NAME.py` on macOS and Linux (on Windows `python3` is often the Microsoft Store stub). Self test: `python -I tests/test_scripts.py` and `python -I tests/test_content_rules.py`.
-- Evidence: crawl_audit (sitemap index, redirect chains, soft 404, staging, --prospect, --rendered, --topic-check), internal_links, gsc_opportunities (CSV or API/MCP JSON; --mode page-query), content_decay, ai_crawler_check (AI bots can reach the site), keyword_cluster (--serps), topical_map, content_overlap (--all-pairs, --ngrams), schema_validate, conversion_check, performance_check, seo_diff, lead_report (--redact).
+- Evidence: crawl_audit (sitemap index, redirect chains, soft 404, staging, --prospect, --rendered, --topic-check), internal_links, gsc_opportunities (CSV or API/MCP JSON; --mode page-query|ai-share; --regex-preset), index_coverage, drop_triage, gsc_snapshot, content_decay, ai_crawler_check (AI bots can reach the site), keyword_cluster (--serps), topical_map, content_overlap (--all-pairs, --ngrams), schema_validate, conversion_check, performance_check, seo_diff, lead_report (--redact).
 - Publishing safety: backup_verify, check_copy (--style per client), html_check, sitemap_check, redirect_check, indexnow. Local: gbp_score (profile completeness).
 Tracking code: tracking/ (GA4 bridge and lead snippets; credits in THIRD_PARTY_NOTICES.md). Connected mode (Search Console, GA4 via MCP or API) only when the owner authorises it: integrations/README.md.
 

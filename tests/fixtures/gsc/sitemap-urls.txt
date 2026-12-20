@@ -1,0 +1,4 @@
+https://example.test/
+https://example.test/hot-water/
+https://example.test/blog/a/
+https://example.test/contact/

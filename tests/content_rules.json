@@ -243,6 +243,15 @@
   "note": "POLA rule is not labelled unverified"
  },
  {
+  "id": "CR-31",
+  "wp": "C12",
+  "glob": "references/21-campaign-loop-and-modes.md",
+  "mode": "present",
+  "flags": "i",
+  "pattern": "AI rows are a subset",
+  "note": "AI scope rows are never added to default totals"
+ },
+ {
   "id": "CR-52-01",
   "wp": "E1",
   "glob": "templates/access-request-checklist.md",

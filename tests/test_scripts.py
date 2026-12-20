@@ -200,6 +200,58 @@ def gbp_score_normalisation():
 
 
 @test
+def gsc_regex_presets_and_envelope():
+    q = tempdir() / "q.csv"
+    q.write_text("Top queries,Clicks,Impressions,CTR,Position\nhow much does a plumber cost,5,100,5%,8\nplumber near me,3,80,3%,9\nbest emergency plumber in sydney cbd,1,50,2%,12\nace plumbing,9,20,45%,1\n", encoding="utf-8")
+    out = run_script("gsc_opportunities.py", q, "--regex-preset", "questions", expect=["4 rows read", "1 after filters"])
+    assert "how much" in out or "1 rows" in out
+    run_script("gsc_opportunities.py", q, "--regex-preset", "long-tail", expect=["2 after filters"])
+    run_script("gsc_opportunities.py", q, "--regex-preset", "commercial", "--exclude-regex", "(?i)ace", expect=["3 after filters"])
+    run_script("gsc_opportunities.py", q, "--regex", "x" * 5000, rc=2, expect=["4,096"])
+    run_script("gsc_opportunities.py", q, "--regex", "(", rc=2, expect=["bad include pattern"])
+
+
+@test
+def gsc_ai_share_is_a_subset_never_added():
+    out = run_script("gsc_opportunities.py", GSC / "default-scope.json", "--mode", "ai-share", "--ai", GSC / "ai-scope.json",
+                     expect=["AI share of impressions: 15.0%  (300 of 2000)", "never added to the default totals", "AI-visible with zero AI clicks: 1", "how much does a plumber cost", "position is not reported"])
+    assert "1300" not in out and "1,300" not in out, "AI rows must not be added to default totals"
+    run_script("gsc_opportunities.py", GSC / "default-scope.json", "--mode", "ai-share", "--ai", GSC / "ai-too-big.json", expect=["AI impressions exceed default"])
+    run_script("gsc_opportunities.py", GSC / "default-scope.json", "--mode", "ai-share", rc=2, expect=["--ai"])
+
+
+@test
+def index_coverage_flags_findings():
+    out = run_script("index_coverage.py", GSC / "inspect.json", "--sitemap-urls", GSC / "sitemap-urls.txt", "--money", GSC / "money.txt", rc=1,
+                     expect=["3 URL(s) inspected of 4 in the sitemap list (1 not inspected)", "MONEY PAGE  https://example.test/hot-water/", "Crawled - currently not indexed",
+                             "different canonical", "last crawled", "Money pages not yet inspected: 1", "Google's indexed version"])
+    run_script("index_coverage.py", GSC / "api.json", rc=2, expect=["no inspection results"])
+
+
+@test
+def drop_triage_concentration_and_updates():
+    out = run_script("drop_triage.py", GSC / "ui-percent.csv", GSC / "ui-low-ctr.csv", "--by", "query", "--after-start", "2026-12-01", "--after-end", "2026-12-20",
+                     expect=["Clicks 59 -> 5", "Biggest losers", "brandco plumbing", "account for 100% of the loss", "Google updates around the after period", "lead, not proof"])
+    run_script("drop_triage.py", GSC / "api-page-query.json", GSC / "api-page-query.json", "--by", "device", rc=2, expect=["no device"])
+
+
+@test
+def gsc_snapshot_idempotent_and_envelope():
+    out_dir = tempdir() / "arch"
+    for _ in range(2):
+        run_script("gsc_snapshot.py", GSC / "api-page-query.json", "--site", "client-a", "--month", "2026-11", "--kind", "page-query", "--out", out_dir,
+                   expect=["Archived 5 page-query row(s)", "Coverage envelope"])
+    files = sorted(p.name for p in (out_dir / "client-a" / "2026-11").iterdir())
+    assert files == ["envelope.json", "page-query.csv"], files
+    env = json.loads((out_dir / "client-a" / "2026-11" / "envelope.json").read_text(encoding="utf-8"))["page-query"]
+    assert env["rows"] == 5 and env["possibly_truncated"] is False and len(env["source_sha256"]) == 64
+    assert len((out_dir / "client-a" / "2026-11" / "page-query.csv").read_text(encoding="utf-8").splitlines()) == 6
+    run_script("gsc_snapshot.py", GSC / "ui-1000.csv", "--site", "client-a", "--month", "2026-11", "--kind", "query", "--out", out_dir, "--ctr-format", "percent", expect=["POSSIBLY TRUNCATED"])
+    run_script("gsc_snapshot.py", GSC / "api.json", "--site", "../x", "--month", "2026-11", "--kind", "query", rc=2, expect=["--site"])
+    run_script("gsc_snapshot.py", GSC / "api.json", "--site", "a", "--month", "2026-13", "--kind", "query", rc=2, expect=["YYYY-MM"])
+
+
+@test
 def internal_links_resolve_redirects():
     site = make_site({"index.html": mini_page("Home page about boats", "Boats " * 60, '<a href="/old/">old</a>'), "new/index.html": mini_page("New page about boats", "Boats " * 60)},
                      routes={"/old/": {"status": 301, "location": "/new/"}})

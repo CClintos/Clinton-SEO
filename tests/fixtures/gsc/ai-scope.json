@@ -1,0 +1,23 @@
+{
+ "dimensions": [
+  "query"
+ ],
+ "rows": [
+  {
+   "keys": [
+    "how much does a plumber cost"
+   ],
+   "clicks": 0,
+   "impressions": 200,
+   "ctr": 0.0
+  },
+  {
+   "keys": [
+    "hot water repair"
+   ],
+   "clicks": 2,
+   "impressions": 100,
+   "ctr": 0.02
+  }
+ ]
+}

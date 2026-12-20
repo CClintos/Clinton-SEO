@@ -1,0 +1,47 @@
+[
+ {
+  "url": "https://example.test/",
+  "inspectionResult": {
+   "indexStatusResult": {
+    "verdict": "PASS",
+    "coverageState": "Submitted and indexed",
+    "robotsTxtState": "ALLOWED",
+    "indexingState": "INDEXING_ALLOWED",
+    "pageFetchState": "SUCCESSFUL",
+    "googleCanonical": "https://example.test/",
+    "userCanonical": "https://example.test/",
+    "lastCrawlTime": "2099-01-01T00:00:00Z"
+   }
+  }
+ },
+ {
+  "url": "https://example.test/hot-water/",
+  "inspectionResult": {
+   "indexStatusResult": {
+    "verdict": "NEUTRAL",
+    "coverageState": "Crawled - currently not indexed",
+    "robotsTxtState": "ALLOWED",
+    "indexingState": "INDEXING_ALLOWED",
+    "pageFetchState": "SUCCESSFUL",
+    "googleCanonical": "",
+    "userCanonical": "https://example.test/hot-water/",
+    "lastCrawlTime": "2020-01-01T00:00:00Z"
+   }
+  }
+ },
+ {
+  "url": "https://example.test/blog/a/",
+  "inspectionResult": {
+   "indexStatusResult": {
+    "verdict": "PASS",
+    "coverageState": "Submitted and indexed",
+    "robotsTxtState": "ALLOWED",
+    "indexingState": "INDEXING_ALLOWED",
+    "pageFetchState": "SUCCESSFUL",
+    "googleCanonical": "https://example.test/blog/b/",
+    "userCanonical": "https://example.test/blog/a/",
+    "lastCrawlTime": "2099-01-01T00:00:00Z"
+   }
+  }
+ }
+]

@@ -1,20 +1,35 @@
 #!/usr/bin/env python3
 """Turn Search Console data into a prioritised opportunity list.
 Usage: gsc_opportunities.py EXPORT [--brand "word1,word2"] [--brand-regex REGEX] [--top 15]
-                            [--ctr-format percent|fraction] [--mode opportunities|page-query]
+                            [--ctr-format percent|fraction] [--mode opportunities|page-query|ai-share]
+                            [--regex-preset questions|commercial|long-tail] [--regex RE] [--exclude-regex RE] [--ai AI_EXPORT]
 EXPORT is a UI export (Queries.csv or Pages.csv, English or localised column names) or Search Analytics
 API / MCP JSON. CTR scale comes from the format: "%" in a CSV means percent, JSON means fraction, and a
 CSV with plain numbers needs --ctr-format. Brand terms match whole words only.
+--regex-preset / --regex keep only queries that match; --exclude-regex drops matches (use it for brand terms, since RE2 has no
+lookaheads). Patterns are written to work in both Python and Google's RE2, and Search Console limits a filter to 4,096 characters.
+--mode ai-share --ai FILE compares an AI-scope export (Search Analytics scope=generativeAi, or the UI CSV) with the default-scope
+EXPORT. AI rows are a subset of default rows, so AI share = AI / default and the two are never added together.
 --mode page-query needs query and page per row (API or MCP JSON with dimensions query,page) and lists
 queries where two or more URLs have impressions: cannibalisation candidates from real data."""
 import sys, os, argparse
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from _gsc import load, brand_matcher, GscError, fail
+import re
+
+PRESETS = {
+    "questions": r"(?i)^(who|what|where|when|why|how|which|can|does|is|are|should|do)\b",
+    "commercial": r"(?i)\b(how (much|long|to|do)|what is|cost|price|near me|vs|versus|best|cheap|emergency)\b",
+    "long-tail": r"^(\S+\s){4,}\S+$",
+}
+FILTER_LIMIT = 4096
 
 ap = argparse.ArgumentParser()
 ap.add_argument("export"); ap.add_argument("--brand", default=""); ap.add_argument("--brand-regex", default="")
 ap.add_argument("--top", type=int, default=15); ap.add_argument("--ctr-format", choices=["percent", "fraction"])
-ap.add_argument("--mode", choices=["opportunities", "page-query"], default="opportunities")
+ap.add_argument("--mode", choices=["opportunities", "page-query", "ai-share"], default="opportunities")
+ap.add_argument("--regex-preset", choices=sorted(PRESETS)); ap.add_argument("--regex", default=""); ap.add_argument("--exclude-regex", default="")
+ap.add_argument("--ai")
 a = ap.parse_args()
 try:
     rows, info = load(a.export, a.ctr_format, need_ctr=a.mode == "opportunities")
@@ -23,6 +38,56 @@ except (GscError, OSError) as e:
 for w in info["warnings"]:
     print("WARNING:", w)
 isb = brand_matcher(a.brand, a.brand_regex)
+inc = a.regex or (PRESETS[a.regex_preset] if a.regex_preset else "")
+filters = []
+for label, rx in (("include", inc), ("exclude", a.exclude_regex)):
+    if not rx:
+        continue
+    if len(rx) > FILTER_LIMIT:
+        fail(f"the {label} pattern is {len(rx)} characters; Search Console filters are limited to {FILTER_LIMIT:,}")
+    try:
+        re.compile(rx)
+    except re.error as e:
+        fail(f"bad {label} pattern: {e}")
+    filters.append(f"{label} /{rx}/")
+n_before = len(rows)
+if inc:
+    rows = [r for r in rows if re.search(inc, r["query"] or r["key"])]
+if a.exclude_regex:
+    rows = [r for r in rows if not re.search(a.exclude_regex, r["query"] or r["key"])]
+envelope = f"Coverage: {n_before} rows read ({info['source']}, dimensions {','.join(info['dims'])}); {len(rows)} after filters" + (f" [{'; '.join(filters)}]" if filters else " [no filters]") + (". POSSIBLY TRUNCATED, see warning above." if info["warnings"] else ".")
+print(envelope + "\n")
+
+if a.mode == "ai-share":
+    if not a.ai:
+        fail("--mode ai-share needs --ai FILE (the generativeAi-scope export)")
+    try:
+        ai_rows, ai_info = load(a.ai, a.ctr_format, need_ctr=False)
+    except (GscError, OSError) as e:
+        fail(e)
+    for w in ai_info["warnings"]:
+        print("WARNING (AI file):", w)
+    if inc:
+        ai_rows = [r for r in ai_rows if re.search(inc, r["query"] or r["key"])]
+    if a.exclude_regex:
+        ai_rows = [r for r in ai_rows if not re.search(a.exclude_regex, r["query"] or r["key"])]
+    d_imp, d_clk = sum(r["imp"] for r in rows), sum(r["clicks"] for r in rows)
+    a_imp, a_clk = sum(r["imp"] for r in ai_rows), sum(r["clicks"] for r in ai_rows)
+    if not d_imp:
+        fail("the default-scope export has no impressions")
+    if a_imp > d_imp:
+        print("WARNING: AI impressions exceed default impressions. Check that the two exports cover the same dates, dimensions and filters; AI rows should be a subset.")
+    print(f"AI-scope rows: {len(ai_rows)} ({ai_info['source']}). AI rows are a subset of the default rows, so they are never added to the default totals.")
+    print(f"AI share of impressions: {a_imp / d_imp * 100:.1f}%  ({a_imp:.0f} of {d_imp:.0f})")
+    print(f"AI share of clicks: {(a_clk / d_clk * 100) if d_clk else 0:.1f}%  ({a_clk:.0f} of {d_clk:.0f})")
+    d_ctr, a_ctr = d_clk / d_imp * 100, (a_clk / a_imp * 100 if a_imp else 0)
+    print(f"CTR: AI {a_ctr:.2f}% vs overall {d_ctr:.2f}%")
+    zero = sorted([r for r in ai_rows if r["imp"] > 0 and r["clicks"] == 0], key=lambda r: -r["imp"])
+    print(f"\nAI-visible with zero AI clicks: {len(zero)}")
+    for r in zero[:a.top]:
+        print(f"   imp {r['imp']:6.0f}  {r['key'][:90]}")
+    print("\nAI Overviews and AI Mode cannot be separated in this data, and position is not reported for AI rows. Appearing is not the same as being clicked: use this as a visibility signal, not a ranking.")
+    sys.exit(0)
 
 if a.mode == "page-query":
     if not all(d in info["dims"] for d in ("query", "page")) or not any(r["query"] and r["page"] for r in rows):
