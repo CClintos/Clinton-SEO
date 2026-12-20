@@ -9,7 +9,7 @@ Contents
 - references/ (21 files): phases 0 to 7, trial playbook, audit triage, AI visibility, copy quality, lessons, plus v2 modules: commercial opportunity, CRO, lead tracking, advanced local, competitors, original content, rule corrections, campaign loop.
 - playbooks/industries/ and playbooks/platforms/: what to emphasise per industry, and per CMS.
 - templates/: profile, change log, decisions, briefs, registers, report, CRO review, competitor matrix.
-- scripts/: python 3 standard library only (crawl, links, Search Console opportunities, clusters, overlap, schema, conversion, diff, performance, decay, lead report, plus the publishing safety checks). Self test (offline): `python -I tests/test_scripts.py` and `python -I tests/test_content_rules.py` on Windows, `python3 -I ...` on macOS and Linux. Known defects show as xfail with the ROADMAP work package that fixes them.
+- scripts/: python 3 standard library only (crawl, links, Search Console opportunities, clusters, overlap, schema, conversion, diff, performance, decay, lead report, plus the publishing safety checks). Self test (offline): `python -I tests/test_scripts.py` and `python -I tests/test_content_rules.py` on Windows, `python3 -I ...` on macOS and Linux. Known defects show as xfail with the ROADMAP work package that fixes them. CI (.github/workflows/tests.yml) runs both on Windows and Ubuntu with Python 3.10 (oldest supported) and 3.14 (latest stable).
 - tracking/: tested GA4 lead event snippets (forms, phone taps, thank you page, downloads) and a GA4 bridge.
 - integrations/, sources/, examples/, licenses/, CHANGELOG.md, THIRD_PARTY_NOTICES.md.
 
