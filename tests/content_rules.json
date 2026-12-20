@@ -148,6 +148,134 @@
   "note": "the Custom Search JSON API is closed and shuts down on 1 Jan 2027"
  },
  {
+  "id": "CR-52-01",
+  "wp": "E1",
+  "glob": "templates/access-request-checklist.md",
+  "mode": "present",
+  "pattern": "Business Profile",
+  "note": "access checklist covers every platform and the auDA registrant check"
+ },
+ {
+  "id": "CR-52-02",
+  "wp": "E1",
+  "glob": "templates/access-request-checklist.md",
+  "mode": "present",
+  "pattern": "Search Console",
+  "note": "access checklist covers every platform and the auDA registrant check"
+ },
+ {
+  "id": "CR-52-03",
+  "wp": "E1",
+  "glob": "templates/access-request-checklist.md",
+  "mode": "present",
+  "pattern": "Google Analytics 4",
+  "note": "access checklist covers every platform and the auDA registrant check"
+ },
+ {
+  "id": "CR-52-04",
+  "wp": "E1",
+  "glob": "templates/access-request-checklist.md",
+  "mode": "present",
+  "pattern": "Tag Manager",
+  "note": "access checklist covers every platform and the auDA registrant check"
+ },
+ {
+  "id": "CR-52-05",
+  "wp": "E1",
+  "glob": "templates/access-request-checklist.md",
+  "mode": "present",
+  "pattern": "Bing Webmaster",
+  "note": "access checklist covers every platform and the auDA registrant check"
+ },
+ {
+  "id": "CR-52-06",
+  "wp": "E1",
+  "glob": "templates/access-request-checklist.md",
+  "mode": "present",
+  "pattern": "Clarity",
+  "note": "access checklist covers every platform and the auDA registrant check"
+ },
+ {
+  "id": "CR-52-07",
+  "wp": "E1",
+  "glob": "templates/access-request-checklist.md",
+  "mode": "present",
+  "pattern": "Apple Business",
+  "note": "access checklist covers every platform and the auDA registrant check"
+ },
+ {
+  "id": "CR-52-08",
+  "wp": "E1",
+  "glob": "templates/access-request-checklist.md",
+  "mode": "present",
+  "pattern": "Bing Places",
+  "note": "access checklist covers every platform and the auDA registrant check"
+ },
+ {
+  "id": "CR-52-09",
+  "wp": "E1",
+  "glob": "templates/access-request-checklist.md",
+  "mode": "present",
+  "pattern": "Meta",
+  "note": "access checklist covers every platform and the auDA registrant check"
+ },
+ {
+  "id": "CR-52-10",
+  "wp": "E1",
+  "glob": "templates/access-request-checklist.md",
+  "mode": "present",
+  "pattern": "LinkedIn",
+  "note": "access checklist covers every platform and the auDA registrant check"
+ },
+ {
+  "id": "CR-52-11",
+  "wp": "E1",
+  "glob": "templates/access-request-checklist.md",
+  "mode": "present",
+  "pattern": "CMS",
+  "note": "access checklist covers every platform and the auDA registrant check"
+ },
+ {
+  "id": "CR-52-12",
+  "wp": "E1",
+  "glob": "templates/access-request-checklist.md",
+  "mode": "present",
+  "pattern": "Hosting and DNS",
+  "note": "access checklist covers every platform and the auDA registrant check"
+ },
+ {
+  "id": "CR-52-13",
+  "wp": "E1",
+  "glob": "templates/access-request-checklist.md",
+  "mode": "present",
+  "pattern": "registrar",
+  "note": "access checklist covers every platform and the auDA registrant check"
+ },
+ {
+  "id": "CR-52-14",
+  "wp": "E1",
+  "glob": "templates/access-request-checklist.md",
+  "mode": "present",
+  "pattern": "whois\\.auda\\.org\\.au",
+  "note": "access checklist covers every platform and the auDA registrant check"
+ },
+ {
+  "id": "CR-52-15",
+  "wp": "E1",
+  "glob": "templates/offboarding-checklist.md",
+  "mode": "present",
+  "pattern": "(?s)confirm.{0,80}owner.*Remove our users.*references/36",
+  "note": "offboarding removes access only after owner confirmation and triggers retention"
+ },
+ {
+  "id": "CR-52-16",
+  "wp": "E1",
+  "glob": "templates/access-register.csv",
+  "mode": "present",
+  "pattern": "removal_date",
+  "note": "access register has a removal date column"
+ },
+ {
   "id": "CR-55-consent",
   "wp": "E6",
   "glob": "references/36-msp-data-handling.md",
