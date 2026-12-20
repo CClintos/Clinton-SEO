@@ -128,5 +128,23 @@
   "mode": "absent",
   "pattern": "errors\\s*=\\s*[\"']ignore[\"']|decode\\([^)]*[\"']ignore[\"']\\)",
   "note": "never drop undecodable bytes; use _common.read_text_any or decode_bytes"
+ },
+ {
+  "id": "CR-21",
+  "wp": "A8",
+  "glob": [
+   "SKILL.md",
+   "README.md",
+   "references/**/*.md",
+   "templates/**/*",
+   "playbooks/**/*.md",
+   "integrations/**/*.md",
+   "examples/**/*.md"
+  ],
+  "mode": "only_with",
+  "flags": "i",
+  "pattern": "custom search (json )?api",
+  "with": "shut down 1 jan 2027|discontinued on 1 jan 2027|closed to new customers",
+  "note": "the Custom Search JSON API is closed and shuts down on 1 Jan 2027"
  }
 ]

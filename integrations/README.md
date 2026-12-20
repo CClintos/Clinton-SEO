@@ -16,3 +16,5 @@ The skill works with no connections (free standalone mode): CSV exports, the cra
 | CRM or leads | templates/lead-register.csv | CRM export into scripts/lead_report.py |
 
 Never store API keys, tokens or client data in this repository. Use environment variables (for example PSI_API_KEY) or the local MCP configuration.
+
+Free limits, sign-up needs and links for every tool, plus a quota cheat-sheet: references/02-free-tool-stack.md.
