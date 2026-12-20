@@ -11,7 +11,7 @@ Record both.
 1. Which businesses show up consistently in organic results.
 2. Which appear in the map pack (check from several points, references/17).
 3. What page types Google rewards for this intent (service pages, directory lists, guides, product pages, videos). If the results are all lists and you plan a service page, you may be building the wrong thing. Use `seo-sxo` style SERP reading.
-4. Which directories and marketplaces dominate, and whether the client is on them.
+4. Which directories and marketplaces dominate, and whether the client is on them. Check each one still operates before recommending it (references/17, Platform status).
 5. What offers competitors use (free quote, fixed price, guarantee, response time).
 6. What customers praise and complain about in competitor reviews.
 7. Who links to or recommends them (free backlink checkers, local associations, press).

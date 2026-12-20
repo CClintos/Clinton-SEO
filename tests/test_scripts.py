@@ -202,6 +202,13 @@ def html_check_flags_problems():
 
 
 @test
+def html_check_retired_local_links():
+    run_script("html_check.py", PAGES / "local-stale.html", rc=1,
+               expect=["retired Business Profile website link: https://example-plumbing.business.site/", "'message us on Google' CTA"])
+    run_script("html_check.py", PAGES / "good.html", expect_not=["business.site", "message us on Google"], rc=None)
+
+
+@test
 def check_copy_stock_phrases():
     run_script("check_copy.py", PAGES / "copy-stock.html", rc=1, expect=["stock phrase: seamless", "stock phrase: robust"])
     run_script("check_copy.py", PAGES / "copy-clean.html", rc=0, expect=["1 files, 0 with issues"])

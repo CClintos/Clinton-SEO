@@ -9,7 +9,7 @@ Google describes local ranking as relevance, distance and prominence. Suburb pag
 - Business name on the profile must match the real trading name used on signage and the website.
 
 ## 2. Profile quality
-Primary and secondary categories (check what top competitors use, via free tools or by viewing their profiles), services list, service areas, hours, photos of real work, products, posts, attributes, Q&A, booking link, correct website landing page (the most relevant page, not always the home page). Edits are owner approved.
+Primary and secondary categories (check what top competitors use, via free tools or by viewing their profiles), services list, service areas, hours, photos of real work, products, posts, attributes, booking link, correct website landing page (the most relevant page, not always the home page). Edits are owner approved.
 
 ## 3. Check rankings the way customers see them
 Map results change by the searcher's location. Check representative points across the service area (suburb centres, the business address, the best customer areas), on mobile, signed out or in a private window. Record in a simple grid (point, term, map position, who is above). `seo-maps` or a geo grid tool can automate this if the owner approves a paid or trial source; otherwise do a manual sample of 5 to 9 points and call it a sample.
@@ -28,3 +28,10 @@ One profile per real location, one page per location with unique content (staff,
 
 ## 8. Connect Maps to leads
 Use tagged landing page links on the profile (UTM source=gbp, medium=organic) so GA4 shows profile visits and enquiries. Record profile calls, direction requests and website clicks monthly in the lead register.
+
+## Platform status (checked 20 Dec 2026; platform features change, so verify in the live profile before recommending)
+- **Google Business Profile:** public Q&A is gone from Maps (Dec 2025), replaced by an AI "Ask" feature that answers from the profile and reviews; the Q&A API closed on 3 Nov 2025. Put real customer questions on the website and in the services and description fields. Chat and call history ended on 31 Jul 2024: do not offer "Message us on Google" as a contact route. Business Profile websites (*.business.site) were retired in 2024 and now return page not found: replace any links to them.
+- **Apple Business** (renamed from Apple Business Connect on 15 Apr 2026 in Australia): free; existing place cards, photos and details moved across automatically; place cards can show offers and products. Apple Maps ads are US and Canada only.
+- **Bing Places** (now at bing.com/forbusiness, Oct 2025): can import from Google Business Profile. Once synced, Google data overwrites Bing edits, so fix Google first, then sync. Sources disagree on whether you can choose which locations import: check the live import screen, and for a multi-client agency use the client's own Google account.
+- **Google Local Services Ads:** not available in Australia (US, Canada, UK, Ireland and parts of Western Europe only).
+- **Australian directories:** Oneflare closed on 30 Jun 2026 and redirects to Airtasker; remove it from listing plans and listings registers. Factual merged into Foursquare in 2020; there is no separate Factual listing.

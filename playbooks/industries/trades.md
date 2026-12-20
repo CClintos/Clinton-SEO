@@ -21,3 +21,4 @@ Check state licensing display rules in the business's state. Price claims must b
 ## Always also
 - Commercial opportunity register (references/14), CRO (15), lead tracking (16), local (17) where there is a local element.
 - Label advice as confirmed, evidence informed or experimental (references/20).
+- Lead marketplaces and ads: Google Local Services Ads do not run in Australia, and Oneflare closed on 30 Jun 2026 (now Airtasker). Check what still operates before recommending a marketplace (references/17, Platform status).

@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Structure check for HTML files. Usage: html_check.py FILE_OR_DIR ...
 Flags unbalanced tags (div, section, nav, main, header, footer, ul, ol, table, a, p),
-h1 count != 1, missing title/canonical, nav or footer missing, JSON-LD that does not parse."""
+h1 count != 1, missing title/canonical, nav or footer missing, JSON-LD that does not parse,
+links to retired Google Business Profile websites (*.business.site) and "message us on Google" CTAs
+(Business Profile chat ended 31 Jul 2024)."""
 import sys, re, json, pathlib
 import os as _os, sys as _sys
 _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
@@ -30,6 +32,10 @@ def check(p):
     if not re.search(r'(?i)rel=["\']canonical',raw): out.append("no canonical")
     if not re.search(r"(?i)<nav[\s>]",raw): out.append("no nav")
     if not re.search(r"(?i)<footer[\s>]",raw): out.append("no footer")
+    for m in sorted(set(re.findall(r'(?i)https?://[a-z0-9-]+\.business\.site\b[^\s"\'<>]*',raw))):
+        out.append("retired Business Profile website link: "+m[:80])
+    if re.search(r"(?i)(message|chat with) us (on|via) google|google business (chat|messag)",re.sub(r"(?s)<[^>]+>"," ",raw)):
+        out.append("'message us on Google' CTA: Business Profile chat ended 31 Jul 2024")
     for m in re.finditer(r'(?is)<script[^>]+application/ld\+json[^>]*>(.*?)</script>',raw):
         try: json.loads(m.group(1))
         except Exception as e: out.append("bad JSON-LD: "+str(e)[:40])

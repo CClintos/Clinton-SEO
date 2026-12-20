@@ -51,6 +51,57 @@
   "note": "Indexing API is only for JobPosting and BroadcastEvent in VideoObject pages"
  },
  {
+  "id": "CR-04",
+  "wp": "A6",
+  "glob": [
+   "SKILL.md",
+   "README.md",
+   "references/**/*.md",
+   "templates/**/*",
+   "playbooks/**/*.md",
+   "examples/**/*.md"
+  ],
+  "mode": "only_with",
+  "flags": "i",
+  "pattern": "apple business connect",
+  "with": "renamed|replaced|formerly|was",
+  "note": "Apple Business Connect became Apple Business on 15 Apr 2026"
+ },
+ {
+  "id": "CR-05",
+  "wp": "A6",
+  "glob": [
+   "SKILL.md",
+   "README.md",
+   "references/**/*.md",
+   "templates/**/*",
+   "playbooks/**/*.md",
+   "examples/**/*.md"
+  ],
+  "mode": "only_with",
+  "flags": "i",
+  "pattern": "\\bq&a\\b|questions and answers|\\bgbp chat|business profile chat|message us (on|via) google",
+  "with": "gone|ended|replaced|retired|closed|discontinued|do not|never|no longer",
+  "note": "GBP Q&A (Dec 2025) and chat (Jul 2024) are gone; never recommend them as actions"
+ },
+ {
+  "id": "CR-06",
+  "wp": "A6",
+  "glob": [
+   "SKILL.md",
+   "README.md",
+   "references/**/*.md",
+   "templates/**/*",
+   "playbooks/**/*.md",
+   "examples/**/*.md"
+  ],
+  "mode": "only_with",
+  "flags": "i",
+  "pattern": "oneflare",
+  "with": "closed|check status",
+  "note": "Oneflare closed on 30 Jun 2026"
+ },
+ {
   "id": "CR-07",
   "wp": "A2",
   "glob": [

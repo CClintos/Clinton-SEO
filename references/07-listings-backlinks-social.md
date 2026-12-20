@@ -2,10 +2,11 @@
 
 ## Listings and citations (free only unless owner approves)
 - Keep NAP (name, address, phone) identical. Use the public contact email the owner chose; register accounts with the owner's chosen account email.
-- Priority: Google Business Profile, Bing Places, Apple Business Connect, Facebook, LinkedIn, then free local and industry directories, local chamber or association listings (check cost), and sector profile sites. Claim existing wrong listings and correct them.
+- Priority: Google Business Profile, Bing Places (bing.com/forbusiness), Apple Business (Apple Business Connect was renamed Apple Business on 15 Apr 2026), Facebook, LinkedIn, then free local and industry directories, local chamber or association listings (check cost), and sector profile sites. Claim existing wrong listings and correct them.
 - Never list or claim suppliers, vendor partnerships, awards or memberships that are not confirmed.
 - Verify every form field visually before saying it is filled in. Log each listing (site, URL, status, login email, date) in a CSV (templates/listings-register.csv).
 - Skip pay to play, link farms and "guaranteed ranking" directories.
+- Platform features change: check the live profile or help page before recommending a feature. Current status of the main local platforms: references/17 (Platform status).
 
 ## Backlinks
 - Real gaps are clean local directories, associations, sponsorships, local media, supplier or customer pages (with consent), and expert quotes.
