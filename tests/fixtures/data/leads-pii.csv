@@ -1,0 +1,3 @@
+date,channel,landing_page,type,name,email,phone,qualified,won,value,notes
+2026-12-02,organic,/plumbing,call,Jane Citizen,jane.citizen@example.test,0412 345 678,yes,yes,1200,Call Jane back on +61 412 345 678
+2026-12-03,maps,/contact,form,Sam Example,sam@example.test,(02) 9123 4567,no,no,,emailed sam@example.test

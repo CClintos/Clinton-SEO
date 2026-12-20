@@ -146,5 +146,45 @@
   "pattern": "custom search (json )?api",
   "with": "shut down 1 jan 2027|discontinued on 1 jan 2027|closed to new customers",
   "note": "the Custom Search JSON API is closed and shuts down on 1 Jan 2027"
+ },
+ {
+  "id": "CR-55-consent",
+  "wp": "E6",
+  "glob": "references/36-msp-data-handling.md",
+  "mode": "present",
+  "pattern": "^## Consent before trials$",
+  "note": "references/36 must keep each E6 rule heading"
+ },
+ {
+  "id": "CR-55-disclosure",
+  "wp": "E6",
+  "glob": "references/36-msp-data-handling.md",
+  "mode": "present",
+  "pattern": "^## Disclosure$",
+  "note": "references/36 must keep each E6 rule heading"
+ },
+ {
+  "id": "CR-55-minimise",
+  "wp": "E6",
+  "glob": "references/36-msp-data-handling.md",
+  "mode": "present",
+  "pattern": "^## Minimise$",
+  "note": "references/36 must keep each E6 rule heading"
+ },
+ {
+  "id": "CR-55-msp",
+  "wp": "E6",
+  "glob": "references/36-msp-data-handling.md",
+  "mode": "present",
+  "pattern": "^## MSP obligations$",
+  "note": "references/36 must keep each E6 rule heading"
+ },
+ {
+  "id": "CR-55-retention",
+  "wp": "E6",
+  "glob": "references/36-msp-data-handling.md",
+  "mode": "present",
+  "pattern": "^## Retention and deletion$",
+  "note": "references/36 must keep each E6 rule heading"
  }
 ]

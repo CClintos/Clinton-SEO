@@ -18,6 +18,11 @@
 - Approval rule: what the agent may do alone vs must ask (default in 06).
 - Contact route for enquiries (form, phone, email) and which email shows publicly vs which is used to register accounts.
 
+## Data and consent (references/36)
+- Give the client templates/data-processing-disclosure.md with the statement of work and get it signed.
+- Ask which third-party tools they agree to (log each in templates/third-party-consent-log.csv). No trial accounts with their data before that.
+- Start templates/data-source-checklist.md in their working folder.
+
 ## Goal and baseline
 Write a measurable goal with a date (for example "double organic enquiries in a month" is aggressive; say what is realistic). Baseline from Search Console (28 days), GA4 (leads, calls), Business Profile, review count. Record it in the change log so later results compare.
 

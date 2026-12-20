@@ -455,6 +455,17 @@ def js_snippets_parse():
         assert r.returncode == 0, f"{f.name}: {r.stderr}"
 
 
+@test
+def lead_report_redact():
+    out = tempdir() / "safe.csv"
+    run_script("lead_report.py", DATA / "leads-pii.csv", "--redact", out, expect=["redacted 2 rows", "dropped free text: notes"])
+    text = out.read_text(encoding="utf-8")
+    for leak in ("Jane", "Citizen", "Sam Example", "example.test", "0412", "345 678", "9123"):
+        assert leak not in text, f"{leak!r} leaked: {text}"
+    assert "id-" in text and "/plumbing" in text and "1200" in text, text
+    run_script("lead_report.py", out, expect=["Enquiries           : 2"])
+
+
 # ---------------- repo hygiene (E2; gathered into test_repo_lint.py by F2) ----------------
 @test
 def no_client_data_tracked():
