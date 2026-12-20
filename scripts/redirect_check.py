@@ -6,7 +6,7 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
     def redirect_request(self,*a,**k): return None
 op = urllib.request.build_opener(NoRedirect)
 base = sys.argv[1].rstrip("/")
-for old,new in csv.reader(open(sys.argv[2])):
+for old,new in csv.reader(open(sys.argv[2], newline="", encoding="utf-8-sig")):
     try: r=op.open(base+old,timeout=20); s,l=r.status,""
     except urllib.error.HTTPError as e: s,l=e.code,e.headers.get("Location","")
     ok = s==301 and l.rstrip("/").endswith(new.rstrip("/"))

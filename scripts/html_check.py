@@ -3,6 +3,9 @@
 Flags unbalanced tags (div, section, nav, main, header, footer, ul, ol, table, a, p),
 h1 count != 1, missing title/canonical, nav or footer missing, JSON-LD that does not parse."""
 import sys, re, json, pathlib
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+from _common import read_text_any  # noqa: E402
 from html.parser import HTMLParser
 PAIRED = {"div","section","nav","main","header","footer","ul","ol","table","a","p","article","aside","form","button","li"}
 class P(HTMLParser):
@@ -20,7 +23,7 @@ class P(HTMLParser):
         if s.st and s.st[-1][0]==t: s.st.pop()
         else: s.err.append(f"stray </{t}> line {s.getpos()[0]}")
 def check(p):
-    raw=p.read_text(errors="ignore"); out=[]; q=P(); q.feed(raw)
+    raw=read_text_any(p); out=[]; q=P(); q.feed(raw)
     out+=q.err; out+=[f"unclosed <{t}> line {l}" for t,l in q.st if t not in ("li","p")]
     if len(re.findall(r"(?i)<h1[\s>]",raw))!=1: out.append("h1 count != 1")
     if not re.search(r"(?i)<title>.+</title>",raw): out.append("no title")

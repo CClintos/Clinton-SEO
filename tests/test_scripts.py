@@ -28,6 +28,18 @@ def common_helpers():
 
 
 @test
+def common_read_text_any():
+    d = tempdir()
+    (d / "bom.txt").write_bytes("\ufeffcaf\u00e9 \u2014 ok".encode("utf-8"))
+    assert _common.read_text_any(d / "bom.txt") == "caf\u00e9 \u2014 ok"
+    (d / "cp1252.txt").write_bytes(b"dash \x97 here")   # a Windows-1252 em dash is invalid UTF-8
+    text = _common.read_text_any(d / "cp1252.txt")
+    assert "\ufffd" in text and text.startswith("dash ") and text.endswith(" here"), "bad bytes must be visible, not dropped"
+    assert _common.decode_bytes("caf\u00e9".encode("latin-1"), "iso-8859-1") == "caf\u00e9"
+    assert _common.decode_bytes(b"x", "no-such-charset") == "x"
+
+
+@test
 def common_fetch_never_raises():
     with FixtureServer("site-static") as s:
         assert _common.fetch(s.url("/"))[0] == 200
@@ -150,15 +162,23 @@ def check_copy_stock_phrases():
     run_script("check_copy.py", PAGES / "copy-clean.html", rc=0, expect=["1 files, 0 with issues"])
 
 
-# Scripts run with -I, which ignores PYTHONUTF8, so ask a child interpreter which encoding it uses.
-CHILD_ENCODING = subprocess.run([sys.executable, "-I", "-c", "import locale; print(locale.getpreferredencoding(False))"],
-                                capture_output=True, text=True).stdout.strip().lower().replace("-", "")
-
-
-@test(xfail="A1" if CHILD_ENCODING != "utf8" else None,
-      why="files are read with the platform encoding, so em dashes are missed on Windows (cp1252)")
+@test
 def check_copy_finds_em_dash():
+    # A1: UTF-8 files are read as UTF-8 on every platform, so a raw em dash is never missed.
     run_script("check_copy.py", "--no-dashes", FIXTURES / "encoding" / "dashes.html", rc=1, expect=["em/en dash"])
+
+
+@test
+def utf8_pages_read_the_same_everywhere():
+    d = tempdir()
+    page = d / "caf\u00e9.html"
+    page.write_text((PAGES / "good.html").read_text(encoding="utf-8").replace("<h1>Good page</h1>", "<h1>Caf\u00e9 \u2014 menu</h1>"), encoding="utf-8")
+    run_script("html_check.py", page, rc=0)
+    run_script("seo_diff.py", "snap", page, "--out", d / "s.json")
+    snap = json.loads((d / "s.json").read_text(encoding="utf-8"))
+    assert list(snap.values())[0]["h1"] == ["Caf\u00e9 \u2014 menu"], snap
+    run_script("conversion_check.py", page, rc=0)
+    run_script("schema_validate.py", page, rc=0)
 
 
 @test(xfail="A2", why="the dash rule is always on (nod = ... or True); it should only apply with --no-dashes or a style file")

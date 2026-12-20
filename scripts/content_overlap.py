@@ -4,13 +4,13 @@ Usage: content_overlap.py FOLDER_OF_HTML | urls.txt [--threshold 0.45]
 Compares title/H1 topic overlap and body-text similarity. Candidates only: merge or differentiate after a human read."""
 import sys, os, re, argparse, pathlib, itertools
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from _common import fetch, parse
+from _common import fetch, parse, read_text_any
 ap = argparse.ArgumentParser(); ap.add_argument("src"); ap.add_argument("--threshold", type=float, default=0.45); a = ap.parse_args()
 src = pathlib.Path(a.src); docs = {}
 if src.is_dir():
-    for f in src.rglob("*.html"): docs[str(f)] = parse(f.read_text(errors="ignore"))
+    for f in src.rglob("*.html"): docs[str(f)] = parse(read_text_any(f))
 else:
-    for u in src.read_text().split():
+    for u in read_text_any(src).split():
         st, _, _, b = fetch(u)
         if st == 200: docs[u] = parse(b)
 STOP = set("the a an and or of for to in on with your our we you is are at by from how what why services service near me".split())

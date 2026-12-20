@@ -1,1 +1,10 @@
-[]
+[
+ {
+  "id": "CR-20",
+  "wp": "A1",
+  "glob": "scripts/*.py",
+  "mode": "absent",
+  "pattern": "errors\\s*=\\s*[\"']ignore[\"']|decode\\([^)]*[\"']ignore[\"']\\)",
+  "note": "never drop undecodable bytes; use _common.read_text_any or decode_bytes"
+ }
+]

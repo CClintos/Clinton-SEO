@@ -63,7 +63,8 @@ Goal: more qualified enquiries and customers from organic search, Google Maps an
 - Free or open source first. Say the real cost of anything paid.
 - Treat rules in references/20 as the current defaults; older fixed numbers (pages per week, FAQ counts, title lengths) are guidelines only.
 
-## Scripts (python3, standard library only; run `python3 tests/test_scripts.py` to self test)
+## Scripts (Python 3.10+, standard library only)
+Run them with `python scripts/NAME.py` on Windows and `python3 scripts/NAME.py` on macOS and Linux (on Windows, `python3` is often the Microsoft Store stub, not Python). Self test: `python -I tests/test_scripts.py` (Windows) or `python3 -I tests/test_scripts.py`. Files are read as UTF-8 on every platform.
 Publishing and safety: check_copy.py, html_check.py, sitemap_check.py, redirect_check.py, indexnow.py, backup_verify.sh.
 Evidence and opportunities:
 - crawl_audit.py: crawl a site (plus sitemap), indexability, titles, h1, canonicals, thin pages, forms, tel links; writes crawl.csv and links.csv.

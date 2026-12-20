@@ -4,7 +4,7 @@ Usage: schema_validate.py FILE_OR_URL_OR_DIR...
 Not a replacement for Google's Rich Results Test; catches the common mistakes offline."""
 import sys, os, json, pathlib
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from _common import fetch, parse
+from _common import fetch, parse, read_text_any
 REQ = {"LocalBusiness": ["name", "address", "telephone"], "Organization": ["name", "url"], "Service": ["name", "provider"],
        "Article": ["headline", "author", "datePublished"], "BlogPosting": ["headline", "author", "datePublished"],
        "FAQPage": ["mainEntity"], "BreadcrumbList": ["itemListElement"], "Product": ["name"], "Person": ["name"]}
@@ -47,5 +47,5 @@ for a in sys.argv[1:]:
     paths = list(pathlib.Path(a).rglob("*.html")) if os.path.isdir(a) else [a]
     for x in paths:
         if str(x).startswith("http"): _, _, _, h = fetch(str(x))
-        else: h = pathlib.Path(x).read_text(errors="ignore")
+        else: h = read_text_any(x)
         for line in check(str(x), h): print(line)

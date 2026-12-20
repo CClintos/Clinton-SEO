@@ -7,11 +7,11 @@ A high Lighthouse score does not guarantee rankings. Prefer field data (field_in
 Testing: set PSI_ENDPOINT to call something other than the Google PageSpeed API."""
 import sys, os, json, argparse, urllib.parse
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from _common import fetch
+from _common import fetch, read_text_any
 ap = argparse.ArgumentParser(); ap.add_argument("urls", nargs="*"); ap.add_argument("--strategy", default="mobile")
 ap.add_argument("--key", default=os.environ.get("PSI_API_KEY", "")); ap.add_argument("--save"); ap.add_argument("--compare", nargs=2); a = ap.parse_args()
 if a.compare:
-    b, c = (json.load(open(x)) for x in a.compare)
+    b, c = (json.loads(read_text_any(x)) for x in a.compare)
     for u in c:
         if u in b:
             for k, v in c[u].items():
@@ -32,4 +32,4 @@ for u in a.urls:
     f = j.get("loadingExperience", {}).get("metrics", {})
     if "INTERACTION_TO_NEXT_PAINT" in f: r["field_inp_ms"] = f["INTERACTION_TO_NEXT_PAINT"]["percentile"]
     res[u] = r; print(u, r)
-if a.save: json.dump(res, open(a.save, "w"), indent=1)
+if a.save: json.dump(res, open(a.save, "w", encoding="utf-8"), indent=1)

@@ -4,7 +4,7 @@ Usage: conversion_check.py URL_OR_FILE...
 Static check only. It cannot prove a form delivers email. Always do a real test submission (owner approved) and confirm receipt."""
 import sys, os, re
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from _common import fetch, parse
+from _common import fetch, parse, read_text_any
 CTA = re.compile(r"\b(call|book|get a quote|request|enquire|enquiry|contact|free (quote|consult|assessment)|schedule|talk to|get started|reserve)\b", re.I)
 NEXT = re.compile(r"(what happens next|we.ll (call|reply|respond|get back)|within \d+|same day|next business day)", re.I)
 if len(sys.argv) < 2:
@@ -13,7 +13,7 @@ for t in sys.argv[1:]:
     if t.startswith("http"):
         st, fin, hdr, body = fetch(t)
     else:
-        st, body = 200, open(t, encoding="utf-8", errors="ignore").read()
+        st, body = 200, read_text_any(t)
     p = parse(body); issues = []; txt = " ".join(" ".join(p.text).split())
     tel = [l["href"] for l in p.links if l["href"].startswith("tel:")]
     if not tel: issues.append("no tap-to-call link (tel:)")

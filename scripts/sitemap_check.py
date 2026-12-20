@@ -4,7 +4,7 @@ Fetches each URL, reports status, title, canonical. Politeness: 0.3s delay."""
 import sys, re, time, urllib.request
 def get(u):
     r = urllib.request.Request(u, headers={"User-Agent": "sitemap-check"})
-    with urllib.request.urlopen(r, timeout=20) as x: return x.status, x.read().decode("utf-8","ignore")
+    with urllib.request.urlopen(r, timeout=20) as x: return x.status, x.read().decode("utf-8","replace")
 st, xml = get(sys.argv[1]); urls = re.findall(r"<loc>\s*(.*?)\s*</loc>", xml)
 print(len(urls), "urls")
 for u in urls:

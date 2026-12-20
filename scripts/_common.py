@@ -1,15 +1,40 @@
 """Shared helpers (standard library only)."""
-import csv, re, sys, urllib.request, urllib.parse, urllib.error
+import csv, pathlib, re, sys, urllib.request, urllib.parse, urllib.error
 from html.parser import HTMLParser
 
+# Printing non-ASCII text to a Windows console or pipe (cp1252) must not crash a check.
+for _stream in (sys.stdout, sys.stderr):
+    try:
+        _stream.reconfigure(errors="replace")
+    except (AttributeError, ValueError):
+        pass
+
 UA = "ClintonSEO-audit/2.0 (+owner-authorised site audit)"
+
+def decode_bytes(data, charset=None):
+    """Decode bytes without silently dropping characters: declared charset, then UTF-8 (BOM aware),
+    then UTF-8 with replacement characters. Never drops bytes silently."""
+    for enc in [c for c in (charset, "utf-8-sig") if c]:
+        try:
+            return data.decode(enc)
+        except (LookupError, UnicodeDecodeError):
+            continue
+    return data.decode("utf-8", errors="replace")
+
+
+def read_text_any(path):
+    """Read a text file the same way on every platform: UTF-8 (with or without BOM), falling back to
+    UTF-8 with replacement characters so bad bytes show up as \ufffd instead of vanishing.
+    Never depends on the Windows code page (cp1252), which turns an em dash into mojibake."""
+    return decode_bytes(pathlib.Path(path).read_bytes())
+
 
 def fetch(url, timeout=20):
     """Return (status, final_url, headers, body_text). Never raises."""
     req = urllib.request.Request(url, headers={"User-Agent": UA})
     try:
         with urllib.request.urlopen(req, timeout=timeout) as r:
-            body = r.read(3_000_000).decode(r.headers.get_content_charset() or "utf-8", "ignore")
+            body = decode_bytes(r.read(3_000_000), r.headers.get_content_charset())
             return r.status, r.geturl(), dict(r.headers), body
     except urllib.error.HTTPError as e:
         return e.code, url, dict(e.headers or {}), ""
