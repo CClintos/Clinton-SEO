@@ -157,6 +157,42 @@
   "note": "the Custom Search JSON API is closed and shuts down on 1 Jan 2027"
  },
  {
+  "id": "CR-22",
+  "wp": "B2",
+  "glob": "references/03-audit-process.md",
+  "mode": "present",
+  "flags": "i",
+  "pattern": "SAB profiles skip the map-embed check and the address-consistency check",
+  "note": "service-area profiles skip address checks"
+ },
+ {
+  "id": "CR-22b",
+  "wp": "B2",
+  "glob": "templates/gbp-scorecard.md",
+  "mode": "present",
+  "flags": "i",
+  "pattern": "250-character minimum is a heuristic, not a Google rule",
+  "note": "description minimum labelled heuristic"
+ },
+ {
+  "id": "CR-23",
+  "wp": "B2",
+  "glob": "references/17-advanced-local-seo.md",
+  "mode": "present",
+  "flags": "i",
+  "pattern": "(?s)up to 5 business days.*one appeal|one appeal.*up to 5 business days|5 business days.*second appeal.*same issue",
+  "note": "suspension steps keep the 5 business day and one appeal rules"
+ },
+ {
+  "id": "CR-23b",
+  "wp": "B2",
+  "glob": "templates/gbp-appeal-evidence-pack.md",
+  "mode": "present",
+  "flags": "i",
+  "pattern": "one appeal per issue.*up to 5 business days",
+  "note": "evidence pack keeps the appeal rules"
+ },
+ {
   "id": "CR-25",
   "wp": "B4",
   "glob": [

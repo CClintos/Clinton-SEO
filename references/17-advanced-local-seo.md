@@ -9,6 +9,7 @@ Google describes local ranking as relevance, distance and prominence. Suburb pag
 - Business name on the profile must match the real trading name used on signage and the website.
 
 ## 2. Profile quality
+Score it with templates/gbp-scorecard.md and `python scripts/gbp_score.py` (an upstream completeness heuristic, not a Google score; Q&A is gone, replaced by AI Ask, so it is not scored).
 Primary and secondary categories (check what top competitors use, via free tools or by viewing their profiles), services list, service areas, hours, photos of real work, products, posts, attributes, booking link, correct website landing page (the most relevant page, not always the home page). Edits are owner approved.
 
 ## 3. Check rankings the way customers see them
@@ -16,6 +17,9 @@ Map results change by the searcher's location. Check representative points acros
 
 ## 4. Review intelligence
 Read competitors' and the client's reviews for what customers praise and complain about (speed, price clarity, tidiness, communication). Feed those words into page copy and the review request message. Ask happy customers for reviews, never incentivise them or filter who is asked. Reply to all reviews, politely.
+
+## 4a. Service-area rules (Google help 9157481 and 3038177, paraphrased, checked 2026-12-20)
+A service-area business should hide its address when customers are not served there. Set up to 20 service areas by city, postcode or other area (no radius option). Google recommends the overall area stay within about 2 hours of driving from where the business is based (larger areas can suit some businesses). Be specific and accurate. Approved edits can take up to 48 hours to show. Changing between storefront and service-area business is an owner decision and may trigger re-verification.
 
 ## 5. Location proof (for service area businesses)
 Real completed projects by area with photos and a short true description, owner approved. One strong page per genuinely served hub beats many thin suburb pages. Never claim an area that is not served.
@@ -35,3 +39,17 @@ Use tagged landing page links on the profile (UTM source=gbp, medium=organic) so
 - **Bing Places** (now at bing.com/forbusiness, Oct 2025): can import from Google Business Profile. Once synced, Google data overwrites Bing edits, so fix Google first, then sync. Sources disagree on whether you can choose which locations import: check the live import screen, and for a multi-client agency use the client's own Google account.
 - **Google Local Services Ads:** not available in Australia (US, Canada, UK, Ireland and parts of Western Europe only).
 - **Australian directories:** Oneflare closed on 30 Jun 2026 and redirects to Airtasker; remove it from listing plans and listings registers. Factual merged into Foursquare in 2020; there is no separate Factual listing.
+
+## Suspended or disabled profile: step by step
+An emergency the owner will phone about. Work calmly and change one thing at a time so the cause can be found (adapted from localseoskills gbp-suspension-recovery, MIT).
+1. Do not create a new profile for the same business and do not touch anything else yet. Note the date and what the owner says changed recently (name, address, category, hours, a new service area, a move).
+2. Read the notice in the profile and the live guidelines and Google's help on fixing suspended or disabled profiles. Identify the likely cause.
+3. Fix that cause, one change only. Record it.
+4. Collect the evidence first (templates/gbp-appeal-evidence-pack.md): official registration, licence, tax certificates, utility bills, with the name and address matching the profile exactly. Signage, vehicle photos and video verification are third-party guidance, not Google's list.
+5. Submit one appeal for the issue with all evidence attached. Appeal decisions can take up to 5 business days; do not submit a second appeal for the same issue before a decision (Google help 13597551 and 4569145, checked 2026-12-20).
+6. If it is declined, change nothing blindly: read the reason, fix what it names, and only then appeal again. The owner approves each step.
+7. Log everything in the client brief history. Warn the owner that reviews and posts may be hidden while suspended.
+
+## Business Profile API access (for reporting or managing many locations)
+Only needed for scripted access; the profile itself is managed in the app. Per Google's prerequisites page (checked 2026-12-20): a Google Cloud project, an Organization account, and an "Application for Basic API Access" request through the GBP API contact form, using an email that is an owner or manager of the profile. In the Cloud console, a quota of 0 QPM means not yet approved and 300 QPM means approved. Older guidance also asked for a verified profile active for 60 days or more with a website; that was not on the page when checked, so confirm on the page. Approval times quoted by agencies (such as about 14 days) are anecdotal. Notifications API users must re-verify Pub/Sub topic ownership before 31 Jan 2027. A new Reviews API is in alpha (v1alpha); do not build on alpha features for a client.
+

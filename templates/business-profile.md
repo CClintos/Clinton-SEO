@@ -24,7 +24,10 @@
 - Primary conversion action (call, booking, quote, consultation):
 - Lead outcome updates: who records qualified and won, how often:
 - Regulated advertising rules (health, legal, finance, building licences):
-- Storefront, service area or hybrid (Business Profile eligibility):
+- Business type: storefront, service-area (SAB) or hybrid (decides address and service-area checks):
+- Single location or several (list them; one Business Profile each):
+- Industry:
+- YMYL / regulated (health, legal, finance)? yes or no (see references/23 and the industry playbook):
 - Seasonality (peak and quiet months):
 - Goal and date:
 - Baseline: GSC clicks / impressions, GA4 leads, calls, reviews, indexed pages

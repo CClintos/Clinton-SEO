@@ -30,6 +30,8 @@ This skill learns from other open source projects. Where code or substantial str
 
 **seo-audit-skill by JeffLi1993** (MIT), **claude-seo metadata_template** (MIT) and **seo-agent by dannwaneri** (MIT): ideas only for crawl_audit.py: staging host, soft 404 and RFC 9309 robots checks, templated-metadata detection, and keeping every number in a script with the model interpreting. Screaming Frog's custom extraction was an idea only for --extract (proprietary, no code or text used). Code and wording are ours.
 
+**claude-seo maps-gbp-checklist** (AgriciDaniel, MIT, see above) and **seo-local SKILL** (SAB signals and the 0 to 100 local weights): templates/gbp-scorecard.md and scripts/gbp_score.py, adapted with the Q&A field marked not applicable, industry multipliers left out, and the weights labelled an upstream heuristic. **localseoskills gbp-suspension-recovery** (MIT): the one-change-at-a-time idea in the suspension steps in references/17.
+
 **claude-seo quality gates** (AgriciDaniel, MIT, see above): the location page warning and stop levels and uniqueness targets in templates/location-page-gate.md, adapted and labelled as an upstream heuristic.
 
 **claude-seo SERP overlap methodology** (AgriciDaniel, MIT, see above), **advertools** (Elias Dabbas, MIT, https://github.com/eliasdabbas/advertools) and **LibreCrawl** (MIT)

@@ -10,6 +10,8 @@
 - Existing accounts: Search Console, Bing Webmaster, GA4, Business Profile, social, directories.
 - Past incidents (hack, penalty, spam URLs). If hacked: vet every installer, check Search Console for spam and unknown owners.
 
+Record the business type (storefront, service-area or hybrid), single or multiple locations, industry, and whether it is a regulated or YMYL business in templates/business-profile.md at intake: local audits and Business Profile checks depend on them (references/17).
+
 ## Owner rules to ask for up front
 - Free or paid tools? Any ads allowed?
 - Copy style rules (for example avoid dashes, avoid stock AI phrases, spelling variant, tone, heading case). Record them in a per-client style file (templates/style-rules.example.json) so check_copy.py --style enforces them.

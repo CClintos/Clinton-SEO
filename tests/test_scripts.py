@@ -188,6 +188,18 @@ def location_gate_uniqueness_step():
 
 
 @test
+def gbp_score_normalisation():
+    ex = ROOT / "examples" / "gbp-scorecard-example.csv"
+    out = run_script("gbp_score.py", ex, "--type", "sab", expect=["Profile score: 56.5 / 100", "26 of 46 points over 23 applicable", "2 marked N/A", "Critical (fields 1-8): 12 of 14"])
+    assert "Q&A" not in out.split("Missing")[1], "Q&A (NA) must not appear as a gap"
+    # a storefront keeps field 4 and drops field 15; Q&A stays NA either way
+    out2 = run_script("gbp_score.py", ex, "--type", "storefront")
+    assert "applicable" in out2 and "Profile score" in out2
+    bad = tempdir() / "bad.csv"; bad.write_text("number,field,score\n1,Primary category,3\n", encoding="utf-8")
+    run_script("gbp_score.py", bad, rc=2, expect=["must be 0, 1, 2 or NA"])
+
+
+@test
 def internal_links_resolve_redirects():
     site = make_site({"index.html": mini_page("Home page about boats", "Boats " * 60, '<a href="/old/">old</a>'), "new/index.html": mini_page("New page about boats", "Boats " * 60)},
                      routes={"/old/": {"status": 301, "location": "/new/"}})
@@ -774,7 +786,7 @@ def skill_router_structure():
             assert list((ROOT / "references").glob(n + "-*.md")), f"router names missing reference {n}"
     for path in [m for m in _re.findall(r"(?:templates|scripts|tracking|integrations|playbooks)/[\w./-]+\.\w+", skill + index) if "NAME" not in m]:
         assert (ROOT / path.rstrip(".")).exists(), f"named file missing: {path}"
-    for s_name in _re.findall(r"(?<![\w/])(crawl_audit|ai_crawler_check|internal_links|gsc_opportunities|content_decay|keyword_cluster|topical_map|content_overlap|schema_validate|conversion_check|performance_check|seo_diff|lead_report|backup_verify|check_copy|html_check|sitemap_check|redirect_check|indexnow)\b", skill):
+    for s_name in _re.findall(r"(?<![\w/])(crawl_audit|gbp_score|ai_crawler_check|internal_links|gsc_opportunities|content_decay|keyword_cluster|topical_map|content_overlap|schema_validate|conversion_check|performance_check|seo_diff|lead_report|backup_verify|check_copy|html_check|sitemap_check|redirect_check|indexnow)\b", skill):
         assert (ROOT / "scripts" / (s_name + ".py")).exists(), s_name
     for p in (ROOT / "references").glob("*.md"):
         lines = p.read_text(encoding="utf-8").splitlines()

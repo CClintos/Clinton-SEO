@@ -1,0 +1,26 @@
+number,field,score
+1,Primary category,2
+2,Additional categories,1
+3,Business name,2
+4,Physical address,NA
+5,Phone number,2
+6,Website URL,1
+7,Business hours,2
+8,Verified status,2
+9,Business description,1
+10,Services list,2
+11,Products,0
+12,Photos,1
+13,Photo recency,0
+14,Attributes,1
+15,Service areas,2
+16,Services or menu link,0
+17,Posts,0
+18,Post recency,0
+19,Booking link,1
+20,Social profiles,1
+21,Logo,2
+22,Cover photo,1
+23,Videos,0
+24,Owner responses,2
+25,Q&A engagement,NA
