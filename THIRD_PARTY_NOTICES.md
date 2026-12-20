@@ -11,6 +11,9 @@ This skill learns from other open source projects. Where code or substantial str
 **claude-seo-skill by Esha Sabir**: https://github.com/EshaRana17/claude-seo-skill (MIT, copyright 2026 Esha Sabir, text in licenses/claude-seo-skill-MIT.txt)
 - Keyword data honesty policy and the estimate scale, modifier families for expanding a seed topic, intent classes, URL mapping statuses, cannibalisation remedies (references/14); brief sections for questions, evidence and out of scope (templates/page-brief.md).
 
+**search-console-mcp by saurabhsharma2u** (MIT): https://github.com/saurabhsharma2u/search-console-mcp
+- Idea only: the AI assistant hostname list behind tracking/snippets/ai-assistant-channel.md. Regex and wording are ours.
+
 ## Optional external tools (referenced, not bundled)
 - SiteOne Crawler by Jan Reges (MIT): https://github.com/janreges/siteone-website-crawler
 - Lighthouse CI by the Chrome team (Apache 2.0): https://github.com/GoogleChrome/lighthouse-ci

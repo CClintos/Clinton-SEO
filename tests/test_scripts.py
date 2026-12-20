@@ -381,17 +381,50 @@ def lead_report_funnel():
 
 # ---------------- JavaScript (node optional) ----------------
 NODE_BRIDGE_TEST = r"""
-global.window = global; window.location = {pathname: "/plumbing"};
-var sent = []; window.gtag = function (a, n, p) { sent.push([n, p]); };
-window.dataLayer = [{event: "gravity_form_submitted", form_id: "3"}];
-require(process.argv[1]);
+function load(cfg) {
+  delete require.cache[require.resolve(process.argv[1])];
+  global.window = global; window.location = {pathname: "/plumbing"};
+  window.__clintonGa4Bridge = undefined; window.ga4BridgeConfig = cfg;
+  var sent = []; window.gtag = function (a, n, p) { sent.push([n, p]); };
+  window.dataLayer = [];
+  return {sent: sent, init: function (q) { window.dataLayer = q || []; require(process.argv[1]); }};
+}
+function names(s) { return s.map(function (x) { return x[0]; }).join(","); }
+function eq(a, b, msg) { if (a !== b) throw new Error(msg + ": expected " + b + ", got " + a); }
+
+// 1. plugin success counts once; duplicate push inside the guard is ignored; phone number never sent
+var b = load(); b.init([{event: "gravity_form_submitted", form_id: "3"}]);
+dataLayer.push({event: "gravity_form_submitted", form_id: "3"});
 dataLayer.push({event: "phone_click", phone_number: "+61400000000", page_path: "/x"});
 dataLayer.push({event: "thank_you_page_view"});
-dataLayer.push({event: "form_submitted", form_id: "a"});
 dataLayer.push({event: "gtm.js"});
-if (sent.length !== 3) throw new Error("expected 3 events, got " + JSON.stringify(sent));
-if (sent[0][0] !== "generate_lead" || sent[1][0] !== "phone_click" || sent[2][0] !== "generate_lead") throw new Error(JSON.stringify(sent));
-if (sent[1][1].phone_number !== undefined) throw new Error("phone number leaked to GA4");
+eq(names(b.sent), "generate_lead,phone_click", "one lead per accepted submit");
+if (b.sent[1][1].phone_number !== undefined) throw new Error("phone number leaked to GA4");
+
+// 2. silent-200 bot reject and unflagged custom events never count; accepted custom event counts once
+b = load(); b.init();
+dataLayer.push({event: "form_submitted", form_id: "a", accepted: false});
+dataLayer.push({event: "wpforms_form_submitted", form_id: "9", submission_status: "spam"});
+dataLayer.push({event: "quote_submitted", form_id: "q"});
+dataLayer.push({event: "quote_submitted", form_id: "q", accepted: true, submission_id: "s1"});
+dataLayer.push({event: "quote_submitted", form_id: "q", accepted: true, submission_id: "s1"});
+dataLayer.push({event: "quote_submitted", form_id: "q", accepted: true, submission_id: "s2"});
+eq(names(b.sent), "generate_lead,generate_lead", "rejects and repeats ignored");
+
+// 3. downloads renamed (no file_download double fire) or skipped
+b = load(); b.init();
+dataLayer.push({event: "file_download", file_name: "price-list.pdf"});
+eq(names(b.sent), "brochure_download", "download renamed");
+b = load({downloads: "skip"}); b.init();
+dataLayer.push({event: "file_download", file_name: "price-list.pdf"});
+eq(names(b.sent), "", "download skipped");
+
+// 4. Consent Mode: nothing until analytics_storage granted, then the queue is sent
+b = load(); b.init([["consent", "default", {analytics_storage: "denied", ad_storage: "denied"}]]);
+dataLayer.push({event: "elementor_form_submitted", form_id: "7"});
+eq(names(b.sent), "", "held while consent denied");
+dataLayer.push(["consent", "update", {analytics_storage: "granted"}]);
+eq(names(b.sent), "generate_lead", "sent after consent granted");
 console.log("bridge ok");
 """
 
