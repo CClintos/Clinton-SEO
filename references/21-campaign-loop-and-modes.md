@@ -27,21 +27,7 @@ Check the previous year before declaring success or failure. December vs Novembe
 Before any template, plugin, theme or migration change run `scripts/seo_diff.py snap` on key pages, and `diff` after. Run `scripts/performance_check.py` on one page per template. For automated checks on a staging build use Lighthouse CI (integrations/lighthouserc.example.json, adapted from the Lighthouse CI docs) and keep reports local, not on public storage, for client sites. For a deeper full site crawl use SiteOne Crawler (references/02).
 
 ## Operating modes
-Ask which the owner wants so the whole audit is not run every time.
-| Mode | Do |
-|---|---|
-| quick-audit | Crawl, GSC opportunities, conversion check, top 10 actions |
-| full-audit | references/03 plus 15, 17, 18 and scripts |
-| strategy | references/14, 18, industry playbook, roadmap |
-| local | references/17 |
-| keywords | scripts/keyword_cluster.py, references/14 |
-| content | references/19, templates/page-brief.md |
-| cro | references/15 |
-| tracking | references/16 |
-| ai-visibility | references/12, benchmark in that file |
-| publish | references/06 |
-| review | This file, loop above |
-| report | templates/client-monthly-report.md, scripts/lead_report.py |
+The modes, what to load, and each mode's definition of done are in SKILL.md (router). Ask which mode the owner wants so the whole audit is not run every time.
 
 ## Cadence
 Weekly 30 minutes (references/08). Monthly report to the client. Quarterly: re-read the industry playbook, re-check rules in references/20, re-run the commercial register.

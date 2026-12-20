@@ -481,6 +481,38 @@ def no_client_data_tracked():
     assert "## History log" in brief and "## First-run intake" in brief
 
 
+@test
+def skill_router_structure():
+    import re as _re
+    skill = (ROOT / "SKILL.md").read_text(encoding="utf-8")
+    assert len(skill.splitlines()) <= 120, "SKILL.md over 120 lines"
+    fm = skill.split("---")[1]
+    name = _re.search(r"(?m)^name:\s*(\S+)", fm).group(1)
+    desc = _re.search(r"(?m)^description:\s*(.+)$", fm).group(1)
+    assert _re.fullmatch(r"[a-z0-9-]{1,64}", name), name
+    assert len(desc) <= 1024 and "<" not in desc, len(desc)
+    triggers = ["SEO audit", "local SEO", "Google Maps", "AI search", "website leads", "monthly SEO report", "small business client"]
+    assert sum(t.lower() in desc.lower() for t in triggers) >= 5 and "Not for" in desc, desc
+    index = (ROOT / "references" / "README.md").read_text(encoding="utf-8")
+    refs = sorted(p.name for p in (ROOT / "references").glob("[0-9]*.md"))
+    missing_index = [r for r in refs if r not in index]
+    assert not missing_index, f"references not in the index: {missing_index}"
+    for n in sorted(set(_re.findall(r"references/(\d\d)", skill + index))):
+        assert list((ROOT / "references").glob(n + "-*.md")), f"references/{n} named but missing"
+    for row in _re.findall(r"(?m)^\| [a-z-]+ \| ([\d, ]+) \|", skill):
+        for n in [x.strip() for x in row.split(",") if x.strip()]:
+            assert list((ROOT / "references").glob(n + "-*.md")), f"router names missing reference {n}"
+    for path in [m for m in _re.findall(r"(?:templates|scripts|tracking|integrations|playbooks)/[\w./-]+\.\w+", skill + index) if "NAME" not in m]:
+        assert (ROOT / path.rstrip(".")).exists(), f"named file missing: {path}"
+    for s_name in _re.findall(r"(?<![\w/])(crawl_audit|internal_links|gsc_opportunities|content_decay|keyword_cluster|content_overlap|schema_validate|conversion_check|performance_check|seo_diff|lead_report|backup_verify|check_copy|html_check|sitemap_check|redirect_check|indexnow)\b", skill):
+        assert (ROOT / "scripts" / (s_name + ".py")).exists(), s_name
+    for p in (ROOT / "references").glob("*.md"):
+        lines = p.read_text(encoding="utf-8").splitlines()
+        assert len(lines) <= 400, f"{p.name} over 400 lines"
+        if len(lines) > 100 and p.name != "README.md":
+            assert any("contents" in l.lower() for l in lines[:6]), f"{p.name} over 100 lines needs a contents list"
+
+
 # ---------------- coverage guard ----------------
 @test
 def every_script_has_a_test():

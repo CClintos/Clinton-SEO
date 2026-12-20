@@ -1,5 +1,7 @@
 # Phase 1: free tool stack and quotas
 
+Contents: Quota cheat-sheet; Master table; Using the stack; Skip; Vetting any installer, skill, MCP server or extension; Stop hunting.
+
 Free first. Every row below has a free limit, what sign-up needs, where to check it, and when it was last seen. Limits change: re-check the link before relying on a number, and never burn a shared quota on one client. "(unverified)" means the figure was not confirmed on the provider's own page. "guideline, not an allowance" means a fair-use figure the provider can withdraw. Paid tools are optional extras, judged on value for money (references/14).
 
 ## Quota cheat-sheet (the limits that bite)

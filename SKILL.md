@@ -1,85 +1,55 @@
 ---
-name: clintons-ai-seo
-description: Clinton's AI SEO, Organic Growth and Lead Generation. Run an SEO, local and AI search programme for any small business website (including non IT businesses such as trades, construction, accounting, legal, health, finance, engineering) with free tools first. Commercial opportunity scoring, conversion and lead tracking, industry and platform playbooks, audit, safe publishing, monthly reporting.
+name: clinton-seo
+description: SEO, local SEO and AI search lead generation for small business clients (trades, construction, accounting, legal, health, finance, retail and other non-IT businesses), free tools first. Use for an SEO audit, quick audit, local SEO or Google Maps visibility, Google Business Profile work, AI search or AI Overviews visibility, keyword and content planning, website leads and conversion, lead tracking in GA4, a monthly SEO report, safe publishing of site changes, or onboarding a new SEO client. Not for paid ads management, social media campaigns, building a new website from scratch, or general web development.
 ---
 
-# Clinton's AI SEO: organic growth and lead generation
+# Clinton SEO: organic growth and lead generation
 
-Goal: more qualified enquiries and customers from organic search, Google Maps and AI answers, with low risk and no paid ads. The measure of success is leads and revenue the owner can see, not traffic or rankings. Never assume the industry, country or platform: ask at intake, load the matching playbook, and use the business's own country sources and spelling.
+Goal: more qualified enquiries and customers from organic search, Google Maps and AI answers, at low risk and with free tools first. Success is leads and revenue the owner can see, not traffic or rankings. Never assume the industry, country or platform: ask, load the matching playbook, and use the business's own country sources and spelling.
 
-## How to use this skill
-1. Pick a mode (table below) so the whole audit is not run every time. Default for a new client: strategy, then quick-audit.
-2. Fill in the business profile (templates/business-profile.md). Ask the owner only for what you cannot find. Unconfirmed claims go on the do not claim list.
-3. Load the industry playbook (playbooks/industries/) and platform notes (playbooks/platforms/). Check regulated advertising rules for health, legal, finance and building.
-4. Follow the phases. Load only the reference file for the current phase.
-5. Keep a change log and decisions list from day one (templates/).
-6. Ask before anything outward facing or hard to undo (references/06).
+## Router (read this first, then load only what the row names)
+1. Client working folder exists? Read its client-brief.md first (references/21, "Every session"). New client: mode onboard.
+2. Match the request to a mode below. Unclear: ask which mode; default for a new client is onboard, then strategy, then quick-audit.
+3. Load the 1 to 3 references and run the scripts named in that row. Load the industry playbook (playbooks/industries/) and platform notes (playbooks/platforms/) once per client.
+4. Check references/20 before stating any search rule; label findings confirmed, evidence informed or experimental.
+5. Finish with that mode's definition of done and output, then add a dated history entry to the client brief.
+Full index of references with "load when" notes: references/README.md.
 
 ## Modes
-| Mode | Purpose | Read / run |
-|---|---|---|
-| quick-audit | Fastest highest value opportunities | scripts/crawl_audit.py, gsc_opportunities.py, conversion_check.py; references/21 |
-| full-audit | Whole site, competitors, local, conversion | references/03, 15, 17, 18; scripts |
-| strategy | Commercial growth plan | references/14, 18, playbooks |
-| local | Maps and local discovery | references/17 |
-| keywords | Research and prioritise buyer searches | references/14; scripts/keyword_cluster.py |
-| content | Briefs and page upgrades | references/19, 04, 05, 13; templates/page-brief.md |
-| cro | Improve enquiry conversion | references/15; templates/cro-review.md |
-| tracking | Measure real leads | references/16; templates/lead-register.csv |
-| ai-visibility | AI discovery and citations | references/12 |
-| publish | Deploy approved changes safely | references/06 |
-| review | What changed, what next | references/21, 08 |
-| report | Client monthly report | templates/client-monthly-report.md; scripts/lead_report.py |
+| Mode | Load | Run | Done when | Output |
+|---|---|---|---|---|
+| onboard | 30, 36, 01 | | access requested, disclosure signed, brief and baselines started | client-brief.md, access register |
+| quick-audit | 03, 11, 21 | crawl_audit, gsc_opportunities, conversion_check | top 10 actions ranked by lead value | audit-findings.md (top 10) |
+| full-audit | 03, 11, 15, 17, 18 | crawl_audit, internal_links, schema_validate, sitemap_check, performance_check | every finding labelled and prioritised | audit-findings.md |
+| strategy | 14, 18, 04 | keyword_cluster | 90-day plan tied to commercial value | opportunity register, plan |
+| local | 17, 07 | | profile, listings and reviews plan agreed | listings register, local actions |
+| keywords | 14 | keyword_cluster, gsc_opportunities | clusters mapped to pages, volumes as ranges | opportunity register |
+| content | 19, 04, 05, 13 | check_copy --style, html_check | brief approved or page passes QA | page-brief.md, block QA |
+| cro | 15 | conversion_check | changes proposed with expected effect | cro-review.md |
+| tracking | 16 | lead_report | test lead seen in GA4, spam reject not counted | tracking notes, lead register |
+| ai-visibility | 12 | | 20-prompt baseline recorded | ai-visibility-tracker.csv |
+| publish | 06 | backup_verify, html_check, check_copy, sitemap_check, redirect_check, indexnow | live page checked, rollback ready | change log entry |
+| review | 21, 08 | content_decay, seo_diff | constraint found, next action chosen | decisions list |
+| report | 08, 16 | lead_report, gsc_opportunities | owner can see leads and next steps | client-monthly-report.md |
+| tools | 02 | | stack set up within free limits | access register |
 
-## Phases
-| Phase | What | Read |
-|---|---|---|
-| 0 Intake | Profile, goals, rules, access, baseline, industry, platform | references/01 |
-| 1 Tools | Free stack, vetting installers | references/02 |
-| 2 Audit | Technical, indexing, content, local, AI search, rankings | references/03, 11 |
-| 2a Competitors | Business and search competitors, gaps | references/18 |
-| 3 Plan | Commercial value first, then demand and winnability | references/14, 04 |
-| 4 Build | Titles, schema, internal links, copy | references/05, 13 |
-| 4a Conversion | CRO review, forms, calls, trust | references/15 |
-| 4b Content | Original expertise and information advantage | references/19 |
-| 5 Publish | Backups, verify, sitemap, IndexNow, rollback | references/06 |
-| 6 Off site | Listings, backlinks, reviews, social | references/07 |
-| 6a Local | Maps, eligibility, review intelligence | references/17 |
-| 7 Measure | Weekly and monthly routine | references/08 |
-| 7a Leads | Attribution, qualified leads, revenue | references/16 |
-| Loop | Adaptive next action, seasonality, regression | references/21 |
-| AI search | AI reports, benchmark, citations | references/12 |
-| Trials | Semrush style 7 day trial | references/10 |
-| Quality | Copy bar, inserted blocks | references/13 |
-| Rules | Corrected rules, confidence labels | references/20 |
-| Always | Lessons learnt | references/09 |
+## Delegation to other installed seo-* skills
+Other SEO skills may be installed (for example seo-technical, seo-schema, seo-local, seo-maps, seo-geo, seo-google, seo-hreflang, seo-ecommerce, seo-unlighthouse). Use them for depth on one topic. Relabel their findings with our confidence labels, check them against references/20 (corrected rules win), and never let them override the non negotiables below or publish without our publish mode.
 
 ## Non negotiables
 - Never invent facts: prices, reviews, clients, certifications, partnerships, hours, statistics, services, search volumes, forecasts. Unknown means ask or leave out.
-- Label every recommendation confirmed, evidence informed or experimental (references/20). Separate measured data from inferred reasoning.
-- Never name or contact clients without the owner's consent. No personal lead data or credentials in this repository.
+- Label every recommendation confirmed, evidence informed or experimental (references/20). Separate measured data from estimates.
+- Client data stays in the client's working folder outside this repo; redact personal data before any tool sees it; third-party trials only with the client's written consent (references/36).
 - Backup before every change to a live file. Verify after. Keep rollback ready.
-- Owner approves live changes, GBP edits, sending messages, signups, installs and spending.
+- Owner approves live changes, Business Profile edits, messages, signups, installs and spending.
 - Free or open source first. Say the real cost of anything paid.
-- Treat rules in references/20 as the current defaults; older fixed numbers (pages per week, FAQ counts, title lengths) are guidelines only.
+- Platform features and search rules change: check the live source before promising a feature (references/20, 17).
 
 ## Scripts (Python 3.10+, standard library only)
-Run them with `python scripts/NAME.py` on Windows and `python3 scripts/NAME.py` on macOS and Linux (on Windows, `python3` is often the Microsoft Store stub, not Python). Self test: `python -I tests/test_scripts.py` (Windows) or `python3 -I tests/test_scripts.py`. Files are read as UTF-8 on every platform.
-Publishing and safety: check_copy.py, html_check.py, sitemap_check.py, redirect_check.py, indexnow.py, backup_verify.py (any OS; backup_verify.sh is the older bash version).
-Evidence and opportunities:
-- crawl_audit.py: crawl a site (plus sitemap), indexability, titles, h1, canonicals, thin pages, forms, tel links; writes crawl.csv and links.csv.
-- internal_links.py: orphans, weakly linked pages, suggested links (uses the crawl output).
-- gsc_opportunities.py: striking distance, low CTR, no click queries from a Search Console CSV export or API/MCP JSON (plain-number CTR needs --ctr-format); --mode page-query lists queries split across URLs.
-- keyword_cluster.py: group keywords by topic, classify buyer intent (never invents volume).
-- content_overlap.py: cannibalisation and duplicate content candidates.
-- schema_validate.py: JSON-LD parse, required properties, visible FAQ match, risky review markup.
-- conversion_check.py: tel links, forms, viewport, CTA wording, what happens next.
-- seo_diff.py: snapshot and diff key elements before and after a change.
-- performance_check.py: PageSpeed Insights spot check by template, with compare.
-- content_decay.py: pages or queries losing clicks between two exports; missing rows show as "not in export".
-- lead_report.py: funnel from a lead register: enquiries, qualified, customers, revenue by channel and page.
-Tracking code: tracking/ (GA4 lead event snippets plus ga4-bridge.js, with credits in THIRD_PARTY_NOTICES.md). Optional tools: SiteOne Crawler and Lighthouse CI (references/02, integrations/).
-Two modes: free standalone (CSV exports, crawls, public data) and connected (Search Console, GA4 and similar via MCP or API, when the owner authorises it). See integrations/README.md.
+Run with `python scripts/NAME.py` on Windows and `python3 scripts/NAME.py` on macOS and Linux (on Windows `python3` is often the Microsoft Store stub). Self test: `python -I tests/test_scripts.py` and `python -I tests/test_content_rules.py`.
+- Evidence: crawl_audit (crawl plus sitemap), internal_links, gsc_opportunities (CSV or API/MCP JSON; --mode page-query), content_decay, keyword_cluster, content_overlap, schema_validate, conversion_check, performance_check, seo_diff, lead_report (--redact).
+- Publishing safety: backup_verify, check_copy (--style per client), html_check, sitemap_check, redirect_check, indexnow.
+Tracking code: tracking/ (GA4 bridge and lead snippets; credits in THIRD_PARTY_NOTICES.md). Connected mode (Search Console, GA4 via MCP or API) only when the owner authorises it: integrations/README.md.
 
 ## Output habits
-Plain, high level, no jargon in client facing documents. Lead with the answer and the lead impact. Short bullets. State what to check next after every change.
+Plain English, no jargon in client-facing documents. Lead with the answer and the lead impact. Short bullets. Say what to check next after every change.
