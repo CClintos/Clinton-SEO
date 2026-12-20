@@ -14,6 +14,9 @@ This skill learns from other open source projects. Where code or substantial str
 **search-console-mcp by saurabhsharma2u** (MIT): https://github.com/saurabhsharma2u/search-console-mcp
 - Idea only: the AI assistant hostname list behind tracking/snippets/ai-assistant-channel.md. Regex and wording are ours.
 
+**Local SEO Skills by Garrett Smith**: https://github.com/garrettjsmith/localseoskills (MIT)
+- Idea only: a per-client brief read at session start and a short first-run intake (templates/client-brief.md, templates/location-brief.md). Wording and questions are ours.
+
 ## Optional external tools (referenced, not bundled)
 - SiteOne Crawler by Jan Reges (MIT): https://github.com/janreges/siteone-website-crawler
 - Lighthouse CI by the Chrome team (Apache 2.0): https://github.com/GoogleChrome/lighthouse-ci

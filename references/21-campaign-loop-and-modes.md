@@ -1,5 +1,11 @@
 # Ongoing campaign loop and operating modes
 
+## Every session
+1. Open the client working folder (outside the repo) and read client-brief.md (and location briefs) before doing anything: facts, approvals, current plan, history.
+2. Do the task.
+3. Append a dated history entry: `YYYY-MM-DD | what changed | metric before -> after (or baseline) | source file`. Save exports under exports/ or snapshots/ with the date in the file name, so "why did X happen" can be answered later.
+New client: copy templates/client-brief.md and ask its 5 first-run questions first.
+
 ## Adaptive loop (run monthly, light version weekly)
 1. Collect latest data: GSC export, GA4 or Clarity, lead register, GBP numbers, crawl (scripts/crawl_audit.py), AI visibility prompts (references/12).
 2. Find the biggest constraint on leads, in this order:

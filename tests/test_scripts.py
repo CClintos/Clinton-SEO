@@ -455,6 +455,21 @@ def js_snippets_parse():
         assert r.returncode == 0, f"{f.name}: {r.stderr}"
 
 
+# ---------------- repo hygiene (E2; gathered into test_repo_lint.py by F2) ----------------
+@test
+def no_client_data_tracked():
+    if not have("git") or not (ROOT / ".git").exists():
+        skip("not a git checkout")
+    r = subprocess.run(["git", "-C", str(ROOT), "ls-files"], capture_output=True, text=True)
+    bad = [f for f in r.stdout.splitlines() if f.startswith(("clients/", "exports/")) or ".client." in f or f.endswith((".env", ".client-denylist"))]
+    assert not bad, f"client data tracked in git: {bad[:5]}"
+    ignore = (ROOT / ".gitignore").read_text(encoding="utf-8").splitlines()
+    missing = [p for p in ("clients/", "*.client.*", "*.env", "exports/", ".client-denylist") if p not in ignore]
+    assert not missing, f".gitignore missing {missing}"
+    brief = (ROOT / "templates" / "client-brief.md").read_text(encoding="utf-8")
+    assert "## History log" in brief and "## First-run intake" in brief
+
+
 # ---------------- coverage guard ----------------
 @test
 def every_script_has_a_test():

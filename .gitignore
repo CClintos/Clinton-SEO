@@ -1,3 +1,9 @@
 __pycache__/
 *.pyc
 crawl_out/
+# Client data never goes in this repo (E2). Keep client working folders outside it.
+clients/
+*.client.*
+*.env
+exports/
+.client-denylist

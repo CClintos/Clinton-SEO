@@ -4,6 +4,18 @@ A reusable Claude skill for running SEO, local (Google Maps) and AI search work 
 
 Install: copy this folder into your skills directory (or upload the zip), then ask Claude to "run the SEO playbook for <site>" or name a mode, for example "seo quick-audit for <site>".
 
+Client working folders (keep OUTSIDE this repo; never commit client data). Recommended layout, one folder per client:
+```
+clients/ABC/                 (anywhere outside the skill folder, for example Documents/SEO-clients/ABC)
+  client-brief.md            from templates/client-brief.md: facts, approvals, plan, history log
+  locations/ABC-01.md        from templates/location-brief.md (multi-location)
+  registers/                 leads, listings, opportunities, access, decisions, change log
+  exports/                   raw GSC, GA4, Clarity, Semrush exports (dated file names)
+  snapshots/gsc/  snapshots/gbp/   monthly saves so history outlives the 16-month GSC window
+  reports/YYYY-MM/           what the client was sent
+```
+The repo's .gitignore blocks clients/, exports/, *.client.*, *.env and .client-denylist in case a folder is created here by mistake, and a test fails if any are tracked.
+
 Contents
 - SKILL.md: entry point, modes, phases, non negotiables.
 - references/ (21 files): phases 0 to 7, trial playbook, audit triage, AI visibility, copy quality, lessons, plus v2 modules: commercial opportunity, CRO, lead tracking, advanced local, competitors, original content, rule corrections, campaign loop.
