@@ -266,14 +266,47 @@ def gsc_opportunities_ui_percent():
                expect=["Striking distance", "blocked drain plumber", "brand rows: 1"])
 
 
-@test(xfail="A3", why="a plain-number CTR column (0.08) is read as 0.08% instead of asking for --ctr-format")
+@test
 def gsc_opportunities_ambiguous_ctr():
     run_script("gsc_opportunities.py", GSC / "plain-fraction.csv", rc=2, expect=["--ctr-format"])
 
 
-@test(xfail="A3", why="Search Console API/MCP JSON is not accepted")
+@test
 def gsc_opportunities_api_json():
     run_script("gsc_opportunities.py", GSC / "api.json", expect=["8.0%"])
+
+
+@test
+def gsc_ctr_format_override_and_low_ctr():
+    run_script("gsc_opportunities.py", GSC / "plain-fraction.csv", "--ctr-format", "fraction", expect=["8.0%"])
+    run_script("gsc_opportunities.py", GSC / "plain-fraction.csv", "--ctr-format", "percent", expect=["0.1%"])
+    # Every CTR at or below 1% with % signs: kept as percent, never inflated 100 times.
+    run_script("gsc_opportunities.py", GSC / "ui-low-ctr.csv", expect=["  0.8%  emergency plumber"], expect_not=["80.0%"])
+
+
+@test
+def gsc_ui_1000_rows_warns():
+    run_script("gsc_opportunities.py", GSC / "ui-1000.csv", expect=["WARNING: exactly 1,000 rows"])
+    run_script("gsc_opportunities.py", GSC / "ui-low-ctr.csv", expect_not=["WARNING"])
+
+
+@test
+def gsc_localised_columns():
+    run_script("gsc_opportunities.py", GSC / "ui-german.csv", "--brand", "ace", expect=["2 rows (csv); brand rows: 1", "  0.8%  notdienst klempner"])
+
+
+@test
+def gsc_brand_word_boundaries():
+    run_script("gsc_opportunities.py", GSC / "brand.csv", "--brand", "ace", expect=["brand rows: 1", "replace tap washer"])
+    run_script("gsc_opportunities.py", GSC / "brand.csv", "--brand-regex", "^ace\\b", expect=["brand rows: 1"])
+
+
+@test
+def gsc_page_query_mode():
+    run_script("gsc_opportunities.py", GSC / "api-page-query.json", "--mode", "page-query", "--brand", "ace",
+               expect=["1 non-brand query with 2 or more URLs", "== blocked drain plumber", "/blog/clear-a-drain/"],
+               expect_not=["== hot water repair", "== ace plumbing"])
+    run_script("gsc_opportunities.py", GSC / "ui-percent.csv", "--mode", "page-query", rc=2, expect=["needs rows with both query and page"])
 
 
 @test
@@ -281,7 +314,7 @@ def content_decay_drop():
     run_script("content_decay.py", GSC / "decay-prev.csv", GSC / "decay-cur.csv", expect=["-80%", "/blocked-drains/"])
 
 
-@test(xfail="A3", why="pages missing from the current export are treated as zero clicks, not 'not in export'")
+@test
 def content_decay_not_in_export():
     run_script("content_decay.py", GSC / "decay-prev.csv", GSC / "decay-cur.csv", expect=["not in export"])
 

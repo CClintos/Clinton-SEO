@@ -1,0 +1,58 @@
+{
+ "dimensions": [
+  "query",
+  "page"
+ ],
+ "rows": [
+  {
+   "keys": [
+    "blocked drain plumber",
+    "https://example.test/blocked-drains/"
+   ],
+   "clicks": 12,
+   "impressions": 300,
+   "ctr": 0.04,
+   "position": 7.2
+  },
+  {
+   "keys": [
+    "blocked drain plumber",
+    "https://example.test/blog/clear-a-drain/"
+   ],
+   "clicks": 2,
+   "impressions": 180,
+   "ctr": 0.011,
+   "position": 14.0
+  },
+  {
+   "keys": [
+    "hot water repair",
+    "https://example.test/hot-water/"
+   ],
+   "clicks": 5,
+   "impressions": 90,
+   "ctr": 0.055,
+   "position": 5.0
+  },
+  {
+   "keys": [
+    "ace plumbing",
+    "https://example.test/"
+   ],
+   "clicks": 40,
+   "impressions": 60,
+   "ctr": 0.66,
+   "position": 1.0
+  },
+  {
+   "keys": [
+    "ace plumbing",
+    "https://example.test/contact/"
+   ],
+   "clicks": 1,
+   "impressions": 20,
+   "ctr": 0.05,
+   "position": 3.0
+  }
+ ]
+}

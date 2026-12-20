@@ -4,7 +4,7 @@ The skill works with no connections (free standalone mode): CSV exports, the cra
 
 | Source | Standalone way | Connected way |
 |---|---|---|
-| Search Console | Performance export CSV into scripts/gsc_opportunities.py and content_decay.py | Search Console MCP or API (note query level data can be omitted) |
+| Search Console | Performance export CSV (UI stops at 1,000 rows) or API/MCP JSON into scripts/gsc_opportunities.py and content_decay.py | Search Console MCP or API (note query level data can be omitted) |
 | GA4 | Export of acquisition and key events | GA4 MCP or Data API (generate_lead, qualify_lead, close_convert_lead) |
 | Clarity | Recordings watched manually | Clarity MCP |
 | PageSpeed | scripts/performance_check.py (free API key optional) | CrUX API for field data |

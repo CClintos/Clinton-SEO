@@ -69,14 +69,14 @@ Publishing and safety: check_copy.py, html_check.py, sitemap_check.py, redirect_
 Evidence and opportunities:
 - crawl_audit.py: crawl a site (plus sitemap), indexability, titles, h1, canonicals, thin pages, forms, tel links; writes crawl.csv and links.csv.
 - internal_links.py: orphans, weakly linked pages, suggested links (uses the crawl output).
-- gsc_opportunities.py: striking distance, low CTR, no click queries from a Search Console CSV export.
+- gsc_opportunities.py: striking distance, low CTR, no click queries from a Search Console CSV export or API/MCP JSON (plain-number CTR needs --ctr-format); --mode page-query lists queries split across URLs.
 - keyword_cluster.py: group keywords by topic, classify buyer intent (never invents volume).
 - content_overlap.py: cannibalisation and duplicate content candidates.
 - schema_validate.py: JSON-LD parse, required properties, visible FAQ match, risky review markup.
 - conversion_check.py: tel links, forms, viewport, CTA wording, what happens next.
 - seo_diff.py: snapshot and diff key elements before and after a change.
 - performance_check.py: PageSpeed Insights spot check by template, with compare.
-- content_decay.py: pages or queries losing clicks between two exports.
+- content_decay.py: pages or queries losing clicks between two exports; missing rows show as "not in export".
 - lead_report.py: funnel from a lead register: enquiries, qualified, customers, revenue by channel and page.
 Tracking code: tracking/ (GA4 lead event snippets plus ga4-bridge.js, with credits in THIRD_PARTY_NOTICES.md). Optional tools: SiteOne Crawler and Lighthouse CI (references/02, integrations/).
 Two modes: free standalone (CSV exports, crawls, public data) and connected (Search Console, GA4 and similar via MCP or API, when the owner authorises it). See integrations/README.md.
