@@ -44,3 +44,4 @@ Added after the first real runs
 - AI visibility: be named on third party sites, rank, and write answer first pages; markup alone did not show an effect. Track by a fixed prompt list monthly. See 12.
 - Use the owner's country for sources and examples; label overseas evidence.
 - Do not assume tools exist on the owner's machine; check what is installed and connected before proposing a new one.
+- Search features change: FAQ rich results disappeared for all sites in May 2026. Recheck references/20 and the evidence register before promising any SERP feature, and never sell llms.txt, AI detectors or "E-E-A-T scores".

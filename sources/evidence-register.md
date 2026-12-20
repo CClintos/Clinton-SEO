@@ -1,23 +1,37 @@
 # Evidence register
 
-Authoritative sources behind the rule corrections in references/20. These came from a research pass in Dec 2026 and were summarised, not all re-fetched when written: re-check the page before quoting it to a client, and update the "last checked" column.
+Authoritative sources behind the rule corrections in references/20. Re-check a page before quoting it to a client and update "Last checked". "content" means the page was re-read and the claim confirmed on that date; "link" means only that the page still resolved. Google documentation is CC BY 4.0: paraphrase it and name Google Search Central as the source.
 
 | Topic | Source | What it supports | Confidence | Last checked |
 |---|---|---|---|---|
-| Titles and descriptions have no fixed length limit | Google Search Central: title links, snippets | Length is a display guideline | Confirmed | |
-| FAQ rich results limited to authoritative government and health sites | Google Search Central: FAQ structured data | FAQPage is low priority for most commercial sites | Confirmed | |
-| Scaled content abuse is about purpose, not publishing frequency | Google Search Central: spam policies | Removes the fixed pages per week rule | Confirmed | |
-| llms.txt not used for Search or AI features | Google Search Central: AI features and your website | llms.txt optional and experimental | Confirmed | |
-| Lighthouse score does not guarantee ranking | web.dev / Google Search Central on page experience | Test templates, not every page | Confirmed | |
-| Local ranking: relevance, distance, prominence | Google Business Profile Help | Limits of suburb pages and listings | Confirmed | |
-| Business profile eligibility and guidelines (no fictional locations, virtual offices, keyword stuffed names) | Google Business Profile guidelines | Local SEO prohibitions | Confirmed | |
-| GA4 lead events generate_lead, qualify_lead, close_convert_lead | Google Analytics Help: recommended events | Lead lifecycle tracking | Confirmed | |
-| Search Console API data limits (query level omissions) | Google Search Central: Search Analytics API | Connected mode caveats | Confirmed | |
-| Helpful, original, expertise based content | Google Search Central: creating helpful content | Original content module | Confirmed | |
-| JavaScript SEO: rendered vs raw HTML | Google Search Central: JavaScript SEO basics | Platform playbook for JS sites | Confirmed | |
-| Traffic diagnosis over longer periods and year on year | Google Search Central: debugging traffic drops | Seasonality rule | Confirmed | |
-| Testimonials restrictions for regulated health services (Australia) | Ahpra advertising guidelines | Healthcare playbook | Confirmed | |
-| AI answers follow ranking and third party mentions | Large sample study cited in references/12 | AI visibility strategy | Evidence informed (one study) | |
+| FAQ rich results no longer shown in Google Search (from 7 May 2026, all sites); FAQ docs removed 15 Jun 2026 | https://developers.google.com/search/docs/appearance/structured-data/faqpage (changelog); confirmed by https://www.seroundtable.com/google-drops-faq-rich-results-41298.html | FAQPage markup only for content value, never for a SERP feature | Confirmed | 2026-12-20 content |
+| HowTo rich results deprecated (gone on desktop 13 Sep 2023); self-serving LocalBusiness or Organization review stars ineligible | https://developers.google.com/search/docs/appearance/structured-data/review-snippet | No HowTo markup for features; no own-review star markup | Confirmed | 2026-12-20 content |
+| Indexing API only for JobPosting and BroadcastEvent in VideoObject; default 200 publish requests a day | https://developers.google.com/search/apis/indexing-api/v3/using-api and https://developers.google.com/search/apis/indexing-api/v3/quota-pricing | Never use it to force-index service pages | Confirmed | 2026-12-20 content |
+| Custom Search JSON API closed to new customers, discontinued 1 Jan 2027 | https://developers.google.com/custom-search/v1/overview | Removed from the tool stack | Confirmed | 2026-12-20 content |
+| Google-Extended does not affect Search, AI Overviews or AI Mode; nosnippet and max-snippet also cut normal snippets; Search Console "Search generative AI control" opts out of AI features but not training | https://developers.google.com/search/docs/fundamentals/gen-ai-controls | AI opt-out advice | Confirmed | 2026-12-20 content |
+| No llms.txt, Markdown copies, AI markup or chunking needed; per fan-out pages are scaled content abuse; Business Profile and Merchant Center help AI visibility | https://developers.google.com/search/docs/fundamentals/ai-optimization-guide and https://developers.google.com/search/docs/appearance/ai-features | llms.txt optional with no Search benefit; no AI page farms | Confirmed | 2026-12-20 content |
+| Scaled content abuse policy announced with the 5 Mar 2024 spam update; site reputation abuse a separate policy (effective 5 May 2024) | https://developers.google.com/search/blog/2024/03/core-update-spam-policies | Purpose and value, not publishing frequency | Confirmed | 2026-12-20 content |
+| Spam policies (current text) | https://developers.google.com/search/docs/essentials/spam-policies | Prohibited tactics | Confirmed | 2026-12-20 link |
+| OpenAI withdrew its AI text classifier on 20 Jul 2023 (26% true positives, 9% false positives) | https://openai.com/index/new-ai-classifier-for-indicating-ai-written-text/ | Do not use AI detectors to judge copy | Confirmed | 2026-12-20 content |
+| Google rewards helpful content however it is produced; AI used to manipulate rankings is spam | https://developers.google.com/search/blog/2023/02/google-search-and-ai-content | AI-assisted drafting is fine with human review | Confirmed | 2026-12-20 content |
+| E-E-A-T is not a specific ranking factor | https://developers.google.com/search/docs/fundamentals/creating-helpful-content | Do not sell "E-E-A-T scores" | Confirmed | 2026-12-20 content |
+| Helpful, original, expertise based content | https://developers.google.com/search/docs/fundamentals/creating-helpful-content | Original content module | Confirmed | 2026-12-20 content |
+| Keyword Planner may show ranges for low or no ad spend (no published threshold) | https://www.searchenginejournal.com/googles-keyword-planner-tool-providing-limited-data-low-spending/169882/ (2016, secondary) | Label Keyword Planner volumes as ranges | Evidence informed | 2026-12-20 content |
+| Google Trends is normalised 0 to 100, not search counts | https://support.google.com/trends/answer/4365533 | Use Trends for direction and seasonality only | Confirmed | 2026-12-20 content |
+| pytrends archived (last push 10 Aug 2024) | https://github.com/GeneralMills/pytrends | Do not build on pytrends | Confirmed | 2026-12-20 content |
+| Search Console Search Generative AI performance reports (AI Overviews and AI Mode combined; all sites from 31 Aug 2026; clicks, CTR and query groups rolling out from 1 Dec 2026) | https://developers.google.com/search/blog/2026/06/gen-ai-performance-reports | "GSC has no AI data" is out of date | Confirmed | 2026-12-20 content |
+| Keep redirects generally at least 1 year (site moves); Change of Address tool needs at least 180 days | https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes and https://support.google.com/webmasters/answer/9370220 | Redirect retention | Confirmed | 2026-12-20 content |
+| AI citations track retrieval far more than page features (retrieval 32% vs page properties 2.8%); models favour brands they already know | https://arxiv.org/abs/2610.15033 (Chen and Koudas, 10 Oct 2026, about 158,000 answers) | AI visibility strategy | Evidence informed (one study, preprint) | 2026-12-20 content |
+| Titles have no fixed length limit | https://developers.google.com/search/docs/appearance/title-link | Length is a display guideline | Confirmed | 2026-12-20 link |
+| Descriptions and snippets: no fixed length; Google may rewrite | https://developers.google.com/search/docs/appearance/snippet | Length is a display guideline | Confirmed | 2026-12-20 link |
+| Page experience: no single score guarantees ranking | https://developers.google.com/search/docs/appearance/page-experience | Test templates, not every page | Confirmed | 2026-12-20 link |
+| Local ranking: relevance, distance, prominence | https://support.google.com/business/answer/7091 | Limits of suburb pages and listings | Confirmed | 2026-12-20 link |
+| Business Profile guidelines (no fictional locations, virtual offices, keyword stuffed names) | https://support.google.com/business/answer/3038177 | Local SEO prohibitions | Confirmed | 2026-12-20 link |
+| GA4 lead events generate_lead, qualify_lead, close_convert_lead | https://support.google.com/analytics/answer/9267735 | Lead lifecycle tracking | Confirmed | 2026-12-20 link |
+| Search Console API limits (25,000 rows a request; query level omissions) | https://developers.google.com/webmaster-tools/v1/how-tos/all-your-data | Connected mode caveats | Confirmed | 2026-12-20 link |
+| JavaScript SEO: rendered vs raw HTML | https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics | Platform playbook for JS sites | Confirmed | 2026-12-20 link |
+| Traffic diagnosis over longer periods and year on year | https://developers.google.com/search/docs/monitor-debug/debugging-search-traffic-drops | Seasonality rule | Confirmed | 2026-12-20 link |
+| Testimonial restrictions for regulated health services (Australia) | https://www.ahpra.gov.au/Resources/Advertising-hub.aspx | Healthcare playbook | Confirmed | 2026-12-20 link |
 
 ## Related projects and what was actually used
 See THIRD_PARTY_NOTICES.md for licences and credit. Read in full for v2.1: coreyhaines31/marketingskills (CRO, form, conversion tracking snippets), EshaRana17/claude-seo-skill (keywords, brief), SiteOne Crawler and Lighthouse CI (README and configuration docs). AgriciDaniel/claude-seo was only seen in a summary; nothing taken. Keep one set of instructions in this skill to avoid contradictory guidance from overlapping skills.

@@ -1,11 +1,54 @@
 [
  {
-  "id": "CR-20",
-  "wp": "A1",
-  "glob": "scripts/*.py",
-  "mode": "absent",
-  "pattern": "errors\\s*=\\s*[\"']ignore[\"']|decode\\([^)]*[\"']ignore[\"']\\)",
-  "note": "never drop undecodable bytes; use _common.read_text_any or decode_bytes"
+  "id": "CR-01",
+  "wp": "A5",
+  "glob": [
+   "SKILL.md",
+   "README.md",
+   "references/**/*.md",
+   "templates/**/*",
+   "playbooks/**/*.md",
+   "examples/**/*.md"
+  ],
+  "mode": "only_with",
+  "flags": "i",
+  "pattern": "faq.{0,60}rich (results?|snippets?)|rich (results?|snippets?).{0,30}faq",
+  "note": "FAQ rich results stopped for all sites on 7 May 2026; never recommend FAQ markup for a SERP feature",
+  "with": "stopped|no longer|removed|never|not (shown|eligible)|no rich result|disappeared"
+ },
+ {
+  "id": "CR-02",
+  "wp": "A5",
+  "glob": [
+   "SKILL.md",
+   "README.md",
+   "references/**/*.md",
+   "templates/**/*",
+   "playbooks/**/*.md",
+   "examples/**/*.md"
+  ],
+  "mode": "only_with",
+  "flags": "i",
+  "pattern": "llms\\.txt.{0,80}\\b(rank|ranking|boost|improv|visibility|lever)",
+  "with": "ignore|not use|no (promised|search|special)|need no|never|does not|neither|low evidence",
+  "note": "llms.txt is not a ranking or AI visibility lever; any line linking them must say so"
+ },
+ {
+  "id": "CR-03",
+  "wp": "A5",
+  "glob": [
+   "SKILL.md",
+   "README.md",
+   "references/**/*.md",
+   "templates/**/*",
+   "playbooks/**/*.md",
+   "examples/**/*.md"
+  ],
+  "mode": "only_with",
+  "flags": "i",
+  "pattern": "indexing api",
+  "with": "jobposting|job ?posting|broadcastevent|livestream|only for|never",
+  "note": "Indexing API is only for JobPosting and BroadcastEvent in VideoObject pages"
  },
  {
   "id": "CR-07",
@@ -26,5 +69,13 @@
   "exclude": [
    "references/20-rule-corrections-and-confidence.md"
   ]
+ },
+ {
+  "id": "CR-20",
+  "wp": "A1",
+  "glob": "scripts/*.py",
+  "mode": "absent",
+  "pattern": "errors\\s*=\\s*[\"']ignore[\"']|decode\\([^)]*[\"']ignore[\"']\\)",
+  "note": "never drop undecodable bytes; use _common.read_text_any or decode_bytes"
  }
 ]

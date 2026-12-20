@@ -1,3 +1,4 @@
+<!-- Optional, low evidence. Google Search ignores llms.txt; some third party AI tools may read it. Never sell it as a ranking or AI visibility lever (references/20). Delete this comment before publishing. -->
 # BUSINESS NAME
 > One or two sentence summary: what the business does, for whom, where.
 

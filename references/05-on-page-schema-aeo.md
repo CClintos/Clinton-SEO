@@ -8,7 +8,7 @@
 ## Structure for answers (helps Google and AI tools)
 - Direct answer in the first paragraph or a short answer box.
 - Headings phrased as questions where natural.
-- FAQ only where it genuinely helps buyers (real questions, answers 2 to 4 sentences). If FAQPage schema is used it must match the visible text. FAQ rich results are limited mostly to authoritative government and health sites, so schema is optional.
+- FAQ only where it genuinely helps buyers (real questions, answers 2 to 4 sentences). If FAQPage schema is used it must match the visible text. Google stopped showing FAQ rich results for all sites from 7 May 2026, so the markup is optional and never a selling point (references/20).
 - Named author and visible dates where they add trust (expert, health, finance, legal, technical, dated content). Update the reviewed date only when you really reviewed.
 - Tables for criteria and comparisons; checklists; "what to ask" and "red flags" lists.
 - Facts consistent site wide (templates/faq-answer-bank.md keeps one approved answer per question).
@@ -18,12 +18,12 @@
 - Homepage: LocalBusiness subtype (or Organization) with @id like https://example.com/#business, name, url, logo, address, telephone, areaServed, sameAs (real profiles), identifier (ABN or similar).
 - Service pages: Service with provider referencing the @id.
 - Guides: Article with headline, author, publisher, datePublished, dateModified.
-- BreadcrumbList (canonical equals last breadcrumb). FAQPage optional and low priority.
-- Do not mark up what is not visible. No fake review or rating schema. Parse and test every block.
+- BreadcrumbList (canonical equals last breadcrumb). FAQPage optional, for content value only (no rich result). No HowTo markup (deprecated).
+- Do not mark up what is not visible. No fake review or rating schema, and no stars from the business's own reviews on LocalBusiness or Organization (ineligible). Parse and test every block.
 Snippets: templates/jsonld-snippets.html.
 
 ## llms.txt
-Optional and experimental. Google says it does not use llms.txt for Search or its AI features; some third party tools may read it. Low priority, no promised benefit. Content: business summary, services, areas, key pages with one line each, contact. Update when pages go live. Template: templates/llms.txt.
+Optional, low evidence. Google Search ignores llms.txt (and Markdown copies), so it neither helps nor hurts there; some third party tools may read it. Never sell it as a ranking or AI visibility lever. Content: business summary, services, areas, key pages with one line each, contact. Update when pages go live. Template: templates/llms.txt.
 
 ## Internal linking
 One natural sentence per source page with descriptive anchor text. Map source, target, anchor in a CSV. Hubs link to children, children link back to the hub and to related guides. Nav and footer must be identical site wide; when adding a page to nav, update every page.

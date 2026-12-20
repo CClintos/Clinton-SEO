@@ -1,12 +1,12 @@
 # AI search visibility: reports, prompt tracking, cadence
 
 ## Facts to keep straight
-- Google says its AI features use normal ranking systems and need no special markup or llms.txt. Better organic ranking is the main lever for AI Overviews.
-- Research on large samples of AI answers (arXiv 2610.15033, 143k answers) found citations track retrieval rank and how well the title and best paragraph match the question; FAQ markup and author boxes showed no within site effect; third party pages that name a small brand strongly raised the chance ChatGPT names it. Read: be mentioned on other sites, rank well, write clear pages. Treat as one study.
-- Do not mass produce pages or pay for mentions (Google scaled content abuse and inauthentic mention warnings).
+- Google says its AI features use normal ranking systems and need no special markup, llms.txt, Markdown copies or content chunking. Better organic ranking is the main lever for AI Overviews. Business Profile and Merchant Center data also feed AI answers.
+- Research on about 158,000 AI answers from ChatGPT, Gemini and Perplexity (Chen and Koudas, arXiv 2610.15033, Oct 2026 preprint) found the engine's retrieval step explains far more about which pages get cited (32%) than page features such as FAQ blocks or structured data (2.8%), and models favour brands they already know. Read: be mentioned on other sites, rank well, write clear pages. Treat as one study.
+- Do not mass produce pages, make a page per AI query variant, or pay for mentions (Google scaled content abuse policy).
 
 ## Free reports (check what the owner's account shows)
-- Google Search Console: Performance, Generative AI report (beta, may be web UI only): AI impressions, clicks, CTR, query groups where rolled out.
+- Google Search Console: Search Generative AI performance reports (all sites since 31 Aug 2026): AI Overviews and AI Mode combined, plus Discover AI features. Impressions at launch; clicks, CTR, AI query groups and impression share rolling out from Dec 2026. The main Performance report still counts this traffic under Web.
 - Bing Webmaster Tools: AI Performance (Copilot citations, cited pages, grounding queries). Citations can stop when pages change: note dates.
 - GA4: Traffic acquisition by source for chatgpt.com, perplexity, copilot, gemini, claude (referral or direct); filter landing pages. Add a "How did you hear about us?" option set that includes ChatGPT, Claude, Gemini, Copilot, Perplexity, Google, Bing, LinkedIn, directory, referral, chamber. Send the answer to GA4 as an event parameter.
 - Cloudflare AI Crawl Control only if DNS already moves there; do not move DNS for it.

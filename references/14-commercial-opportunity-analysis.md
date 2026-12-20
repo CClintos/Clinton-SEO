@@ -23,7 +23,7 @@ These are illustrative classes, not measured volumes. Confirm what Google actual
 
 ## Commercial opportunity register
 Use templates/commercial-opportunity-register.csv. One row per search cluster:
-demand (from GSC, Keyword Planner, Semrush trial; "unknown" if not measured), intent, competition and winnability (what ranks, how strong), business fit (1 to 5), expected lead value (owner numbers), effort (S/M/L), target URL (existing or new), decision.
+demand (from GSC, Keyword Planner, Semrush trial; "unknown" if not measured. Keyword Planner often shows ranges such as 100 to 1K for low-spend accounts and Trends is relative only, so record ranges, not false precision), intent, competition and winnability (what ranks, how strong), business fit (1 to 5), expected lead value (owner numbers), effort (S/M/L), target URL (existing or new), decision.
 
 Priority rule of thumb: business fit and lead value first, then winnability, then demand, then effort. A cluster with small demand and a high value buyer often beats a big informational term.
 
