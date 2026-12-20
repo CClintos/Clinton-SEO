@@ -21,7 +21,7 @@ Full index of references with "load when" notes: references/README.md.
 | onboard | 30, 36, 01 | | access requested, disclosure signed, brief and baselines started | client-brief.md, access register |
 | quick-audit | 03, 11, 21 | crawl_audit, gsc_opportunities, conversion_check | top 10 actions ranked by lead value | audit-findings.md (top 10) |
 | full-audit | 03, 11, 15, 17, 18 | crawl_audit, internal_links, schema_validate, sitemap_check, performance_check | every finding labelled and prioritised | audit-findings.md |
-| strategy | 14, 18, 04 | keyword_cluster | 90-day plan tied to commercial value | opportunity register, plan |
+| strategy | 14, 18, 04 | keyword_cluster, topical_map | 90-day plan tied to commercial value | opportunity register, plan |
 | local | 17, 07 | | profile, listings and reviews plan agreed | listings register, local actions |
 | keywords | 14 | keyword_cluster, gsc_opportunities | clusters mapped to pages, volumes as ranges | opportunity register |
 | content | 19, 04, 05, 13 | check_copy --style, html_check | brief approved or page passes QA | page-brief.md, block QA |
@@ -47,7 +47,7 @@ Other SEO skills may be installed (for example seo-technical, seo-schema, seo-lo
 
 ## Scripts (Python 3.10+, standard library only)
 Run with `python scripts/NAME.py` on Windows and `python3 scripts/NAME.py` on macOS and Linux (on Windows `python3` is often the Microsoft Store stub). Self test: `python -I tests/test_scripts.py` and `python -I tests/test_content_rules.py`.
-- Evidence: crawl_audit (crawl plus sitemap), internal_links, gsc_opportunities (CSV or API/MCP JSON; --mode page-query), content_decay, keyword_cluster, content_overlap, schema_validate, conversion_check, performance_check, seo_diff, lead_report (--redact).
+- Evidence: crawl_audit (crawl plus sitemap), internal_links, gsc_opportunities (CSV or API/MCP JSON; --mode page-query), content_decay, keyword_cluster (--serps), topical_map, content_overlap (--all-pairs, --ngrams), schema_validate, conversion_check, performance_check, seo_diff, lead_report (--redact).
 - Publishing safety: backup_verify, check_copy (--style per client), html_check, sitemap_check, redirect_check, indexnow.
 Tracking code: tracking/ (GA4 bridge and lead snippets; credits in THIRD_PARTY_NOTICES.md). Connected mode (Search Console, GA4 via MCP or API) only when the owner authorises it: integrations/README.md.
 

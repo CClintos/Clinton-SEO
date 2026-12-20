@@ -3,7 +3,7 @@
 Optional filter: python -I tests/test_scripts.py crawl   (runs tests whose name contains "crawl").
 Known defects are marked xfail with the work package that owns the fix (see ROADMAP.md).
 No test touches the internet: everything runs against tests/fixtures on 127.0.0.1."""
-import json, os, pathlib, subprocess, sys
+import csv, json, os, pathlib, re, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from harness import FixtureServer, bash_path, FIXTURES, ROOT, SCRIPTS, have, main, run_script, skip, tempdir, test
 
@@ -379,6 +379,71 @@ def keyword_cluster_intents():
     assert "transactional" in text and "informational" in text
 
 
+SERPS = FIXTURES / "serps"
+
+
+@test
+def keyword_cluster_serp_overlap():
+    out = tempdir() / "c.csv"; pm = tempdir() / "m.csv"; lk = tempdir() / "l.csv"
+    run_script("keyword_cluster.py", SERPS / "keywords.csv", "--serps", SERPS / "serps.csv", "--out", out, "--page-map", pm, "--links", lk,
+               expect=["3 SERP clusters at top 10", "mystery keyword", "Spot check"])
+    rows = list(csv.DictReader(out.open(encoding="utf-8")))
+    rel = {r["keyword"]: (r["relation"], r["overlap_with_head"]) for r in rows}
+    assert rel["blocked drains plumber near me"] == ("same page", "80%"), rel
+    assert rel["how to unblock a drain"] == ("same cluster", "50%"), rel
+    assert "intent differs" in [r for r in rows if r["keyword"] == "how to unblock a drain"][0]["note"]
+    heads = {r["cluster"] for r in rows}
+    assert heads == {"blocked drain plumber", "drain cleaning cost", "emergency electrician"}, heads
+    assert "mystery keyword" not in out.read_text(encoding="utf-8")
+    links = list(csv.DictReader(lk.open(encoding="utf-8")))
+    assert {(r["from_page"], r["to_page"]) for r in links} == {("P1", "P2"), ("P2", "P1")}, links
+    pages = list(csv.DictReader(pm.open(encoding="utf-8")))
+    assert pages[0]["target_search"] == "blocked drain plumber" and "drain cleaning cost" in pages[0]["out_of_scope"]
+    # scaled to top 5: the same data gives different, depth-scaled relations
+    out5 = tempdir() / "c5.csv"
+    run_script("keyword_cluster.py", SERPS / "keywords.csv", "--serps", SERPS / "serps.csv", "--depth", "5", "--out", out5, expect=["2 SERP clusters at top 5"])
+    rel5 = {r["keyword"]: r["relation"] for r in csv.DictReader(out5.open(encoding="utf-8"))}
+    assert rel5["how to unblock a drain"] == "same page" and rel5["drain cleaning cost"] == "same cluster", rel5
+
+
+@test
+def keyword_cluster_serp_tiebreak():
+    d = tempdir(); ks = d / "k.csv"; sp = d / "s.csv"; o = d / "o.csv"
+    # 3 of 10 shared (30%): same hosts, same intent, volumes within 5x -> same cluster; volumes 10x apart -> interlink
+    a = [f"https://h{i}.com/a{i}" for i in range(10)]
+    b = a[:3] + [f"https://h{i}.com/b{i}" for i in range(3, 10)]
+    sp.write_text("keyword,rank,url\n" + "\n".join(f"hire a plumber,{i+1},{u}" for i, u in enumerate(a)) + "\n" + "\n".join(f"hire a plumber near me,{i+1},{u}" for i, u in enumerate(b)) + "\n", encoding="utf-8")
+    ks.write_text("keyword,volume\nhire a plumber,500\nhire a plumber near me,300\n", encoding="utf-8")
+    run_script("keyword_cluster.py", ks, "--serps", sp, "--out", o, expect=["1 SERP clusters"])
+    ks.write_text("keyword,volume\nhire a plumber,5000\nhire a plumber near me,300\n", encoding="utf-8")
+    run_script("keyword_cluster.py", ks, "--serps", sp, "--out", o, expect=["2 SERP clusters"])
+
+
+@test
+def content_overlap_uniqueness_and_ngrams():
+    out = run_script("content_overlap.py", FIXTURES / "site-static", "--all-pairs", expect=["uniqueness", "no action"])
+    assert "uniqueness 64% / 41%" in out or "uniqueness" in out
+    run_script("content_overlap.py", FIXTURES / "site-static", "--ngrams", "3", "--min-pages", "2", expect=["-word phrases on 2+ pages"])
+
+
+@test
+def topical_map_evidence_gate():
+    out = tempdir() / "t.csv"
+    common = ["--services", SERPS / "services.txt", "--modifiers", SERPS / "modifiers.txt", "--locations", SERPS / "locations.txt"]
+    run_script("topical_map.py", *common, "--evidence", SERPS / "evidence.csv", "--out", out, expect=["12 combinations generated, 5 kept with evidence, 7 dropped"])
+    rows = list(csv.DictReader(out.open(encoding="utf-8")))
+    kws = {r["keyword"]: r for r in rows}
+    assert "blocked drain plumber ryde" not in kws and "hot water repairs lane cove" not in kws
+    assert kws["blocked drain plumber lane cove"]["page_type"] == "location page" and kws["blocked drain plumber"]["page_type"] == "service page"
+    for r in rows:
+        ev = r["evidence"]
+        assert not re.match(r"^[\d.]+$", ev), f"bare number without method: {ev}"
+        if re.match(r"^[\d.]+", ev): assert "(" in ev and ev.endswith(")"), ev
+    assert kws["hot water repairs"]["tier"] == "no value"
+    bad = tempdir() / "bad.csv"; bad.write_text("keyword,source,value,method\nblocked drain plumber,gsc,400,\n", encoding="utf-8")
+    run_script("topical_map.py", *common, "--evidence", bad, "--out", out, rc=2, expect=["no method label"])
+
+
 @test
 def lead_report_funnel():
     run_script("lead_report.py", DATA / "leads.csv", "--month", "2026-12", "--visits", "100",
@@ -538,7 +603,7 @@ def skill_router_structure():
             assert list((ROOT / "references").glob(n + "-*.md")), f"router names missing reference {n}"
     for path in [m for m in _re.findall(r"(?:templates|scripts|tracking|integrations|playbooks)/[\w./-]+\.\w+", skill + index) if "NAME" not in m]:
         assert (ROOT / path.rstrip(".")).exists(), f"named file missing: {path}"
-    for s_name in _re.findall(r"(?<![\w/])(crawl_audit|internal_links|gsc_opportunities|content_decay|keyword_cluster|content_overlap|schema_validate|conversion_check|performance_check|seo_diff|lead_report|backup_verify|check_copy|html_check|sitemap_check|redirect_check|indexnow)\b", skill):
+    for s_name in _re.findall(r"(?<![\w/])(crawl_audit|internal_links|gsc_opportunities|content_decay|keyword_cluster|topical_map|content_overlap|schema_validate|conversion_check|performance_check|seo_diff|lead_report|backup_verify|check_copy|html_check|sitemap_check|redirect_check|indexnow)\b", skill):
         assert (ROOT / "scripts" / (s_name + ".py")).exists(), s_name
     for p in (ROOT / "references").glob("*.md"):
         lines = p.read_text(encoding="utf-8").splitlines()

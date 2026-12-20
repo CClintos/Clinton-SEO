@@ -331,5 +331,13 @@
   "pattern": "parasite seo|site reputation abuse|expired domain",
   "with": "do not|never|abuse|not abuse|policy|only for|avoid|targets|risk|ranking signals|manual action|check",
   "note": "parasite SEO and expired-domain abuse may be mentioned only as things not to do or to check"
+ },
+ {
+  "id": "CR-61",
+  "wp": "C4",
+  "glob": "references/14-commercial-opportunity-analysis.md",
+  "mode": "present",
+  "pattern": "(?s)70% or more.*same page.*40% to 69%.*same cluster.*30% to 39%.*tie-break.*20% to 29%.*under 20%",
+  "note": "SERP overlap bands stated in full, with the tie-break"
  }
 ]

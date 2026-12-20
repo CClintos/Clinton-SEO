@@ -20,6 +20,9 @@ This skill learns from other open source projects. Where code or substantial str
 **Local SEO Skills by Garrett Smith**: https://github.com/garrettjsmith/localseoskills (MIT)
 - Idea only: a per-client brief read at session start and a short first-run intake (templates/client-brief.md, templates/location-brief.md). Wording and questions are ours.
 
+**claude-seo SERP overlap methodology** (AgriciDaniel, MIT, see above), **advertools** (Elias Dabbas, MIT, https://github.com/eliasdabbas/advertools) and **LibreCrawl** (MIT)
+- Ideas only, rewritten: overlap bands scaled to the depth compared with a tie-break (scripts/keyword_cluster.py --serps), the service x modifier x location keyword matrix (scripts/topical_map.py), and phrase frequency across pages (content_overlap.py --ngrams). No code copied.
+
 ## Optional external tools (referenced, not bundled)
 - SiteOne Crawler by Jan Reges (MIT): https://github.com/janreges/siteone-website-crawler
 - Lighthouse CI by the Chrome team (Apache 2.0): https://github.com/GoogleChrome/lighthouse-ci

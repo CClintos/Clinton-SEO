@@ -52,6 +52,18 @@ Definition and how to; problem or pain; comparison (vs, best, alternatives); aud
 ## Map keywords to URLs
 One primary cluster per URL. Status per row: `existing - optimise`, `existing - expand`, `new`, `merge into X`, `retire and redirect`. Map to existing pages first. Two queries share a cluster when one page could fully satisfy both; split them when the intent or the answer changes. If you cannot see the results page, say the clustering is unvalidated (scripts/keyword_cluster.py is wording based).
 
+## SERP overlap: when two keywords need one page
+Text similarity guesses; the live results show it. Two keywords that return mostly the same URLs want the same page. Collect the top 10 results per keyword (a manual private search in an Australian location, the SerpApi or Serper free tier, or a trial; record how and when), save as `keyword,rank,url`, and run `python scripts/keyword_cluster.py keywords.csv --serps serps.csv --page-map map.csv --links links.csv`. Overlap is the share of the compared depth (top 10, or fewer rows if that is all you have) that both keywords return, so the bands scale:
+| Shared results | Meaning |
+|---|---|
+| 70% or more | same page |
+| 40% to 69% | same cluster: one page, or a hub with a spoke when the intent differs |
+| 30% to 39% | tie-break: same cluster only if the results share most domains, the intent matches and the volumes are within 5 times; otherwise interlink |
+| 20% to 29% | separate pages that link to each other |
+| under 20% | separate |
+The script groups by intent first, then spot-checks a fixed 20% sample of the pairs that grouping skipped and tells you if any overlap 40% or more (the intent rules need a look). The page map gives one primary page per cluster, an "out of scope" list for the page brief, and a link matrix. A keyword with no SERP rows is listed, not guessed.
+To plan location and modifier pages without building thin ones, use `scripts/topical_map.py`: it builds service x modifier x location combinations and keeps only those with real evidence (Search Console, Keyword Planner, Bing or Trends), prints every number with its method label, and drops the rest. Check what it keeps with the SERP overlap step: suburbs that show the same results as the service page are one page. `scripts/content_overlap.py --all-pairs` prints a uniqueness figure for each pair of existing pages and `--ngrams 4` finds phrases repeated across pages.
+
 ## Cannibalisation remedies (when two of your URLs target the same intent), in order
 1. Merge the weaker page into the stronger and 301 redirect (owner approves).
 2. Differentiate so each page serves a distinct intent, and rewrite titles and H1s.
