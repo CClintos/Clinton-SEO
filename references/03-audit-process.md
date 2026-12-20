@@ -16,3 +16,16 @@ Run in this order. Record each finding as measured or inferred, with a fix, an o
 Mark every finding confirmed, evidence informed or experimental (references/20). Add the commercial view (references/14), CRO review (15), lead tracking check (16) and advanced local (17). Automate evidence with scripts/crawl_audit.py, internal_links.py, conversion_check.py, schema_validate.py.
 
 Deliver: a prioritised list (quick wins this week, one to four weeks, later), a baseline table, and a short decisions list for the owner.
+
+## Running the crawl (scripts/crawl_audit.py)
+`python scripts/crawl_audit.py https://client.example.com.au --out crawl_out` crawls politely (0.5 s between requests; 429 and 503 retried with Retry-After), reads robots.txt with the crawler's own group, and finds pages through sitemap indexes (including .gz) as well as links. What each flag is for:
+| Need | Use |
+|---|---|
+| A prospect's site, before any agreement | `--prospect`: 1 request a second or slower, 200 page cap, normal pages only. Nothing else without the owner's go-ahead |
+| Big site or a calendar or filter trap | `--max`, `--max-per-pattern`, `--include` and `--exclude` regexes; query-string URLs are counted, not crawled |
+| Stopped part way | `--resume` in the same `--out` folder |
+| Does JavaScript change what is on the page? | `--rendered` (uses an installed Chrome or Edge; skipped cleanly if none): title, canonical, H1, links, words and forms before and after |
+| Phone, ABN, licence number consistency | `--extract phone,abn,licence` or `name=REGEX` |
+| Hacked, injected or abused sections | `--topic-check`: off-topic folders, spam words, language mismatches (candidates only) |
+Read the summary in this order: sitemap problems (listed but noindex, redirecting, 404, canonicalised elsewhere), redirect chains and loops, soft 404s, pages linked but missing from the sitemap, staging hosts, templated metadata. Then run `internal_links.py` (it resolves redirects first, so a page linked only through a redirect is not called an orphan). The script measures; you interpret, and every finding still gets a confidence label (references/20). Do not crawl a client's site while they are mid-migration or on weak hosting without agreeing a window.
+

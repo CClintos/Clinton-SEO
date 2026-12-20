@@ -58,18 +58,126 @@ def crawl_audit_static_site():
     assert (out_dir / "links.csv").exists()
 
 
-@test(xfail="C1", why="crawl_audit does not read sitemap indexes, so pages listed only in child sitemaps are missed")
+def make_site(files, routes=None):
+    """A throwaway fixture site on disk: files {relative path: text}, routes as in _routes.json. Returns the folder."""
+    root = tempdir() / "site"
+    for rel, text in files.items():
+        f = root / rel; f.parent.mkdir(parents=True, exist_ok=True); f.write_text(text, encoding="utf-8")
+    if routes: (root / "_routes.json").write_text(json.dumps(routes), encoding="utf-8")
+    return root
+
+
+def mini_page(title, body="", links=""):
+    return f'<!doctype html><html lang="en-AU"><head><meta charset="utf-8"><title>{title}</title><meta name="description" content="About {title}."></head><body><main><h1>{title}</h1><p>{body}</p>{links}</main></body></html>'
+
+
+def crawl(site, *args, rc=0, expect=(), expect_not=()):
+    out_dir = tempdir() / "crawl"
+    with FixtureServer(site) as s:
+        out = run_script("crawl_audit.py", s.base, "--out", out_dir, "--delay", "0", *args, rc=rc, expect=expect, expect_not=expect_not)
+    return out, out_dir
+
+
+@test
 def crawl_audit_sitemap_index():
+    out, d = crawl("site-wp-like", expect=["Sitemaps: 3 file(s) read (1 index), 6 URL(s) listed"])
+    rows = (d / "crawl.csv").read_text(encoding="utf-8")
+    assert "/orphan/" in rows and "/blog/hello/" in rows, "both child sitemaps should seed the crawl"
+    assert "in_sitemap" in rows.splitlines()[0]
+
+
+@test
+def crawl_audit_wp_cases():
+    out, d = crawl("site-wp-like")
+    assert "chains of 2+ hops: 2; loops: 1" in out and "301 " in out and "302 " in out and "308 " in out, out
+    assert "soft 404 (status 200 but the page says not found): 1" in out and "/missing-page/" in out
+    assert "staging or test hosts linked or canonicalised to: 1" in out and "staging.example.test" in out
+    assert "In the sitemap but not indexable or not 200: 1" in out and "(noindex)" in out
+    assert "Non-200 (not redirects): 1" in out and "/gone/" in out
+    assert "Raw HTML under 50 words or with no links" in out and "/contact/" in out   # the JS-built form page is thin in raw HTML
+    assert "Templated metadata" in out
+    rows = list(csv.DictReader((d / "crawl.csv").open(encoding="utf-8")))
+    chain = [r for r in rows if r["url"].endswith("/old-services/")][0]
+    assert chain["redirect_hops"] == "3" and chain["redirect_chain"].count(">") == 2, chain
+    orphan = [r for r in rows if r["url"].endswith("/orphan/")][0]
+    assert orphan["in_sitemap"] == "yes" and orphan["canonical_kind"] == "self" and orphan["depth"] == "1"
+
+
+@test
+def crawl_audit_rendered_diff_skips_without_browser():
+    out, _ = crawl("site-wp-like", "--rendered", "--browser", str(tempdir() / "no-such-browser.exe"), expect=["Rendered diff skipped: no Chrome, Edge or Chromium found"])
+    assert "Crawled" in out
+
+
+@test
+def crawl_audit_prospect_cap_and_delay():
+    import time as _t
+    t0 = _t.time()
+    out, d = crawl("site-wp-like", "--prospect", "--max", "3", expect=["prospect mode", "stopped at the page cap of 3"])
+    assert _t.time() - t0 >= 2.5, "prospect mode must wait at least one second between requests"
+    assert len(list(csv.DictReader((d / "crawl.csv").open(encoding="utf-8")))) == 3
+
+
+@test
+def crawl_audit_resume():
     out_dir = tempdir() / "crawl"
     with FixtureServer("site-wp-like") as s:
-        run_script("crawl_audit.py", s.base, "--out", out_dir)
-    assert "/orphan/" in (out_dir / "crawl.csv").read_text(encoding="utf-8")
+        run_script("crawl_audit.py", s.base, "--out", out_dir, "--delay", "0", "--max", "3", expect=["stopped at the page cap of 3"])
+        run_script("crawl_audit.py", s.base, "--out", out_dir, "--delay", "0", "--resume", expect=["Resuming: 3 URLs already crawled."])
+    urls = [r["url"] for r in csv.DictReader((out_dir / "crawl.csv").open(encoding="utf-8"))]
+    assert len(urls) > 3 and len(urls) == len(set(urls)), urls
 
 
-@test(xfail="C1", why="crawl_audit does not flag staging links, soft 404s or redirect chains")
-def crawl_audit_wp_cases():
-    with FixtureServer("site-wp-like") as s:
-        run_script("crawl_audit.py", s.base, "--out", tempdir() / "c", expect=["staging", "soft 404", "chain"])
+@test
+def crawl_audit_query_urls_and_traps():
+    cal = "".join(f'<a href="/cal/{n}/">month {n}</a> ' for n in range(1, 31))
+    qs = "".join(f'<a href="/shop/?color={n}">c{n}</a> ' for n in range(1, 16))
+    files = {"index.html": mini_page("Home", "Welcome " * 40, cal + qs + '<a href="/page.html?utm_source=x&gclid=1">tracked</a>'), "page.html": mini_page("Tracked page", "Body " * 60)}
+    files.update({f"cal/{n}/index.html": mini_page(f"Calendar {n}", "Event " * 60) for n in range(1, 31)})
+    site = make_site(files)
+    out, d = crawl(site, "--max-per-pattern", "5", expect=["Pattern cap hit", "/cal/{n}", "PARAMETER EXPLOSION", "Query-string URLs not crawled (reported only): 15"])
+    urls = [r["url"] for r in csv.DictReader((d / "crawl.csv").open(encoding="utf-8"))]
+    assert not any("?" in u for u in urls), "tracking parameters are stripped and real query URLs are not crawled"
+    assert sum("/cal/" in u for u in urls) == 5 and any(u.endswith("/page.html") for u in urls)
+
+
+@test
+def crawl_audit_robots_own_group_and_retry():
+    site = make_site({"robots.txt": "User-agent: *\nAllow: /\n\nUser-agent: ClintonSEO-audit\nDisallow: /private/\n",
+                      "index.html": mini_page("Home", "Welcome " * 40, '<a href="/private/a.html">p</a> <a href="/slow/">s</a>'),
+                      "private/a.html": mini_page("Private")},
+                     routes={"/slow/": {"status": 429, "headers": {"Retry-After": "0"}, "body": "slow down"}})
+    with FixtureServer(site) as s:
+        out_dir = tempdir() / "c"
+        out = run_script("crawl_audit.py", s.base, "--out", out_dir, "--delay", "0", expect=["Blocked by robots.txt (not fetched): 1", "429"])
+        hits = [r for r in s.requests if r["path"] == "/slow/"]
+    assert len(hits) == 3, f"429 should be retried twice, honouring Retry-After: {len(hits)} requests"
+
+
+@test
+def crawl_audit_extract():
+    body = "Call (02) 9418 1234 or 1300 555 123. ABN 12 345 678 901. Licence No. 123456C."
+    site = make_site({"index.html": mini_page("Home", body)})
+    out, d = crawl(site, "--extract", "phone,abn,licence,suburb=Lane Cove", expect=["Extracted phone: 2 distinct", "Extracted abn: 1 distinct value(s): 12 345 678 901", "Extracted licence: 1"])
+    run_script("crawl_audit.py", "http://127.0.0.1:1/", "--extract", "nonsense", rc=2, expect=["not a preset"])
+
+
+@test
+def crawl_audit_topic_check():
+    out, _ = crawl("site-spam", "--topic-check", expect=["CHECK /casino/", "spam vocabulary", "different language"])
+    assert "CHECK /services/" not in out, out
+    out2, _ = crawl("site-wp-like", "--topic-check", expect=["no section stands out"])
+
+
+@test
+def internal_links_resolve_redirects():
+    site = make_site({"index.html": mini_page("Home page about boats", "Boats " * 60, '<a href="/old/">old</a>'), "new/index.html": mini_page("New page about boats", "Boats " * 60)},
+                     routes={"/old/": {"status": 301, "location": "/new/"}})
+    out_dir = tempdir() / "c"
+    with FixtureServer(site) as s:
+        run_script("crawl_audit.py", s.base, "--out", out_dir, "--delay", "0")
+    out = run_script("internal_links.py", out_dir, expect=["ORPHANS"])
+    assert "/new/" not in out.split("WEAK")[0], "a page linked only through a redirect is not an orphan"
 
 
 @test

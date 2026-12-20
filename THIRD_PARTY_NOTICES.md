@@ -25,6 +25,8 @@ This skill learns from other open source projects. Where code or substantial str
 
 **open-seo-crawler by puneetindersingh** (MIT) and **claude-seo access policy** (MIT): ideas only for the AI crawler checks in scripts/ai_crawler_check.py (a bot list by purpose, and comparing a page as a browser and as each bot). Code and wording are ours.
 
+**seo-audit-skill by JeffLi1993** (MIT), **claude-seo metadata_template** (MIT) and **seo-agent by dannwaneri** (MIT): ideas only for crawl_audit.py: staging host, soft 404 and RFC 9309 robots checks, templated-metadata detection, and keeping every number in a script with the model interpreting. Screaming Frog's custom extraction was an idea only for --extract (proprietary, no code or text used). Code and wording are ours.
+
 **claude-seo SERP overlap methodology** (AgriciDaniel, MIT, see above), **advertools** (Elias Dabbas, MIT, https://github.com/eliasdabbas/advertools) and **LibreCrawl** (MIT)
 - Ideas only, rewritten: overlap bands scaled to the depth compared with a tie-break (scripts/keyword_cluster.py --serps), the service x modifier x location keyword matrix (scripts/topical_map.py), and phrase frequency across pages (content_overlap.py --ngrams). No code copied.
 

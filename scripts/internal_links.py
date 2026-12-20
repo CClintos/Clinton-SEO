@@ -1,17 +1,32 @@
 #!/usr/bin/env python3
 """Find orphan and weakly linked pages and suggest internal links.
 Usage: internal_links.py crawl_out [--min-inbound 2]
-Needs crawl.csv and links.csv from crawl_audit.py. Suggestions are leads for a human to judge, not automatic edits."""
+Needs crawl.csv and links.csv from crawl_audit.py. Suggestions are leads for a human to judge, not automatic edits.
+A link to a URL that redirects counts as a link to the page it lands on (redirects are resolved before orphans and weak pages are judged),
+and a trailing slash or www difference does not make a page look unlinked."""
 import sys, os, re, argparse, collections
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from _common import read_csv
 ap = argparse.ArgumentParser(); ap.add_argument("dir"); ap.add_argument("--min-inbound", type=int, default=2); a = ap.parse_args()
-pages = [r for r in read_csv(os.path.join(a.dir, "crawl.csv")) if r.get("status") == "200" and r.get("title")]
+allrows = read_csv(os.path.join(a.dir, "crawl.csv"))
+pages = [r for r in allrows if r.get("status") == "200" and r.get("title")]
 links = read_csv(os.path.join(a.dir, "links.csv"))
+def k(u):
+    u = re.sub(r"^https?://(www\.)?", "", (u or "").strip().lower())
+    return u.rstrip("/")
+final_of = {k(r["url"]): k(r["final_url"]) for r in allrows if r.get("final_url")}
+def resolve(u):
+    u = k(u)
+    for _ in range(8):
+        if u not in final_of or final_of[u] == u: break
+        u = final_of[u]
+    return u
+canon = {k(r["url"]): r["url"] for r in pages}
 inb = collections.defaultdict(set); out = collections.defaultdict(set)
 for l in links:
-    if l["src"] != l["dst"]:
-        inb[l["dst"]].add(l["src"]); out[l["src"]].add(l["dst"])
+    s_, d_ = resolve(l["src"]), resolve(l["dst"])
+    if s_ != d_ and d_ in canon:
+        inb[canon[d_]].add(canon.get(s_, l["src"])); out[canon.get(s_, l["src"])].add(canon[d_])
 home = pages[0]["url"] if pages else ""
 print("ORPHANS (no internal links in):")
 for p in pages:

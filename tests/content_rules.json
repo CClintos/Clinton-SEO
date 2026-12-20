@@ -357,5 +357,14 @@
   "flags": "i",
   "pattern": "google-extended does not affect search or ai overviews",
   "note": "training opt-out tokens are not search controls"
+ },
+ {
+  "id": "CR-64",
+  "wp": "C1",
+  "glob": "references/03-audit-process.md",
+  "mode": "present",
+  "flags": "i",
+  "pattern": "--prospect.*200 page cap",
+  "note": "prospect mode limits stay documented"
  }
 ]
