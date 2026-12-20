@@ -15,6 +15,7 @@
 - Out of date hours in Google and third party sites.
 
 ## Compliance and claims check (Australia first)
+Full Australian rules and per-regulator lists: references/23 and templates/regulated-industry-checklist.md (risk awareness, not legal advice).
 Allergen and alcohol advertising rules apply. Keep hours and holiday trading accurate.
 
 ## Always also

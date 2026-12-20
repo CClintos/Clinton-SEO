@@ -14,6 +14,7 @@
 - Unverified sales claims.
 
 ## Compliance and claims check (Australia first)
+Full Australian rules and per-regulator lists: references/23 and templates/regulated-industry-checklist.md (risk awareness, not legal advice).
 State property agent rules restrict price guides and advertising claims. Keep data sourced and dated.
 
 ## Always also

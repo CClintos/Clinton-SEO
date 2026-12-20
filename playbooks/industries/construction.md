@@ -16,6 +16,7 @@
 - Hiding all pricing information with no cost guide.
 
 ## Compliance and claims check (Australia first)
+Full Australian rules and per-regulator lists: references/23 and templates/regulated-industry-checklist.md (risk awareness, not legal advice).
 Home building work has licensing and contract disclosure rules by state; check before publishing cost claims or guarantees.
 
 ## Always also

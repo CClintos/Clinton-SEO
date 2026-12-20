@@ -15,6 +15,7 @@
 - Client names or case details without consent.
 
 ## Compliance and claims check (Australia first)
+Full Australian rules and per-regulator lists: references/23 and templates/regulated-industry-checklist.md (risk awareness, not legal advice).
 Legal professional advertising rules apply (no misleading claims; testimonials and comparative claims restricted in some jurisdictions). Confirm with the regulator or the firm's compliance lead.
 
 ## Always also

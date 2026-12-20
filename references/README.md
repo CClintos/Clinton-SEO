@@ -25,6 +25,7 @@ Load only what the current task needs (SKILL.md router). Size budget: each file 
 | 19-original-content-and-expertise.md | Original content, information advantage | content |
 | 20-rule-corrections-and-confidence.md | Current search rules, corrections, confidence labels | Before stating any search rule |
 | 21-campaign-loop-and-modes.md | Every-session routine, adaptive loop, seasonality, regression guard | Every session; review |
+| 23-au-compliance.md | Australian privacy, spam, consumer law, health, finance, migration, NDIS, trade licence and legal advertising rules (risk awareness, not legal advice) | Regulated or YMYL clients; tracking and email; pricing pages |
 | 22-au-local-market.md | Australian directories and registers, lead marketplaces, review and spam law, address and phone formats | Any Australian client; local mode; citations |
 | 30-agency-ops.md | Access levels, onboarding, auDA domain check, offboarding | onboard; offboarding |
 | 36-msp-data-handling.md | Disclosure, consent, redaction, retention, privacy obligations | onboard; before any third-party tool |

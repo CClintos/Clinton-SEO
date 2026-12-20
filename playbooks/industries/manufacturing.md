@@ -14,6 +14,7 @@
 - Spec PDFs that are not crawlable and have no HTML equivalent.
 
 ## Compliance and claims check (Australia first)
+Full Australian rules and per-regulator lists: references/23 and templates/regulated-industry-checklist.md (risk awareness, not legal advice).
 Claims about standards and certification must be backed by documents.
 
 ## Always also

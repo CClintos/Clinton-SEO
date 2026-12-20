@@ -15,6 +15,7 @@
 - Generic blog posts instead of deep technical content.
 
 ## Compliance and claims check (Australia first)
+Full Australian rules and per-regulator lists: references/23 and templates/regulated-industry-checklist.md (risk awareness, not legal advice).
 Professional registration claims (for example RPEQ or CPEng) must be accurate. Client confidentiality in case studies.
 
 ## Always also

@@ -216,6 +216,33 @@
   "note": "existing location pages are left alone"
  },
  {
+  "id": "CR-29",
+  "wp": "B6",
+  "glob": "references/23-au-compliance.md",
+  "mode": "present",
+  "flags": "i",
+  "pattern": "risk awareness, not legal advice",
+  "note": "compliance reference keeps the disclaimer"
+ },
+ {
+  "id": "CR-30",
+  "wp": "B6",
+  "glob": "references/23-au-compliance.md",
+  "mode": "present",
+  "flags": "i",
+  "pattern": "start(ed)? on \\*\\*10 December 2026\\*\\*",
+  "note": "POLA automated decision date stated as fixed"
+ },
+ {
+  "id": "CR-30b",
+  "wp": "B6",
+  "glob": "references/23-au-compliance.md",
+  "mode": "absent",
+  "flags": "i",
+  "pattern": "APP 1\\.7[^.\\n]*\\(unverified\\)",
+  "note": "POLA rule is not labelled unverified"
+ },
+ {
   "id": "CR-52-01",
   "wp": "E1",
   "glob": "templates/access-request-checklist.md",

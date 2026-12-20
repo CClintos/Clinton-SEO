@@ -14,6 +14,7 @@
 - Giving personal advice in content.
 
 ## Compliance and claims check (Australia first)
+Full Australian rules and per-regulator lists: references/23 and templates/regulated-industry-checklist.md (risk awareness, not legal advice).
 ASIC and credit licensing rules apply to advertising and advice. Required disclosures must be present and accurate. Get compliance review.
 
 ## Always also

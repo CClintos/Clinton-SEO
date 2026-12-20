@@ -15,6 +15,7 @@
 - Unverified health claims.
 
 ## Compliance and claims check (Australia first)
+Full Australian rules and per-regulator lists: references/23 and templates/regulated-industry-checklist.md (risk awareness, not legal advice).
 In Australia, Ahpra and the National Law restrict testimonials about clinical aspects of care, misleading or exaggerated claims, and some before and after imagery. TGA rules apply to therapeutic goods. Do not copy the generic 'add testimonials' advice. Get the practice's compliance sign off.
 
 ## Always also
