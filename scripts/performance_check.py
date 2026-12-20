@@ -3,7 +3,8 @@
 Usage: performance_check.py URL... [--strategy mobile] [--key API_KEY] [--save perf.json]
        performance_check.py --compare before.json after.json
 Test one page per template (home, service, guide, contact) first; dig into individual pages only if they matter.
-A high Lighthouse score does not guarantee rankings. Prefer field data (field_inp_ms) when the API returns it."""
+A high Lighthouse score does not guarantee rankings. Prefer field data (field_inp_ms) when the API returns it.
+Testing: set PSI_ENDPOINT to call something other than the Google PageSpeed API."""
 import sys, os, json, argparse, urllib.parse
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from _common import fetch
@@ -22,7 +23,7 @@ res = {}
 for u in a.urls:
     q = [("url", u), ("strategy", a.strategy), ("category", "performance"), ("category", "seo"), ("category", "accessibility")]
     if a.key: q.append(("key", a.key))
-    st, _, _, body = fetch("https://www.googleapis.com/pagespeedonline/v5/runPagespeed?" + urllib.parse.urlencode(q), timeout=90)
+    st, _, _, body = fetch(os.environ.get("PSI_ENDPOINT", "https://www.googleapis.com/pagespeedonline/v5/runPagespeed") + "?" + urllib.parse.urlencode(q), timeout=90)
     if st != 200:
         print(u, "-> API error", st, "(quota? add --key)"); continue
     j = json.loads(body); lh = j["lighthouseResult"]; au = lh["audits"]; cat = lh["categories"]

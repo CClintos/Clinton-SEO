@@ -1,0 +1,1 @@
+{"lighthouseResult": {"categories": {"performance": {"score": 0.91}, "seo": {"score": 1.0}, "accessibility": {"score": 0.95}}, "audits": {"largest-contentful-paint": {"numericValue": 1800.4}, "cumulative-layout-shift": {"numericValue": 0.012}, "total-blocking-time": {"numericValue": 120.2}}}, "loadingExperience": {"metrics": {"INTERACTION_TO_NEXT_PAINT": {"percentile": 150}}}}

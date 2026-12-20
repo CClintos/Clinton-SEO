@@ -1,53 +1,303 @@
 #!/usr/bin/env python3
-"""Smoke tests for the scripts. Run: python3 tests/test_scripts.py
-Spins up a tiny local site and runs every script against it. Fails loudly on any crash or missing expected finding."""
-import sys, os, subprocess, tempfile, threading, http.server, socketserver, pathlib, json, functools
+"""Offline tests for every script. Run: python -I tests/test_scripts.py  (Windows)  or  python3 -I tests/test_scripts.py
+Optional filter: python -I tests/test_scripts.py crawl   (runs tests whose name contains "crawl").
+Known defects are marked xfail with the work package that owns the fix (see ROADMAP.md).
+No test touches the internet: everything runs against tests/fixtures on 127.0.0.1."""
+import json, os, pathlib, subprocess, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from harness import FixtureServer, FIXTURES, ROOT, SCRIPTS, have, main, run_script, skip, tempdir, test
 
-ROOT = pathlib.Path(__file__).resolve().parent.parent
-S = ROOT / "scripts"
-tmp = pathlib.Path(tempfile.mkdtemp())
-site = tmp / "site"; site.mkdir()
-HEAD = '<!doctype html><html><head><meta name="viewport" content="width=device-width"><title>{t}</title><meta name="description" content="d"><link rel="canonical" href="/x"></head><body><nav><a href="/">Home</a> <a href="/plumbing.html">Plumbing</a></nav>'
-(site / "index.html").write_text(HEAD.format(t="Home") + '<h1>Home</h1><p>' + "word " * 250 + '<a href="tel:0400000000">Call</a> Book now. We will call you within 1 hour.</p></body></html>')
-(site / "plumbing.html").write_text(HEAD.format(t="Blocked drain plumber Sydney") + '<h1>Blocked drain plumber Sydney</h1><p>' + "drain " * 250 + '</p><a href="/orphanless.html">x</a><form><input name=a><input name=b></form>' +
-    '<script type="application/ld+json">{"@context":"https://schema.org","@type":"Plumber","name":"X"}</script></body></html>')
-(site / "orphanless.html").write_text(HEAD.format(t="Blocked drain plumber Sydney") + '<h1>Blocked drain plumber Sydney</h1><p>' + "drain " * 250 + '</p></body></html>')
-(site / "lonely.html").write_text(HEAD.format(t="Hot water repair") + '<h1>Hot water repair</h1><p>short</p></body></html>')
+sys.path.insert(0, str(SCRIPTS))
+import _common  # noqa: E402
 
-class Quiet(http.server.SimpleHTTPRequestHandler):
-    def log_message(self, *a, **k): pass
-handler = functools.partial(Quiet, directory=str(site))
-srv = socketserver.TCPServer(("127.0.0.1", 0), handler); port = srv.server_address[1]
-threading.Thread(target=srv.serve_forever, daemon=True).start()
-base = f"http://127.0.0.1:{port}"
-(site / "sitemap.xml").write_text("<urlset>" + "".join(f"<url><loc>{base}/{n}</loc></url>" for n in ("", "plumbing.html", "orphanless.html", "lonely.html")) + "</urlset>")
+PAGES = FIXTURES / "pages"
+DATA = FIXTURES / "data"
+GSC = FIXTURES / "gsc"
 
-def run(*args, expect=None):
-    r = subprocess.run([sys.executable, "-I", *map(str, args)], capture_output=True, text=True, timeout=120)
-    out = r.stdout + r.stderr
-    assert r.returncode == 0, f"{args[0]} exited {r.returncode}\n{out}"
-    for e in expect or []: assert e in out, f"{pathlib.Path(args[0]).name}: expected {e!r} in output:\n{out}"
-    print("ok  ", pathlib.Path(args[0]).name); return out
 
-crawl = tmp / "crawl"
-run(S / "crawl_audit.py", base, "--out", crawl, expect=["Crawled", "Duplicate titles: 1"])
-run(S / "internal_links.py", crawl, expect=["ORPHANS", "lonely.html"])
-run(S / "conversion_check.py", base + "/plumbing.html", expect=["no tap-to-call", "what happens after"])
-run(S / "schema_validate.py", base + "/plumbing.html", expect=["missing 'address'"])
-run(S / "content_overlap.py", site, expect=["pair"])
-run(S / "seo_diff.py", "snap", base + "/index.html", "--out", tmp / "a.json")
-(site / "index.html").write_text((site / "index.html").read_text().replace("<title>Home", "<title>Changed"))
-run(S / "seo_diff.py", "snap", base + "/index.html", "--out", tmp / "b.json")
-run(S / "seo_diff.py", "diff", tmp / "a.json", tmp / "b.json", expect=["[MED]", "title"])
+# ---------------- _common ----------------
+@test
+def common_helpers():
+    assert _common.num("1,234") == 1234 and _common.num("8%") == 8 and _common.num("$1,200") == 1200 and _common.num("x", 7) == 7
+    assert _common.pick({"Top Queries": "a"}, "top queries") == "a"
+    assert _common.norm_host("https://www.Example.com.au/x") == "example.com.au"
+    p = _common.parse('<title>T</title><meta name="description" content="D"><h1>H</h1><a href="tel:1">c</a>'
+                      '<form><input name=a><input type=hidden><button>Go</button></form><script type="application/ld+json">{"a":1}</script>')
+    assert p.title == "T" and p.meta["description"] == "D" and p.h1 == ["H"] and p.forms[0]["fields"] == 1 and p.forms[0]["submit"]
+    assert p.jsonld == ['{"a":1}'] and p.links[0]["href"] == "tel:1"
 
-(tmp / "q.csv").write_text("Top queries,Clicks,Impressions,CTR,Position\nblocked drain plumber,2,400,0.5%,12.3\nbrandco,50,100,50%,1.0\nhot water cost,0,80,0%,25\n")
-run(S / "gsc_opportunities.py", tmp / "q.csv", "--brand", "brandco", expect=["Striking distance", "blocked drain plumber"])
-(tmp / "q2.csv").write_text("Top queries,Clicks,Impressions,CTR,Position\nblocked drain plumber,20,400,5%,6\n")
-run(S / "content_decay.py", tmp / "q2.csv", tmp / "q.csv", expect=["-90%"])
-(tmp / "kw.csv").write_text("keyword,volume\nblocked drain plumber sydney,300\nplumber blocked drains near me,200\nwhat is a blocked drain,900\nbest plumber reviews,50\n")
-run(S / "keyword_cluster.py", tmp / "kw.csv", "--out", tmp / "c.csv", expect=["clusters"])
-assert "transactional" in (tmp / "c.csv").read_text()
-(tmp / "leads.csv").write_text("date,channel,landing_page,type,qualified,won,value,notes\n2026-12-02,organic,/plumbing,call,yes,yes,1200,\n2026-12-03,,/home,form,no,no,,\n")
-run(S / "lead_report.py", tmp / "leads.csv", "--month", "2026-12", expect=["Enquiries           : 2", "$1,200", "no channel"])
-srv.shutdown()
-print("ALL PASSED")
+
+@test
+def common_fetch_never_raises():
+    with FixtureServer("site-static") as s:
+        assert _common.fetch(s.url("/"))[0] == 200
+        assert _common.fetch(s.url("/nope"))[0] == 404
+    assert _common.fetch("http://127.0.0.1:9/unreachable", timeout=2)[0] == 0
+
+
+# ---------------- crawl and links ----------------
+@test
+def crawl_audit_static_site():
+    out_dir = tempdir() / "crawl"
+    with FixtureServer("site-static") as s:
+        run_script("crawl_audit.py", s.base, "--out", out_dir, expect=["Crawled", "Duplicate titles: 1", "H1 count not 1: 0"])
+    rows = (out_dir / "crawl.csv").read_text(encoding="utf-8")
+    assert "lonely.html" in rows, "sitemap seeding should find the orphan"
+    assert (out_dir / "links.csv").exists()
+
+
+@test(xfail="C1", why="crawl_audit does not read sitemap indexes, so pages listed only in child sitemaps are missed")
+def crawl_audit_sitemap_index():
+    out_dir = tempdir() / "crawl"
+    with FixtureServer("site-wp-like") as s:
+        run_script("crawl_audit.py", s.base, "--out", out_dir)
+    assert "/orphan/" in (out_dir / "crawl.csv").read_text(encoding="utf-8")
+
+
+@test(xfail="C1", why="crawl_audit does not flag staging links, soft 404s or redirect chains")
+def crawl_audit_wp_cases():
+    with FixtureServer("site-wp-like") as s:
+        run_script("crawl_audit.py", s.base, "--out", tempdir() / "c", expect=["staging", "soft 404", "chain"])
+
+
+@test
+def internal_links_orphans():
+    out_dir = tempdir() / "crawl"
+    with FixtureServer("site-static") as s:
+        run_script("crawl_audit.py", s.base, "--out", out_dir)
+    run_script("internal_links.py", out_dir, expect=["ORPHANS", "lonely.html", "WEAK"])
+
+
+# ---------------- sitemap, redirects, IndexNow, backup ----------------
+@test
+def sitemap_check_static():
+    with FixtureServer("site-static") as s:
+        run_script("sitemap_check.py", s.url("/sitemap.xml"), expect=["4 urls", "200", "Blocked drain plumber Sydney"])
+
+
+@test(xfail="A4", why="sitemap_check does not expand sitemap indexes")
+def sitemap_check_index():
+    with FixtureServer("site-wp-like") as s:
+        run_script("sitemap_check.py", s.url("/sitemap_index.xml"), expect=["/blog/hello/", "/orphan/"])
+
+
+@test(xfail="A4", why="sitemap_check crashes with a traceback when the sitemap fetch fails (should exit 2 with one line)")
+def sitemap_check_failed_fetch():
+    out = run_script("sitemap_check.py", "http://127.0.0.1:9/sitemap.xml", rc=2)
+    assert "Traceback" not in out
+
+
+@test
+def redirect_check_301_and_302():
+    with FixtureServer("site-static") as s:
+        out = run_script("redirect_check.py", s.base, DATA / "redirects-static.csv")
+    assert "OK  /old.html 301" in out and "BAD /temp.html 302" in out
+
+
+@test(xfail="A4", why="redirect_check treats a permanent 308 as BAD")
+def redirect_check_308_passes():
+    with FixtureServer("site-static") as s:
+        run_script("redirect_check.py", s.base, DATA / "redirects-308.csv", expect=["OK"], expect_not=["BAD"])
+
+
+@test(xfail="A4", why="redirect_check does not follow and report a full chain")
+def redirect_check_chain_reported():
+    with FixtureServer("site-wp-like") as s:
+        run_script("redirect_check.py", s.base, DATA / "redirects-chain.csv", expect=["/older-services/", "/services-v2/", "3 hops"])
+
+
+@test(xfail="A4", why="redirect_check does not detect loops")
+def redirect_check_loop_detected():
+    with FixtureServer("site-wp-like") as s:
+        run_script("redirect_check.py", s.base, DATA / "redirects-loop.csv", expect=["loop detected"])
+
+
+@test
+def indexnow_posts_payload():
+    with FixtureServer("site-static") as s:
+        run_script("indexnow.py", "example.com.au", "abc123", "https://example.com.au/a", "https://example.com.au/b",
+                   env={"INDEXNOW_ENDPOINT": s.url("/indexnow")}, expect=["HTTP 200"])
+        posts = [r for r in s.requests if r["method"] == "POST"]
+    assert len(posts) == 1
+    body = json.loads(posts[0]["body"])
+    assert body["host"] == "example.com.au" and body["key"] == "abc123" and len(body["urlList"]) == 2
+    assert body["keyLocation"] == "https://example.com.au/abc123.txt"
+
+
+@test
+def backup_verify_sh():
+    if not have("bash") or not have("sha256sum"):
+        skip("bash or sha256sum not available (A4 adds a Python version)")
+    d = tempdir()
+    f = d / "page.html"
+    f.write_text("<p>hello</p>", encoding="utf-8")
+    run_script("backup_verify.sh", f, "test", expect=["OK"])
+    run_script("backup_verify.sh", f, "test", rc=1, expect=["backup exists"])
+
+
+# ---------------- page checks ----------------
+@test
+def html_check_flags_problems():
+    out = run_script("html_check.py", PAGES / "broken-structure.html", PAGES / "bad-jsonld.html", rc=1)
+    assert "h1 count != 1" in out and "unclosed <section>" in out and "bad JSON-LD" in out
+    run_script("html_check.py", PAGES / "good.html", rc=0)
+
+
+@test
+def check_copy_stock_phrases():
+    run_script("check_copy.py", PAGES / "copy-stock.html", rc=1, expect=["stock phrase: seamless", "stock phrase: robust"])
+    run_script("check_copy.py", PAGES / "copy-clean.html", rc=0, expect=["1 files, 0 with issues"])
+
+
+# Scripts run with -I, which ignores PYTHONUTF8, so ask a child interpreter which encoding it uses.
+CHILD_ENCODING = subprocess.run([sys.executable, "-I", "-c", "import locale; print(locale.getpreferredencoding(False))"],
+                                capture_output=True, text=True).stdout.strip().lower().replace("-", "")
+
+
+@test(xfail="A1" if CHILD_ENCODING != "utf8" else None,
+      why="files are read with the platform encoding, so em dashes are missed on Windows (cp1252)")
+def check_copy_finds_em_dash():
+    run_script("check_copy.py", "--no-dashes", FIXTURES / "encoding" / "dashes.html", rc=1, expect=["em/en dash"])
+
+
+@test(xfail="A2", why="the dash rule is always on (nod = ... or True); it should only apply with --no-dashes or a style file")
+def check_copy_dash_rule_off_by_default():
+    # HTML entities, so the A1 encoding defect cannot hide the dash
+    run_script("check_copy.py", PAGES / "dash-entity.html", expect_not=["em/en dash"], rc=None)
+
+
+@test
+def conversion_check_flags():
+    with FixtureServer("site-static") as s:
+        run_script("conversion_check.py", s.url("/plumbing.html"), expect=["no tap-to-call", "what happens after"])
+        out = run_script("conversion_check.py", s.url("/"))
+    assert "no tap-to-call" not in out
+
+
+@test
+def schema_validate_flags():
+    with FixtureServer("site-static") as s:
+        run_script("schema_validate.py", s.url("/plumbing.html"), expect=["missing 'address'", "no stable @id"])
+    run_script("schema_validate.py", PAGES / "faq-hidden.html", expect=["FAQ question not visible"])
+    run_script("schema_validate.py", PAGES / "bad-jsonld.html", expect=["does not parse"])
+
+
+@test
+def content_overlap_pairs():
+    run_script("content_overlap.py", FIXTURES / "site-static", expect=["candidate pair"])
+
+
+@test
+def seo_diff_detects_title_change():
+    d = tempdir()
+    page = d / "p.html"
+    page.write_text((PAGES / "good.html").read_text(encoding="utf-8"), encoding="utf-8")
+    run_script("seo_diff.py", "snap", page, "--out", d / "a.json")
+    page.write_text(page.read_text(encoding="utf-8").replace("<title>Good page", "<title>Changed"), encoding="utf-8")
+    run_script("seo_diff.py", "snap", page, "--out", d / "b.json")
+    run_script("seo_diff.py", "diff", d / "a.json", d / "b.json", expect=["[MED]", "title: 'Good page' -> 'Changed'"], expect_not=["[HIGH]"])
+
+
+@test
+def performance_check_offline():
+    with FixtureServer("data") as s:
+        out = run_script("performance_check.py", "https://example.com.au/", "--save", tempdir() / "p.json",
+                         env={"PSI_ENDPOINT": s.url("/psi.json")})
+        req = s.requests[0]["path"]
+    assert "'performance': 91" in out and "'field_inp_ms': 150" in out
+    assert "strategy=mobile" in req and "category=seo" in req
+    d = tempdir()
+    (d / "a.json").write_text(json.dumps({"u": {"performance": 80}}), encoding="utf-8")
+    (d / "b.json").write_text(json.dumps({"u": {"performance": 91}}), encoding="utf-8")
+    run_script("performance_check.py", "--compare", d / "a.json", d / "b.json", expect=["performance: 80 -> 91"])
+    run_script("performance_check.py", rc=1, expect=["Usage"])
+
+
+# ---------------- Search Console and data ----------------
+@test
+def gsc_opportunities_ui_percent():
+    run_script("gsc_opportunities.py", GSC / "ui-percent.csv", "--brand", "brandco",
+               expect=["Striking distance", "blocked drain plumber", "brand rows: 1"])
+
+
+@test(xfail="A3", why="a plain-number CTR column (0.08) is read as 0.08% instead of asking for --ctr-format")
+def gsc_opportunities_ambiguous_ctr():
+    run_script("gsc_opportunities.py", GSC / "plain-fraction.csv", rc=2, expect=["--ctr-format"])
+
+
+@test(xfail="A3", why="Search Console API/MCP JSON is not accepted")
+def gsc_opportunities_api_json():
+    run_script("gsc_opportunities.py", GSC / "api.json", expect=["8.0%"])
+
+
+@test
+def content_decay_drop():
+    run_script("content_decay.py", GSC / "decay-prev.csv", GSC / "decay-cur.csv", expect=["-80%", "/blocked-drains/"])
+
+
+@test(xfail="A3", why="pages missing from the current export are treated as zero clicks, not 'not in export'")
+def content_decay_not_in_export():
+    run_script("content_decay.py", GSC / "decay-prev.csv", GSC / "decay-cur.csv", expect=["not in export"])
+
+
+@test
+def keyword_cluster_intents():
+    out_csv = tempdir() / "c.csv"
+    run_script("keyword_cluster.py", DATA / "keywords.csv", "--out", out_csv, expect=["4 keywords"])
+    text = out_csv.read_text(encoding="utf-8")
+    assert "transactional" in text and "informational" in text
+
+
+@test
+def lead_report_funnel():
+    run_script("lead_report.py", DATA / "leads.csv", "--month", "2026-12", "--visits", "100",
+               expect=["Enquiries           : 2", "$1,200", "no channel", "Visit to enquiry    : 2.0%"])
+    run_script("lead_report.py", DATA / "leads.csv", expect=["Enquiries           : 3"])
+
+
+# ---------------- JavaScript (node optional) ----------------
+NODE_BRIDGE_TEST = r"""
+global.window = global; window.location = {pathname: "/plumbing"};
+var sent = []; window.gtag = function (a, n, p) { sent.push([n, p]); };
+window.dataLayer = [{event: "gravity_form_submitted", form_id: "3"}];
+require(process.argv[1]);
+dataLayer.push({event: "phone_click", phone_number: "+61400000000", page_path: "/x"});
+dataLayer.push({event: "thank_you_page_view"});
+dataLayer.push({event: "form_submitted", form_id: "a"});
+dataLayer.push({event: "gtm.js"});
+if (sent.length !== 3) throw new Error("expected 3 events, got " + JSON.stringify(sent));
+if (sent[0][0] !== "generate_lead" || sent[1][0] !== "phone_click" || sent[2][0] !== "generate_lead") throw new Error(JSON.stringify(sent));
+if (sent[1][1].phone_number !== undefined) throw new Error("phone number leaked to GA4");
+console.log("bridge ok");
+"""
+
+
+@test
+def js_ga4_bridge():
+    if not have("node"):
+        skip("node not installed; JavaScript tests skipped")
+    r = subprocess.run(["node", "-e", NODE_BRIDGE_TEST, str(ROOT / "tracking" / "ga4-bridge.js")], capture_output=True, text=True)
+    assert r.returncode == 0 and "bridge ok" in r.stdout, r.stdout + r.stderr
+
+
+@test
+def js_snippets_parse():
+    if not have("node"):
+        skip("node not installed; JavaScript tests skipped")
+    files = sorted((ROOT / "tracking").rglob("*.js"))
+    assert files
+    for f in files:
+        r = subprocess.run(["node", "--check", str(f)], capture_output=True, text=True)
+        assert r.returncode == 0, f"{f.name}: {r.stderr}"
+
+
+# ---------------- coverage guard ----------------
+@test
+def every_script_has_a_test():
+    src = pathlib.Path(__file__).read_text(encoding="utf-8")
+    missing = [p.name for p in SCRIPTS.iterdir() if p.suffix in (".py", ".sh") and not p.name.startswith("_") and f'"{p.name}"' not in src]
+    assert not missing, f"scripts with no test: {missing}"
+
+
+if __name__ == "__main__":
+    main()

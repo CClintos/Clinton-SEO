@@ -1,0 +1,14 @@
+{
+ "/old.html": {
+  "status": 301,
+  "location": "/new.html"
+ },
+ "/temp.html": {
+  "status": 302,
+  "location": "/new.html"
+ },
+ "/perm308.html": {
+  "status": 308,
+  "location": "/new.html"
+ }
+}

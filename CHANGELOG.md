@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased (v2.2.0)
+- C15: offline test harness. tests/harness.py (fixture web server with redirects, loops, soft 404s, headers and request capture; xfail markers that name the work package owning each known defect, and fail the run with XPASS once a defect is fixed). Fixture sites tests/fixtures/site-static and site-wp-like (sitemap index, 3-hop chain, loop, noindex in sitemap, soft 404, staging link, orphan, JS-injected form), Search Console, encoding, data and content-rule fixtures. tests/test_scripts.py rewritten: every script has at least one test (guarded by a coverage test), JavaScript tests run when node is present. tests/test_content_rules.py and tests/content_rules.json (empty, rows added by later work packages). indexnow.py and performance_check.py gain INDEXNOW_ENDPOINT and PSI_ENDPOINT overrides so they can be tested offline. 12 known defects recorded as xfail for A1, A2, A3, A4 and C1.
+
 ## 2.1 (Dec 2026): credits and external skills folded in
 - tracking/: 8 MIT licensed event snippets copied unchanged from Marketing Skills (Corey Haines) plus our own tested ga4-bridge.js.
 - references/14 keyword data honesty policy, modifier families, URL mapping statuses, cannibalisation remedies (adapted from claude-seo-skill by Esha Sabir, MIT). references/15 form rules and first screen tests (adapted from Marketing Skills). Page brief gains questions, evidence and out of scope sections.

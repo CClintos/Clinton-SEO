@@ -1,0 +1,27 @@
+[
+ {
+  "id": "CR-SAMPLE-ABSENT",
+  "wp": "C15",
+  "glob": "docs/*.md",
+  "mode": "absent",
+  "pattern": "always rank #1",
+  "note": "planted violation must be reported"
+ },
+ {
+  "id": "CR-SAMPLE-PRESENT",
+  "wp": "C15",
+  "glob": "docs/*.md",
+  "mode": "present",
+  "pattern": "owner approval",
+  "note": "present somewhere"
+ },
+ {
+  "id": "CR-SAMPLE-ONLYWITH",
+  "wp": "C15",
+  "glob": "docs/*.md",
+  "mode": "only_with",
+  "pattern": "2 a week",
+  "with": "example default, set per client",
+  "note": "pace only as an example"
+ }
+]
