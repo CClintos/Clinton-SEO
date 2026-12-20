@@ -366,5 +366,23 @@
   "flags": "i",
   "pattern": "--prospect.*200 page cap",
   "note": "prospect mode limits stay documented"
+ },
+ {
+  "id": "CR-65",
+  "wp": "B1",
+  "glob": "references/22-au-local-market.md",
+  "mode": "present",
+  "flags": "i",
+  "pattern": "(?s)(?=.*NHSD)(?=.*HotDoc)(?=.*HealthEngine)(?=.*Ahpra public register)(?=.*Law society)(?=.*Find a CPA)(?=.*Find a CA)(?=.*Tax Practitioners Board)(?=.*Financial Advisers Register)(?=.*credit licensees)(?=.*Master Builders)(?=.*HIA)(?=.*Master Plumbers)(?=.*NECA)(?=.*QBCC)(?=.*NSW Fair Trading)(?=.*OMARA)(?=.*NDIS Commission)",
+  "note": "the AU directory table keeps every required register"
+ },
+ {
+  "id": "CR-66",
+  "wp": "B1",
+  "glob": "references/22-au-local-market.md",
+  "mode": "present",
+  "flags": "i",
+  "pattern": "upstream verified 2026-12-02.*localseoskills|localseoskills.*upstream verified 2026-12-02",
+  "note": "attribution header with upstream verified date"
  }
 ]

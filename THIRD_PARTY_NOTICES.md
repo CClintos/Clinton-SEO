@@ -12,6 +12,9 @@ This skill learns from other open source projects. Where code or substantial str
 **ai.robots.txt** (ai-robots-txt): https://github.com/ai-robots-txt/ai.robots.txt (MIT, copyright 2024 ai.robots.txt, text in licenses/ai-robots-txt-MIT.txt)
 - data/ai-bots.json: the bot names, operators and descriptions copied from robots.json (fetched 2026-12-20); the purpose, robots, source and IP-list fields are our own overlay from vendor documentation.
 
+**Local SEO Skills by Garrett Smith** (also credited below for the client-brief idea): https://github.com/garrettjsmith/localseoskills (MIT, copyright 2026 Garrett Smith / GMB Gorilla, text in licenses/localseoskills-MIT.txt)
+- references/22-au-local-market.md: adapted from skills/local-markets/references/au.md (upstream verified 2026-12-02), keeping its unverified flags, with its paid-tool routing and skill adjustments left out and our own directory and register table added.
+
 ## Adapted (rewritten in our own words, ideas and structure from)
 **Marketing Skills by Corey Haines** (MIT): form field cost rule and mobile form guidance, phone width first screen check (references/15); event and reliability tiers for tracking (tracking/README.md).
 **claude-seo-skill by Esha Sabir**: https://github.com/EshaRana17/claude-seo-skill (MIT, copyright 2026 Esha Sabir, text in licenses/claude-seo-skill-MIT.txt)
