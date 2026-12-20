@@ -444,6 +444,51 @@ def topical_map_evidence_gate():
     run_script("topical_map.py", *common, "--evidence", bad, "--out", out, rc=2, expect=["no method label"])
 
 
+AIC = FIXTURES / "ai-crawlers"
+
+
+@test
+def ai_crawler_robots_rules():
+    out = run_script("ai_crawler_check.py", "https://x.com.au", "--robots-file", AIC / "robots-named.txt", "--no-fetch", rc=1,
+                     expect=["FAIL  search     OAI-SearchBot", "BLOCKED from the whole site", "1 FAIL"])
+    line = lambda b: [l for l in out.splitlines() if f" {b} " in l][0]
+    assert line("PerplexityBot").lstrip().startswith("OK") and "its own group" in line("PerplexityBot")  # named group overrides *
+    assert line("GPTBot").lstrip().startswith("OK")  # GPTBot allowed while OAI-SearchBot is blocked
+    assert "robots: honours" in line("Claude-User")
+    assert "WARN" in line("Google-Agent") and "may ignore robots.txt" in line("Google-Agent")
+    assert line("ChatGPT-User").lstrip().startswith("WARN")  # falls under * Disallow, vendor says may not apply
+    assert "business choice" in line("ClaudeBot")
+
+
+@test
+def ai_crawler_open_and_cloudflare():
+    out = run_script("ai_crawler_check.py", "https://x.com.au", "--robots-file", AIC / "robots-cloudflare.txt", "--no-fetch",
+                     expect=["Cloudflare managed robots.txt / Content-Signal found", "search=yes,ai-train=no", "0 FAIL", "Never IP-block"])
+    assert "OK    search     OAI-SearchBot" in out and "note  training   GPTBot" in out
+
+
+@test
+def ai_crawler_waf_challenge():
+    with FixtureServer("ai-crawlers") as s:
+        out = run_script("ai_crawler_check.py", s.base, "--robots-file", AIC / "robots-cloudflare.txt", rc=1)
+    assert "FAIL  PerplexityBot: firewall challenge (Cloudflare challenge); status 403 (browser got 200)" in out, out
+    assert "WARN  OAI-SearchBot" in out and "over 30% less text" in out, out
+    assert "Googlebot:" not in out.split("Live fetch")[1].split("Summary")[0]
+
+
+@test
+def ai_bots_data_valid():
+    data = json.loads((ROOT / "data" / "ai-bots.json").read_text(encoding="utf-8"))
+    bots = data["bots"]
+    assert len(bots) > 150 and "ai-robots-txt" in data["_credit"] and (ROOT / "licenses" / "ai-robots-txt-MIT.txt").exists()
+    keys = {k: v for k, v in bots.items() if v.get("key")}
+    assert {"OAI-SearchBot", "GPTBot", "Claude-SearchBot", "ClaudeBot", "Claude-User", "PerplexityBot", "Google-Agent", "Googlebot", "Bingbot"} <= set(keys)
+    for k, v in keys.items():
+        assert v["purpose"] in ("search", "user-fetch", "training", "other") and v["robots"] in ("honours", "may-ignore", "unclear") and v["source"].startswith("https://"), k
+    assert keys["OAI-SearchBot"]["purpose"] == "search" and keys["GPTBot"]["purpose"] == "training"
+    assert keys["Google-Agent"]["robots"] == "may-ignore" and keys["Claude-User"]["robots"] == "honours"
+
+
 @test
 def lead_report_funnel():
     run_script("lead_report.py", DATA / "leads.csv", "--month", "2026-12", "--visits", "100",
@@ -603,7 +648,7 @@ def skill_router_structure():
             assert list((ROOT / "references").glob(n + "-*.md")), f"router names missing reference {n}"
     for path in [m for m in _re.findall(r"(?:templates|scripts|tracking|integrations|playbooks)/[\w./-]+\.\w+", skill + index) if "NAME" not in m]:
         assert (ROOT / path.rstrip(".")).exists(), f"named file missing: {path}"
-    for s_name in _re.findall(r"(?<![\w/])(crawl_audit|internal_links|gsc_opportunities|content_decay|keyword_cluster|topical_map|content_overlap|schema_validate|conversion_check|performance_check|seo_diff|lead_report|backup_verify|check_copy|html_check|sitemap_check|redirect_check|indexnow)\b", skill):
+    for s_name in _re.findall(r"(?<![\w/])(crawl_audit|ai_crawler_check|internal_links|gsc_opportunities|content_decay|keyword_cluster|topical_map|content_overlap|schema_validate|conversion_check|performance_check|seo_diff|lead_report|backup_verify|check_copy|html_check|sitemap_check|redirect_check|indexnow)\b", skill):
         assert (ROOT / "scripts" / (s_name + ".py")).exists(), s_name
     for p in (ROOT / "references").glob("*.md"):
         lines = p.read_text(encoding="utf-8").splitlines()

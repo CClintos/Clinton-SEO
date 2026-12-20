@@ -68,6 +68,13 @@ class _Handler(http.server.BaseHTTPRequestHandler):
         self.server.requests.append({"method": self.command, "path": self.path, "body": body.decode("utf-8", "replace"),
                                      "headers": dict(self.headers)})
         route = self.server.routes.get(path)
+        if route and route.get("ua"):
+            # user-agent rules: [{"contains": "OAI-SearchBot", ...route fields}], first match replaces the route
+            ua = self.headers.get("User-Agent", "")
+            for rule in route["ua"]:
+                if rule["contains"].lower() in ua.lower():
+                    route = rule
+                    break
         if route:
             status = route.get("status", 200)
             headers = dict(route.get("headers", {}))

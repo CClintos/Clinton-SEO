@@ -339,5 +339,23 @@
   "mode": "present",
   "pattern": "(?s)70% or more.*same page.*40% to 69%.*same cluster.*30% to 39%.*tie-break.*20% to 29%.*under 20%",
   "note": "SERP overlap bands stated in full, with the tie-break"
+ },
+ {
+  "id": "CR-62",
+  "wp": "C2",
+  "glob": "references/12-ai-visibility-and-reports.md",
+  "mode": "present",
+  "flags": "i",
+  "pattern": "never fix a block by IP-blocking",
+  "note": "the AI crawler check section keeps the never IP-block advice"
+ },
+ {
+  "id": "CR-63",
+  "wp": "C2",
+  "glob": "references/12-ai-visibility-and-reports.md",
+  "mode": "present",
+  "flags": "i",
+  "pattern": "google-extended does not affect search or ai overviews",
+  "note": "training opt-out tokens are not search controls"
  }
 ]

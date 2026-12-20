@@ -9,6 +9,9 @@ This skill learns from other open source projects. Where code or substantial str
 **claude-seo by AgriciDaniel**: https://github.com/AgriciDaniel/claude-seo (MIT, copyright 2026 AgriciDaniel, text in licenses/claude-seo-MIT.txt)
 - data/google-updates.json: copied as the seed of our Google updates log (63 entries to 2026-10-21, each citing a Google-owned URL, plus its separate unverified list). Later entries and the lookup script scripts/updates_check.py are ours.
 
+**ai.robots.txt** (ai-robots-txt): https://github.com/ai-robots-txt/ai.robots.txt (MIT, copyright 2024 ai.robots.txt, text in licenses/ai-robots-txt-MIT.txt)
+- data/ai-bots.json: the bot names, operators and descriptions copied from robots.json (fetched 2026-12-20); the purpose, robots, source and IP-list fields are our own overlay from vendor documentation.
+
 ## Adapted (rewritten in our own words, ideas and structure from)
 **Marketing Skills by Corey Haines** (MIT): form field cost rule and mobile form guidance, phone width first screen check (references/15); event and reliability tiers for tracking (tracking/README.md).
 **claude-seo-skill by Esha Sabir**: https://github.com/EshaRana17/claude-seo-skill (MIT, copyright 2026 Esha Sabir, text in licenses/claude-seo-skill-MIT.txt)
@@ -19,6 +22,8 @@ This skill learns from other open source projects. Where code or substantial str
 
 **Local SEO Skills by Garrett Smith**: https://github.com/garrettjsmith/localseoskills (MIT)
 - Idea only: a per-client brief read at session start and a short first-run intake (templates/client-brief.md, templates/location-brief.md). Wording and questions are ours.
+
+**open-seo-crawler by puneetindersingh** (MIT) and **claude-seo access policy** (MIT): ideas only for the AI crawler checks in scripts/ai_crawler_check.py (a bot list by purpose, and comparing a page as a browser and as each bot). Code and wording are ours.
 
 **claude-seo SERP overlap methodology** (AgriciDaniel, MIT, see above), **advertools** (Elias Dabbas, MIT, https://github.com/eliasdabbas/advertools) and **LibreCrawl** (MIT)
 - Ideas only, rewritten: overlap bands scaled to the depth compared with a tie-break (scripts/keyword_cluster.py --serps), the service x modifier x location keyword matrix (scripts/topical_map.py), and phrase frequency across pages (content_overlap.py --ngrams). No code copied.

@@ -5,6 +5,15 @@
 - Research on about 158,000 AI answers from ChatGPT, Gemini and Perplexity (Chen and Koudas, arXiv 2610.15033, Oct 2026 preprint) found the engine's retrieval step explains far more about which pages get cited (32%) than page features such as FAQ blocks or structured data (2.8%), and models favour brands they already know. Read: be mentioned on other sites, rank well, write clear pages. Treat as one study.
 - Do not mass produce pages, make a page per AI query variant, or pay for mentions (Google scaled content abuse policy).
 
+## Can the AI crawlers reach the site? (check first)
+A firewall or security plugin can silently block an AI search crawler, so the business disappears from those answers while the site looks fine. Run `python scripts/ai_crawler_check.py https://client.example.com.au` before any visibility work. It reads robots.txt per bot (a bot's own named group replaces the `*` group) and then fetches key URLs with each search bot's user agent, flagging challenge pages, redirects, a different status, over 30% less text and a different noindex or title. Three purposes, kept apart:
+| Purpose | Bots (examples) | If blocked |
+|---|---|---|
+| search (appear in answers) | OAI-SearchBot, Claude-SearchBot, PerplexityBot, Bingbot, Googlebot | FAIL: the site cannot be cited by that engine |
+| user-fetch (a person asked about your page) | ChatGPT-User, Claude-User, Perplexity-User, Google-Agent | WARN: some vendors say robots.txt may not apply to these |
+| training (model training) | GPTBot, ClaudeBot, Google-Extended | a business choice, not a lead problem; Google-Extended does not affect Search or AI Overviews |
+OpenAI says OAI-SearchBot and GPTBot are independent, so a client can allow search and opt out of training. A Cloudflare managed robots.txt or Content-Signal block is a Cloudflare setting that can disallow crawlers you want; check it. The test changes only the user agent from your own IP, so a firewall that verifies bots by IP needs its event log checked too. Never fix a block by IP-blocking crawlers; use the vendors' published IP lists (listed in the script's output). Bot list: data/ai-bots.json (vendor facts checked 2026-12-20).
+
 ## Free reports (check what the owner's account shows)
 - Google Search Console: Search Generative AI performance reports (all sites since 31 Aug 2026): AI Overviews and AI Mode combined, plus Discover AI features. Impressions at launch; clicks, CTR, AI query groups and impression share rolling out from Dec 2026. The main Performance report still counts this traffic under Web.
 - Bing Webmaster Tools: AI Performance (Copilot citations, cited pages, grounding queries). Citations can stop when pages change: note dates.

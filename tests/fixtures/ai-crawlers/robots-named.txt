@@ -1,0 +1,26 @@
+# a named group replaces the * group
+User-agent: *
+Disallow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Googlebot
+User-agent: Bingbot
+Allow: /
+
+User-agent: Claude-SearchBot
+Disallow: /private/
+
+User-agent: OAI-SearchBot
+Disallow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+Disallow: /admin/
+
+User-agent: Google-Agent
+Disallow: /
