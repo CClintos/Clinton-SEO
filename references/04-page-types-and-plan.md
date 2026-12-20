@@ -4,6 +4,7 @@
 - Start with the commercial opportunity register (references/14): business fit and lead value first, then winnability, demand and effort. Load the industry playbook (playbooks/industries) and platform notes (playbooks/platforms).
 - Evidence order: GSC impressions with no matching page, autocomplete and live results for buyer questions, competitor pages that rank, then your own knowledge.
 - Target larger demand hubs (business districts, big towns, industry groups) before tiny suburbs or towns. Small areas rarely have demand. Cover them in a list on a hub page unless they have real unique content.
+- Gate every new location page with templates/location-page-gate.md: 3 or more true unique data points, a uniqueness check, and a launch batch of 5 to 10 pages reviewed after 4 to 6 weeks. Google treats near-identical suburb pages as doorway pages, and many of them as scaled content abuse. The gate applies to new pages: never rewrite existing location pages unless the owner asks.
 - Angle pages beat generic location pages: write to one buyer situation per page.
 - Only publish pages for places, services and sectors the business really serves. Do not mass produce near duplicate pages (scaled content abuse risk).
 

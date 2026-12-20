@@ -170,6 +170,24 @@ def crawl_audit_topic_check():
 
 
 @test
+def location_gate_uniqueness_step():
+    shared = "We provide fast reliable plumbing repairs for homes and small businesses with upfront pricing and a friendly licensed team every day of the week. " * 3
+    clone_a = mini_page("Plumber Lane Cove", shared + "Serving Lane Cove.")
+    clone_b = mini_page("Plumber Ryde", shared + "Serving Ryde.")
+    unique_b = mini_page("Plumber Ryde", "Ryde Council requires a permit for work on stormwater pipes under the road verge, and our depot on Blaxland Road means most callouts reach you in 25 minutes. Last month we cleared a tree-root blockage in a 1960s brick home near Gladesville Bridge and relined a collapsed section under a driveway. Photos from that job are below.")
+    d = tempdir() / "drafts"; d.mkdir()
+    (d / "lane-cove.html").write_text(clone_a, encoding="utf-8"); (d / "ryde.html").write_text(clone_b, encoding="utf-8")
+    out = run_script("content_overlap.py", d, "--all-pairs", expect=["uniqueness", "DUPLICATE TEXT"])
+    import re as _re
+    u = [int(x) for x in _re.search(r"uniqueness (\d+)% / (\d+)%", out).groups()]
+    assert max(u) < 40, f"swapped-suburb clones should fail the 40% secondary target: {u}"
+    (d / "ryde.html").write_text(unique_b, encoding="utf-8")
+    out2 = run_script("content_overlap.py", d, "--all-pairs", expect=["uniqueness"])
+    u2 = [int(x) for x in _re.search(r"uniqueness (\d+)% / (\d+)%", out2).groups()]
+    assert min(u2) >= 60, f"a genuinely local page should pass the 60% primary target: {u2}"
+
+
+@test
 def internal_links_resolve_redirects():
     site = make_site({"index.html": mini_page("Home page about boats", "Boats " * 60, '<a href="/old/">old</a>'), "new/index.html": mini_page("New page about boats", "Boats " * 60)},
                      routes={"/old/": {"status": 301, "location": "/new/"}})

@@ -122,6 +122,15 @@
   ]
  },
  {
+  "id": "CR-09",
+  "wp": "B4",
+  "glob": "templates/location-page-gate.md",
+  "mode": "present",
+  "flags": "i",
+  "pattern": "(?s)## 2\\. Unique data points \\(3 or more required\\).*local job.*local review.*callout fee.*council or local rule.*staff.*photo.*## 4\\. Launch batch \\(5-10 pages, review after 4-6 weeks\\)",
+  "note": "gate lists the unique data point options and the launch batch field"
+ },
+ {
   "id": "CR-20",
   "wp": "A1",
   "glob": "scripts/*.py",
@@ -146,6 +155,29 @@
   "pattern": "custom search (json )?api",
   "with": "shut down 1 jan 2027|discontinued on 1 jan 2027|closed to new customers",
   "note": "the Custom Search JSON API is closed and shuts down on 1 Jan 2027"
+ },
+ {
+  "id": "CR-25",
+  "wp": "B4",
+  "glob": [
+   "templates/location-page-gate.md",
+   "references/04-page-types-and-plan.md",
+   "references/20-rule-corrections-and-confidence.md"
+  ],
+  "mode": "only_with",
+  "flags": "i",
+  "pattern": "\\b(30|50) (or more )?(location )?pages|60% unique|40% (unique|or more)",
+  "with": "upstream heuristic, not google numbers",
+  "note": "location page thresholds always carry the label"
+ },
+ {
+  "id": "CR-26",
+  "wp": "B4",
+  "glob": "references/04-page-types-and-plan.md",
+  "mode": "present",
+  "flags": "i",
+  "pattern": "never rewrite existing location pages unless the owner asks",
+  "note": "existing location pages are left alone"
  },
  {
   "id": "CR-52-01",

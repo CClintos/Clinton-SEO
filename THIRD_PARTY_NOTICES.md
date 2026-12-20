@@ -30,6 +30,8 @@ This skill learns from other open source projects. Where code or substantial str
 
 **seo-audit-skill by JeffLi1993** (MIT), **claude-seo metadata_template** (MIT) and **seo-agent by dannwaneri** (MIT): ideas only for crawl_audit.py: staging host, soft 404 and RFC 9309 robots checks, templated-metadata detection, and keeping every number in a script with the model interpreting. Screaming Frog's custom extraction was an idea only for --extract (proprietary, no code or text used). Code and wording are ours.
 
+**claude-seo quality gates** (AgriciDaniel, MIT, see above): the location page warning and stop levels and uniqueness targets in templates/location-page-gate.md, adapted and labelled as an upstream heuristic.
+
 **claude-seo SERP overlap methodology** (AgriciDaniel, MIT, see above), **advertools** (Elias Dabbas, MIT, https://github.com/eliasdabbas/advertools) and **LibreCrawl** (MIT)
 - Ideas only, rewritten: overlap bands scaled to the depth compared with a tie-break (scripts/keyword_cluster.py --serps), the service x modifier x location keyword matrix (scripts/topical_map.py), and phrase frequency across pages (content_overlap.py --ngrams). No code copied.
 
