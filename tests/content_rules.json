@@ -152,7 +152,7 @@
   "wp": "E6",
   "glob": "references/36-msp-data-handling.md",
   "mode": "present",
-  "pattern": "^## Consent before trials$",
+  "pattern": "(?m)^## Consent before trials$",
   "note": "references/36 must keep each E6 rule heading"
  },
  {
@@ -160,7 +160,7 @@
   "wp": "E6",
   "glob": "references/36-msp-data-handling.md",
   "mode": "present",
-  "pattern": "^## Disclosure$",
+  "pattern": "(?m)^## Disclosure$",
   "note": "references/36 must keep each E6 rule heading"
  },
  {
@@ -168,7 +168,7 @@
   "wp": "E6",
   "glob": "references/36-msp-data-handling.md",
   "mode": "present",
-  "pattern": "^## Minimise$",
+  "pattern": "(?m)^## Minimise$",
   "note": "references/36 must keep each E6 rule heading"
  },
  {
@@ -176,7 +176,7 @@
   "wp": "E6",
   "glob": "references/36-msp-data-handling.md",
   "mode": "present",
-  "pattern": "^## MSP obligations$",
+  "pattern": "(?m)^## MSP obligations$",
   "note": "references/36 must keep each E6 rule heading"
  },
  {
@@ -184,7 +184,7 @@
   "wp": "E6",
   "glob": "references/36-msp-data-handling.md",
   "mode": "present",
-  "pattern": "^## Retention and deletion$",
+  "pattern": "(?m)^## Retention and deletion$",
   "note": "references/36 must keep each E6 rule heading"
  }
 ]
