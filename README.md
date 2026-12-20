@@ -15,4 +15,6 @@ Contents
 
 Credits: parts adapted from Marketing Skills by Corey Haines and claude-seo-skill by Esha Sabir (both MIT), and optional use of SiteOne Crawler and Lighthouse CI. See THIRD_PARTY_NOTICES.md.
 
+Roadmap: ROADMAP.md is the v3 build plan (60 work packages in four releases, free tool stack, trial playbooks, paid value table). Research evidence behind it: sources/research-2026-12-20.csv (349 items, each marked confirmed, corrected, unverified or unverifiable).
+
 Contains no client names, credentials or personal lead data. Fill in the business profile per site.
