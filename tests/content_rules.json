@@ -243,6 +243,15 @@
   "note": "POLA rule is not labelled unverified"
  },
  {
+  "id": "CR-30c",
+  "wp": "B7",
+  "glob": "references/12-ai-visibility-and-reports.md",
+  "mode": "present",
+  "flags": "i",
+  "pattern": "AI Overviews and AI Mode together: they cannot be separated",
+  "note": "AI report scope stated honestly"
+ },
+ {
   "id": "CR-31",
   "wp": "C12",
   "glob": "references/21-campaign-loop-and-modes.md",

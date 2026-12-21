@@ -95,5 +95,13 @@ Authoritative sources behind the rule corrections in references/20. Re-check a p
 | GSC branded filter, query groups, custom annotations | https://developers.google.com/search/blog/2025/11/search-console-branded-filter , https://developers.google.com/search/blog/2025/10/search-console-query-groups , https://developers.google.com/search/blog/2025/11/custom-chart-annotations | Reporting rules (B20) | Confirmed via search extracts | 2026-12-22 link |
 | HubSpot and Zoho free limits, Umami Hobby, Web3Forms, Formspree free limits | https://umami.is/pricing and https://formspree.io/plans | Free tool limits (B20) | Partly confirmed | 2026-12-22 content |
 
+| GSC generative AI performance report: coverage, dimensions, metrics, rollout 31 Aug 2026 | https://support.google.com/webmasters/answer/16984139 and https://developers.google.com/search/blog/2026/06/gen-ai-performance-reports | AI reports (B7) | Confirmed | 2026-12-22 content |
+| Bing AI Performance preview 10 Feb 2026 and June 2026 additions | https://blogs.bing.com/webmaster/February-2026/Introducing-AI-Performance-in-Bing-Webmaster-Tools-Public-Preview and https://blogs.bing.com/search/June-2026/New-AI-Visibility-Insights-in-Bing-Webmaster-Tools-Intents-Topics-Citation-Share-Compare | AI reports (B7) | Confirmed | 2026-12-22 content |
+| Clarity citations generally available 13 May 2026 | https://clarity.microsoft.com/blog/citations-now-generally-available/ | AI reports (B7) | Confirmed | 2026-12-22 content |
+| Anthropic crawlers and the training-preference signal from 30 Oct 2026 | https://support.claude.com/en/articles/8896518 | Crawler policy (B7) | Confirmed | 2026-12-22 content |
+| Cloudflare managed robots.txt directives | https://developers.cloudflare.com/bots/additional-configurations/managed-robots-txt/ | Crawler policy (B7) | Confirmed | 2026-12-22 content |
+| Google AI features guide: what is not needed | https://developers.google.com/search/docs/appearance/ai-features | Myths list (B7) | Confirmed | 2026-12-22 content |
+| Knowledge Graph Search API still live, migrating to Cloud Enterprise Knowledge Graph | https://developers.google.com/knowledge-graph | Entity check (B7) | Confirmed | 2026-12-22 content |
+
 ## Related projects and what was actually used
 See THIRD_PARTY_NOTICES.md for licences and credit. Read in full for v2.1: coreyhaines31/marketingskills (CRO, form, conversion tracking snippets), EshaRana17/claude-seo-skill (keywords, brief), SiteOne Crawler and Lighthouse CI (README and configuration docs). AgriciDaniel/claude-seo was only seen in a summary; nothing taken. Keep one set of instructions in this skill to avoid contradictory guidance from overlapping skills.

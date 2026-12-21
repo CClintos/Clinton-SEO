@@ -1,5 +1,7 @@
 # AI search visibility: reports, prompt tracking, cadence
 
+Contents: Facts; Crawler access; Crawler policy; Google Search Console; Other free reports; Monthly loop; Prompt panel; Measures; Off-site; Myths; Opt-out; Entity; Free snapshots; Cadence; Local sources; Benchmark.
+
 ## Facts to keep straight
 - Google says its AI features use normal ranking systems and need no special markup, llms.txt, Markdown copies or content chunking. Better organic ranking is the main lever for AI Overviews. Business Profile and Merchant Center data also feed AI answers.
 - Research on about 158,000 AI answers from ChatGPT, Gemini and Perplexity (Chen and Koudas, arXiv 2610.15033, Oct 2026 preprint) found the engine's retrieval step explains far more about which pages get cited (32%) than page features such as FAQ blocks or structured data (2.8%), and models favour brands they already know. Read: be mentioned on other sites, rank well, write clear pages. Treat as one study.
@@ -14,21 +16,50 @@ A firewall or security plugin can silently block an AI search crawler, so the bu
 | training (model training) | GPTBot, ClaudeBot, Google-Extended | a business choice, not a lead problem; Google-Extended does not affect Search or AI Overviews |
 OpenAI says OAI-SearchBot and GPTBot are independent, so a client can allow search and opt out of training. A Cloudflare managed robots.txt or Content-Signal block is a Cloudflare setting that can disallow crawlers you want; check it. The test changes only the user agent from your own IP, so a firewall that verifies bots by IP needs its event log checked too. Never fix a block by IP-blocking crawlers; use the vendors' published IP lists (listed in the script's output). Bot list: data/ai-bots.json (vendor facts checked 2026-12-20).
 
-## Free reports (check what the owner's account shows)
-- Google Search Console: Search Generative AI performance reports (all sites since 31 Aug 2026): AI Overviews and AI Mode combined, plus Discover AI features. Impressions at launch; clicks, CTR, AI query groups and impression share rolling out from Dec 2026. The main Performance report still counts this traffic under Web.
-- Bing Webmaster Tools: AI Performance (Copilot citations, cited pages, grounding queries). Citations can stop when pages change: note dates.
-- GA4: Traffic acquisition by source for chatgpt.com, perplexity, copilot, gemini, claude (referral or direct); filter landing pages. Add a "How did you hear about us?" option set that includes ChatGPT, Claude, Gemini, Copilot, Perplexity, Google, Bing, LinkedIn, directory, referral, chamber. Send the answer to GA4 as an event parameter.
-- Cloudflare AI Crawl Control only if DNS already moves there; do not move DNS for it.
-- Server logs or host stats for AI crawlers if available; some hosts block training bots. Blocking is the owner's decision.
+## Crawler policy by bot
+| Bot | Purpose | Note |
+|---|---|---|
+| OAI-SearchBot | search and citation | the only robots signal behind "citable in ChatGPT search" |
+| Claude-SearchBot | search and citation | Anthropic |
+| PerplexityBot | search and citation | |
+| Bingbot | search | also feeds Copilot |
+| ChatGPT-User, Perplexity-User | user asked | may not follow robots.txt |
+| Google-Agent | user asked | Google says user-triggered fetchers generally ignore robots.txt |
+| Claude-User | user asked | honours robots.txt; blocking it may reduce visibility |
+| GPTBot, ClaudeBot, CCBot | model training | business choice |
+| Google-Extended | training and grounding opt-out token | not a Search control |
+| Applebot-Extended | training opt-out label only | does not crawl |
+Default for lead-generation clients: allow search, allow AI input (answers), decide training per client with the owner. From 30 Oct 2026 Anthropic says it recognises a machine-readable "no AI training" signal based on an IETF draft; a robots.txt rule naming ClaudeBot overrides the general signal (Anthropic support page). Cloudflare's managed robots.txt can add `Content-Signal: search=yes, ai-train=no, use=reference` and Disallow training bots including Google-Extended and Applebot-Extended when its bot preference setting is on; check what a client's site actually serves. Content Signals are a preference, not a block.
 
-## Prompt tracking (free, manual first)
-1. Build a fixed list of about 20 buyer prompts: category plus location, category plus sector, comparison and "how to choose", problem questions, and 3 to 5 branded checks. Use the country's real wording and spelling. Keep prompts generic, with no client data.
-2. Run the same list monthly in ChatGPT, Gemini, Copilot and Perplexity (logged out or a clean profile, same location setting). Record: prompt, tool, date, who is named, whether the business is cited, what URL.
-3. Track: number of prompts naming the business, competitor frequency, which pages and third party sources get cited.
-4. Targets as ranges, for example named in 3 of 20 prompts at 30 days, 6 of 20 at 90 days. These are goals, not promises.
-5. Paid AI trackers wait until day 90, and only if the manual run shows a gap worth measuring. Script or API runs only with the owner's approval.
-6. Use findings to find who to get mentioned by: lists, directories, associations, media, expert quotes.
-Template: templates/ai-visibility-tracker.csv.
+## Google Search Console generative AI report
+Google's Search Console report covers AI Overviews and AI Mode together: they cannot be separated, it excludes the Gemini app and Search Labs, and Discover has its own separate generative AI report. Dimensions are page, country, date and device (no query). It shows clicks, impressions and CTR (support page), and reached all properties on 31 Aug 2026. The API's `scope=generativeAi` returns this data without position; AI rows are a subset and are never added to default totals (references/21).
+
+## Other free reports
+- **Bing Webmaster Tools, AI Performance** (public preview since 10 Feb 2026): total citations, average cited pages, sampled grounding queries, page-level citations, trends; June 2026 added Intents, Topics, Citation Share and Compare (preview). Citations are not clicks; Citation Share is not a ranking. Export by hand.
+- **Microsoft Clarity, AI Visibility Citations** (generally available 13 May 2026): page citations, share of authority, AI referral traffic, queries and cited pages. Needs the Clarity tag; domain verification may be needed via Bing Webmaster Tools or Search Console; one domain per project.
+- **GA4:** traffic by source for chatgpt.com, perplexity, copilot, gemini, claude; filter landing pages. Add "AI assistant" (with names) to "How did you hear about us?". See tracking/snippets/ai-assistant-channel.md.
+- Cloudflare AI Crawl Control only if DNS already moves there; do not move DNS for it. Server logs for AI crawlers if the host provides them.
+
+## Monthly loop (free, in this order)
+1. Bing AI Performance export. 2. Search Console generative AI report. 3. Clarity citations. 4. GA4 AI referrals and "how did you hear". 5. The prompt panel. 6. Optionally an API runner later, labelled a proxy for what people see.
+
+## Prompt panel
+Use templates/ai-prompt-panel.md: 20 buyer prompts (10 service plus suburb, 5 comparison or "best near me", 5 problem questions), seeded from Bing grounding queries and Search Console query groups, with no client data. Run the same list monthly in ChatGPT, Gemini, Copilot and Perplexity, logged out, same location. Record in templates/ai-visibility-tracker.csv. Targets are goals, not promises. Paid trackers wait until day 90 and only if the manual run shows a gap (references/31). Do not run screen-scraping trackers: they are likely to breach the platforms' terms.
+
+## Measures (adapted from elmohq/elmo, MIT)
+Count a mention only when the name, an alias or the domain clearly matches. Record share of voice (business mentions against all businesses named), position in the list, the quoted sentence and its sentiment, cited domains by class (own, competitor, social, directory, institutional) and any follow-up (fan-out) searches shown. Keep the raw answer so numbers can be recomputed.
+
+## Off-site is where answers come from
+Cited third-party domains become listings, press, associations, social profiles, honest Reddit participation or video answers. Check each client's own cited sources monthly; never hard-code a list of "most cited" sites. Studies suggest a lean toward earned media (arXiv 2509.08919) and a correlation between brand mentions and AI visibility (Ahrefs research): correlation only, treat as experimental.
+
+## Myths we do not sell (Google's AI features guide)
+Google Search does not use llms.txt or other AI-only files; no special markup or AI schema is needed; no chunking and no ideal page length; no special phrasing or extra long-tail wording; seeking artificial mentions does not help; structured data is not required. To be eligible a page must be indexed, snippet-eligible and crawlable, and the site not excluded from generative AI features. llms.txt is optional, lowest priority (templates/llms.txt).
+
+## Opt-out for regulated clients
+If an owner wants out of AI features, use Search Console's generative AI setting (confirm the current steps in Google's help, not verified here) rather than nosnippet, and warn that visibility in AI answers will be lost.
+
+## Entity and pitch snapshots
+Wikidata only with serious public sources and conflict-of-interest disclosure; never Wikipedia for a single-location small business. Keep sameAs links consistent (Business Profile, Bing Places, Apple Business, LinkedIn, Facebook, Instagram, ABR, associations). Google's Knowledge Graph Search API is a legacy, optional check (Google points new users to Cloud Enterprise Knowledge Graph). For a free pre-sales snapshot use a vendor's free checker with the MSP's own details, never client personal information.
 
 ## Recheck cadence (set dates, put them in the decisions list)
 - Indexing of new pages: 3 to 7 days after publishing (URL Inspection; request indexing for at most 2 to 3 URLs a day).

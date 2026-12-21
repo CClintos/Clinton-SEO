@@ -1,1 +1,1 @@
-date,tool,prompt_id,prompt,business_named,cited_url,competitors_named,sources_cited,notes
+date,platform,prompt,mentioned,position,sentiment_quote,competitors_named,cited_urls,cited_domain_class,fan_out_queries,source
