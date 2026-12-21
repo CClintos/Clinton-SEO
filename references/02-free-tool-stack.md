@@ -124,3 +124,6 @@ Free first. Every row below has a free limit, what sign-up needs, where to check
 
 ## Stop hunting
 Tools do not rank pages. After the stack above is working, spend time on pages, listings and reviews.
+
+## Detect what is connected
+At intake list the MCP servers and skills available and fill templates/data-source-checklist.md. For the Semrush MCP pass database `au` explicitly (its default is `us`), limit rows to 30 to 50, and state the report's API-unit price from the discovery list first; never quote a cost from memory. Free quotas are shared by all clients: SerpApi 250 searches a month in total (keep 25 in reserve; each client's share is (250 - 25) divided by active clients, recalculated monthly); Serper 2,500 once; the same pattern for other metered tools. Paid APIs need a per-client cap and a cost log. Scripts record use with `ledger_check()` and `ledger_append()` in scripts/_common.py; the ledger lives outside the repo (CLINTON_SEO_LEDGER) and stores a client code, never a name.

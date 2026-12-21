@@ -27,3 +27,15 @@ Generic articles written from other articles add nothing. Extract real knowledge
 
 ## Prioritise by value
 A few high intent, high proof pages beat volume. Publishing pace follows readiness and quality (references/20), not a weekly quota.
+
+## E-E-A-T and regulated topics
+Experience, expertise, authoritativeness and trust are how Google's guidance describes quality, not a score or a ranking factor to report. Show them with real work, named people, credentials that can be checked, sources and dates. For YMYL topics follow the regulator: Ahpra and TGA (health), ASIC (finance), TPB (tax), legal conduct rules and building licence display (references/23). Ask Who, How and Why of every page (Google helpful content guidance, paraphrased, CC BY 4.0). Domains to ignore when scoring competitors: data/excluded-domains.txt. (Framework adapted from claude-seo, MIT.)
+
+## Refresh, merge or prune (our rule, not Google's)
+Prefer in this order: improve, then merge with a 301, then noindex, then 410 (gone). Never delete a page only for age; check traffic, links, leads and whether it answers a real question first.
+
+## Never fabricate
+Never AI-generate testimonials, reviews or case studies, or quotes from real people. Every claim has a source the owner can confirm.
+
+## File handoff for content work (adapted from onvoyage-ai gtm-engineer-skills, MIT)
+Keep the chain in the client folder: brand facts, keyword research, customer words, AI prompt targets, content plan, brief, draft, claim check, structure and copy checks, publish.

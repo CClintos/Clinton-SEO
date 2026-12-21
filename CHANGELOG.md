@@ -1,6 +1,10 @@
 # Changelog
 
 ## Unreleased (v2.4.0)
+- D2: connected data-source detection, shared usage ledger with caps (scripts/_common.py ledger_check and ledger_append), data-source checklist.
+- B3: Australian citation tracker and NAP matrix, business-name rule (Google rule and ASIC law kept separate). CR-24.
+- B9: why-does-this-page-not-rank tree and search experience check. CR-15.
+- B10: added-value gate in page briefs, author page, excluded domains list, E-E-A-T, prune order and never-fabricate rules. CR-14, CR-32, CR-33.
 
 ## v2.3.0 (2026-12-22)
 - B8: references/32-free-keyword-research.md (eleven free steps with their limits, volume as range, tier or unknown, no scraping) and a ladder checklist. CR-31b.

@@ -23,3 +23,8 @@
 - GBP: correct categories, services, hours, photos, weekly or fortnightly posts, Q and A, tagged website link. Owner approves each edit.
 - GBP and LinkedIn posts: draft in batches (templates/social-post-plan.md), owner approves and posts. Plain, useful, one idea each, link to a page. No client stories without consent.
 - Use tagged links so GA4 shows the source.
+
+## Australian citations and NAP
+Get the canonical name, address and phone from ABN Lookup and the ASIC register first, then record every listing in templates/au-citation-tracker.csv and templates/nap-matrix.csv. Tier 1 is the core profiles, tier 2 the general and industry registers (references/22 has URLs and notes), tier 3 memberships and partners. Severity of a mismatch: name critical, address high, phone medium. Check each listing is alive before counting it. Listing a site does not mean it ranks or sends leads; some AI assistants are reported to draw on directory data (study, treat as experimental).
+
+**Business name.** Google rule: the Business Profile name is the real-world name used on signage, website and stationery and known to customers, with no added keywords, suburbs or taglines. Google does not require the registered name. Australian law: a business trading under a name other than the entity's own legal name must register that business name (Business Names Registration Act 2011; asic.gov.au). An unregistered trading name is a legal issue for the client to fix with ASIC, not a reason to rename the profile. ABN Lookup "trading names" have no legal status.

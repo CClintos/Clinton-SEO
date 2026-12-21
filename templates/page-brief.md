@@ -4,6 +4,13 @@
 - Commercial value (register row, expected lead value, business fit):
 - Information gain (what this page has that the top results lack):
 - Original input from the business (questions, photos, project, data):
+## Added value (at least 2 required)
+- [ ] Real photos  - [ ] A local job example  - [ ] Price range or what drives cost (owner approved)  - [ ] Named expert quote  - [ ] Process steps
+Pass if 2 or more are ticked, otherwise fail: get the material or do not write the page.
+- Who wrote it, how it was produced, why it exists (Who, How, Why):
+- Readability target (plain English; short sentences):
+- YMYL or regulated? author and reviewer (templates/author-page.md):
+
 - Reader and situation:
 - Direct answer (2 sentences):
 - Sections:

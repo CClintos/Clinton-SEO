@@ -28,3 +28,6 @@ Free audits (for example Ahrefs Webmaster Tools Site Audit on a verified site) l
 4. Back up .htaccess (or the server config), add rules, test with curl -I on all of them plus the homepage and an unrelated page.
 5. Soft 404s (for example ?p=123 URLs showing the homepage) need a proper 404 or redirect decision. Preview before live.
 6. Recheck GA4 in a week.
+
+## Why does this page not rank? (single page)
+Work in order and stop at the first failure: 1. crawlable; 2. indexable (no noindex, not blocked); 3. canonical chosen as intended (URL Inspection); 4. intent: does the page type match what ranks (templates/sxo-check.md); 5. quality and original value; 6. internal and external links; 7. results page features or AI answers taking the click. For a page stuck at positions 8 to 20, compare page types before rewriting copy. (Order idea from Aleyda Solis's checklist; page types and personas adapted from claude-seo seo-sxo, MIT; the numbers are heuristics.)

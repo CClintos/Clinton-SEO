@@ -131,6 +131,24 @@
   "note": "gate lists the unique data point options and the launch batch field"
  },
  {
+  "id": "CR-14",
+  "wp": "B10",
+  "glob": "templates/page-brief.md",
+  "mode": "present",
+  "flags": "i",
+  "pattern": "Added value \\(at least 2 required\\)",
+  "note": "CR-14"
+ },
+ {
+  "id": "CR-15",
+  "wp": "B9",
+  "glob": "templates/sxo-check.md",
+  "mode": "present",
+  "flags": "i",
+  "pattern": "(?s)Top-10 page-type comparison.*SERP evidence.*Copy changes.*Re-measure date \\(4-6 weeks\\)",
+  "note": "CR-15"
+ },
+ {
   "id": "CR-20",
   "wp": "A1",
   "glob": "scripts/*.py",
@@ -191,6 +209,15 @@
   "flags": "i",
   "pattern": "one appeal per issue.*up to 5 business days",
   "note": "evidence pack keeps the appeal rules"
+ },
+ {
+  "id": "CR-24",
+  "wp": "B3",
+  "glob": "references/07-listings-backlinks-social.md",
+  "mode": "absent",
+  "flags": "i",
+  "pattern": "name must be the (legal|registered) name",
+  "note": "CR-24"
  },
  {
   "id": "CR-25",
@@ -268,6 +295,24 @@
   "flags": "i",
   "pattern": "Never scrape Google",
   "note": "no scraping rule"
+ },
+ {
+  "id": "CR-32",
+  "wp": "B10",
+  "glob": "references/19-original-content-and-expertise.md",
+  "mode": "present",
+  "flags": "i",
+  "pattern": "improve, then merge with a 301, then noindex, then 410",
+  "note": "CR-32"
+ },
+ {
+  "id": "CR-33",
+  "wp": "B10",
+  "glob": "references/19-original-content-and-expertise.md",
+  "mode": "present",
+  "flags": "i",
+  "pattern": "Never AI-generate testimonials, reviews or case studies",
+  "note": "CR-33"
  },
  {
   "id": "CR-42",

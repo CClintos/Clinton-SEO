@@ -30,3 +30,6 @@ Write a measurable goal with a date (for example "double organic enquiries in a 
 
 ## Decision log
 Keep templates/decisions-list.md. Park rejected ideas with the reason so they are not re-litigated.
+
+## Data sources and spend cap
+List connected tools (templates/data-source-checklist.md) and ask the owner for the monthly budget cap before any metered or paid call.

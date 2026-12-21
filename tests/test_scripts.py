@@ -263,6 +263,27 @@ def lead_register_maps_to_six_ga4_events():
 
 
 @test
+def ledger_refuses_over_cap():
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import _common as c
+    led = tempdir() / "ledger.csv"
+    c.ledger_append("serpapi", "ABC", 225, month="2026-12", path=str(led))
+    try:
+        c.ledger_check("serpapi", 1, month="2026-12", path=str(led)); raise AssertionError("226th search was allowed")
+    except c.LedgerError as e:
+        assert "shared cap" in str(e)
+    assert c.ledger_check("serpapi", 1, month="2027-01", path=str(led)) == 224
+    try:
+        c.ledger_check("serpapi", 20, month="2027-01", path=str(led), client="XYZ", clients=15); raise AssertionError("over share")
+    except c.LedgerError as e:
+        assert "share" in str(e)
+    try:
+        c.ledger_check("mystery", 1, path=str(led)); raise AssertionError("uncapped tool allowed")
+    except c.LedgerError:
+        pass
+
+
+@test
 def internal_links_resolve_redirects():
     site = make_site({"index.html": mini_page("Home page about boats", "Boats " * 60, '<a href="/old/">old</a>'), "new/index.html": mini_page("New page about boats", "Boats " * 60)},
                      routes={"/old/": {"status": 301, "location": "/new/"}})

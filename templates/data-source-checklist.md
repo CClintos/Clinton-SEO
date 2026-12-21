@@ -1,16 +1,9 @@
-# Data source checklist (per client)
+# Connected data sources (intake)
 
-Tick what we hold, where it lives, and whether the client agreed to it going into each tool. Keep the completed copy in the client working folder, not the repo. Rules: references/36.
-
-| Data source | Held? | Where it is stored | Personal data? | Processed by Claude (disclosed in SOW) | Shared with a third-party tool | Client consent logged (third-party-consent-log.csv) | Delete by |
-|---|---|---|---|---|---|---|---|
-| Search Console exports | | exports/ | No (aggregate) | | | | |
-| GA4 reports | | exports/ | No (aggregate) | | | | |
-| Clarity recordings | | stays in Clarity | Possibly (masked by default; check) | | | | |
-| Business Profile data and reviews | | snapshots/gbp/ | Reviewer names | | | | |
-| Lead register | | registers/ | Yes: redact first (`lead_report.py --redact`) | | Never to trials | | |
-| CRM export | | exports/ | Yes | | Never to trials | | |
-| Competitor list and domain (for trials) | | brief | No, but commercially sensitive | | | Required before any trial account | |
-| Call recordings or form messages | | not stored by us by default | Yes | | Never | | |
-
-Public-only checks with no account (for example Rich Results Test, PageSpeed Insights on a public URL) need no consent.
+Tick what is connected now; never assume. Say the cost and remaining quota before any metered or paid call.
+- [ ] Search Console (MCP or export)  - [ ] GA4  - [ ] Clarity  - [ ] Bing Webmaster Tools
+- [ ] SerpApi (free 250 searches a month, shared across all clients)  - [ ] Serper (2,500 free once, total)
+- [ ] Semrush MCP (API units, only on plans with API access; database `au`)  - [ ] DataForSEO / SE Ranking skills
+- [ ] Local Falcon credits  - [ ] Gemini / Places / other metered APIs
+Monthly budget cap per client (AUD): ____  Approved by: ____
+Ledger file (MSP working area): set CLINTON_SEO_LEDGER to its path.

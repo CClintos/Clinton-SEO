@@ -1,5 +1,5 @@
 """Shared helpers (standard library only)."""
-import csv, gzip, pathlib, re, sys, urllib.request, urllib.parse, urllib.error
+import csv, gzip, pathlib, re, sys, urllib.request, urllib.parse, urllib.error, os, datetime
 from html.parser import HTMLParser
 
 # Printing non-ASCII text to a Windows console or pipe (cp1252) must not crash a check.
@@ -148,3 +148,55 @@ def pick(row, *names):
 def norm_host(u):
     h = urllib.parse.urlparse(u).netloc.lower()
     return h[4:] if h.startswith("www.") else h
+
+# ---- metered API usage ledger (D2) ----
+# Caps are the free quota minus a reserve we never spend. Override with caps={"tool": n}. The ledger lives outside the repo.
+LEDGER_CAPS = {"serpapi": 250 - 25, "serper": 2500}
+LIFETIME_TOOLS = {"serper"}
+
+
+def _ledger_path(path=None):
+    p = path or os.environ.get("CLINTON_SEO_LEDGER")
+    if not p:
+        raise LedgerError("set CLINTON_SEO_LEDGER to the usage ledger file (outside the skill repo)")
+    return p
+
+
+class LedgerError(Exception):
+    pass
+
+
+def _ledger_rows(path):
+    return read_csv(path) if os.path.exists(path) else []
+
+
+def ledger_used(tool, month, path=None, client=None):
+    rows = _ledger_rows(_ledger_path(path))
+    return sum(num(r.get("calls")) for r in rows if r.get("tool") == tool and (tool in LIFETIME_TOOLS or r.get("month") == month) and (client is None or r.get("client_code") == client))
+
+
+def ledger_check(tool, calls=1, month=None, client=None, clients=0, path=None, caps=None):
+    """Raise LedgerError if `calls` more would exceed the shared cap, or this client's share of it."""
+    month = month or datetime.date.today().strftime("%Y-%m")
+    cap = (caps or LEDGER_CAPS).get(tool)
+    if cap is None:
+        raise LedgerError(f"no cap set for {tool}: add one before making metered calls")
+    used = ledger_used(tool, month, path)
+    if used + calls > cap:
+        raise LedgerError(f"{tool}: {used:.0f} of {cap} used in {month}; {calls} more would exceed the shared cap")
+    if client and clients > 0:
+        share = cap // clients
+        mine = ledger_used(tool, month, path, client)
+        if mine + calls > share:
+            raise LedgerError(f"{tool}: client {client} has used {mine:.0f} of its {share} share in {month}")
+    return cap - used - calls
+
+
+def ledger_append(tool, client, calls=1, cost=0.0, month=None, path=None):
+    p = _ledger_path(path)
+    new = not os.path.exists(p)
+    with open(p, "a", encoding="utf-8", newline="") as f:
+        w = csv.writer(f)
+        if new:
+            w.writerow(["month", "tool", "client_code", "calls", "cost_aud"])
+        w.writerow([month or datetime.date.today().strftime("%Y-%m"), tool, client, calls, f"{cost:.2f}"])
