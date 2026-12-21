@@ -1,6 +1,31 @@
 # Changelog
 
-## Unreleased (v2.4.0)
+## v3.0.0-rc1 and v2.4.0 (2026-12-22)
+
+Built together: one commit, one set of entries. v3.0.0 stays a release candidate until the behavioural evals have been run (RELEASE.md).
+
+- Router: SKILL.md lists the new modes (links, migration or hacked, surfaces) and scripts.
+- Fixed: content rules with the multiline flag were anchored to the start of the file only.
+- Not done: the behavioural evals (evals/) have not been run, so there is no scorecard baseline; no script has been run against a live paid or Google API.
+- E5: Added a site and domain health monitoring SOP (templates/site-health-monitoring.md) with alert routing, actions and a quarterly check.
+- F4: Added a fictional plumber worked example in examples/, from business profile to monthly report.
+- F2: added a repo lint (tests/test_repo_lint.py), a pre-commit hook, a domain allowlist and RELEASE.md.
+- F3: added 28 behavioural eval scenarios, a grader prompt, a runner (evals/run_evals.py) and an empty scorecard; no baseline run yet.
+- C14: added siteone_to_triage.py and sf_to_triage.py (one P0 to P3 finding list, also from crawl.csv) and sitemap_check.py --generate, which leaves out noindex, non-200 and canonicalised pages and never invents lastmod.
+- C16: added ai_prompt_runner.py, a budget-capped Gemini grounded prompt panel with saved answer bundles, scoring and month-on-month diff.
+- C17: added entity_gap.py, an optional entity gap for briefs using Cloud Natural Language v1, with a labelled phrase fallback when there is no key.
+- D3: added dfs_client.py (DataForSEO with a hard budget and cost log) and serp_fetch.py (Serper or SerpApi), both inside the usage ledger.
+- D7: added integrations/serpbear.md and a rank tracking section in references/08.
+- B14: added references/28 (images, video, YouTube, media ethics), a VideoObject snippet with Clip, a YouTube checklist, a media rights log, integrations/image-optimise.md (EXIF and GPS stripped by default) and media ethics rules in references/13.
+- B16: added references/29 and scripts/hreflang_check.py (codes, self and return links, canonical 200 targets, conflicts between HTML, header and sitemap).
+- B17: expanded the ecommerce playbook, added templates/merchant-center-checklist.md and scripts/feed_check.py (missing GTIN, price and availability mismatch with the page).
+- B19: platform playbooks now share one structure (settings, backup and rollback, traps, JSON-LD and tracking, read-only access, Windows notes, sources), with new GoDaddy, Duda, HubSpot CMS, Joomla and Framer playbooks.
+- B22: new references/33-multi-location.md, templates/location-map.csv and multi-location fields in the business profile.
+- B24: new references/35-social-profiles.md and templates/social-profile-checklist.md; the social post plan covers more channels and consent.
+- D1: added the optional external tools guide, lychee, pa11y-ci, crawler, Unlighthouse and Screaming Frog MCP notes, and a pre-publish gate.
+- E3: added monitoring tasks in Autonomous, Queue and Notify tiers with quarterly maintenance.
+- E4: added packages, statement of work, how we work, service level targets and a deliverable menu.
+- E7: added the sales kit: prospect snapshot, audit report, 90-day plan, quarterly review, proposal and owner one-pagers.
 - C5: seo_diff.py now applies 17 drift rules in three severities, keeps per-URL history and refuses cut-off fetches.
 - C5: new change_impact.py measures a change against unchanged control pages (difference-in-differences with a bootstrap interval).
 - C6: performance_check.py reads CrUX field data (URL then origin), 40-period history and LCP subparts, takes the median of 3 lab runs and picks one URL per template from crawl.csv.

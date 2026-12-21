@@ -33,3 +33,24 @@ It changes your Claude Code settings, so install it only if you want it:
 4. Check it: edit a test page that has `"name":"[Business Name]"` in its JSON-LD. Claude should report the placeholder.
 
 To remove it, delete the block. Files such as `templates/jsonld-snippets.html` hold placeholders on purpose, so expect them to be reported.
+
+## Optional external tools
+
+None are bundled. Installing software needs the owner's approval. Standardise on **Node 24 LTS** for the Node tools: Unlighthouse needs 24.13.1 or later, pa11y-ci 5 needs 22.13 or later, Lighthouse CI (main branch) needs 22.19 or later. Facts checked 2026-12-22.
+
+| Tool | Licence | Install | Windows notes | What it adds | Guide or config |
+|---|---|---|---|---|---|
+| lychee | MIT or Apache-2.0 | `winget install --id lycheeverse.lychee` | Works from PowerShell; `--root-dir` needs an absolute path | Broken links and anchors in a local folder before upload | lychee.toml |
+| Lighthouse CI | Apache-2.0 | `npm install -g @lhci/cli@0.18.x` | Needs Chrome; run from the folder that holds the config | SEO and crawlability gate with pass or fail | lighthouserc.example.json |
+| Unlighthouse | MIT | `npx unlighthouse@beta --site URL` | Needs Node 24.13.1+ and Chrome | Lighthouse across many pages without PSI quota | unlighthouse.md |
+| SiteOne Crawler | MIT | Download the Windows binary from its GitHub releases page | Self-contained, no runtime | Rendered crawl, Markdown export, quality gate | site-crawlers.md |
+| LibreCrawl | MIT | Download the ZIP, run `start-librecrawl.bat` | Python 3.11+; first start downloads Chromium (about 200 MB) | Self-hosted JavaScript crawl with a web interface | site-crawlers.md |
+| Screaming Frog SEO Spider | Proprietary | Download from screamingfrog.co.uk | Native Windows installer (unverified) | Desktop crawl; free mode stops at 500 URLs | site-crawlers.md |
+| Screaming Frog MCP (official and community) | Proprietary; community server is MIT | See guide | The SEO Spider runs on the same PC | Crawl data inside Claude | screaming-frog-mcp.md |
+| pa11y-ci (with axe-core runner) | pa11y-ci LGPL-3.0, axe-core MPL-2.0 (external use only) | `npm install -g pa11y-ci` | Node 22.13+ | Automated accessibility checks; they find only part of the problems | pa11y-ci.example.json |
+| MDN HTTP Observatory | MPL-2.0 (external use only) | `npm install -g @mdn/mdn-http-observatory` | Project uses Node 24 | Security header grade. The old Mozilla Observatory is archived | `mdn-http-observatory-scan example.com.au` |
+| Chrome DevTools MCP | BSD-3-Clause | See guide | Needs Google Chrome | Performance traces for slow interactions | chrome-devtools-mcp.md |
+
+Do not use: OneGlanse or the Ryze-AI-Adgent repositories (vendor funnel, inflated stars), or cnych/seo-mcp (scrapes Ahrefs).
+
+LHCI's `temporary-public-storage` target makes reports readable by anyone with the link. Use it only with the client's written OK; the example config writes to the local filesystem.

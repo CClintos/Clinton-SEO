@@ -1,16 +1,46 @@
 # Next.js and JavaScript heavy sites: implementation notes
 
-- Compare the raw HTML response with the rendered DOM: content, links, titles and canonical must exist for crawlers. Prefer server rendering or static generation for pages that must rank.
-- Check that internal links are real <a href> links, not click handlers.
-- Metadata via the framework's metadata API per route; avoid duplicate titles from a layout default.
-- Use the URL Inspection live test in Search Console to see what Google renders.
-- scripts/crawl_audit.py reads raw HTML by default: add `--rendered` (needs an installed Chrome or Edge) to compare a sample of pages, or use seo-technical or Unlighthouse.
-- Missing pages must return a real 404 (the framework's not-found handling), not a 200 "not found" view. No `#` fragment routes.
-- Do not ship `noindex` in the initial HTML of a page that should rank and hope script removes it.
-- Paginated and filtered routes: see references/03 ("JavaScript, mobile parity, pagination and filters").
-- Slow taps after load often come from hydration and third-party scripts: measure INP in the field (tracking/snippets/web-vitals.js) before changing code (references/15).
+Code based sites: changes go through the developer's repository and deployment, not an admin screen.
 
-## Always
-- Backup and rollback plan first (references/06). Owner approves live changes.
-- Snapshot before and after: scripts/seo_diff.py.
-- Test the enquiry form end to end after any change.
+## Where settings live
+- Metadata per route: the `metadata` object or `generateMetadata` (Server Components only).
+- Redirects: `redirects` in next.config.js (307 or 308) or `permanentRedirect` in server code (308).
+- Sitemap and robots: the framework's metadata files (`sitemap`, `robots`) or static files.
+- Host settings (domains, environment, logs): the hosting dashboard.
+
+## Backup and rollback
+- Source control is the backup: every change is a commit, deployed to a preview first.
+- Rollback: redeploy the previous build (host feature) or revert the commit. Back up any CMS or database separately.
+
+## Known traps
+- Content, links, titles or canonical present only after scripts run. Prefer server rendering or static generation for pages that must rank.
+- Click handlers instead of real `<a href>` links. `#` fragment routes.
+- A "not found" view returning 200 instead of a real 404.
+- `noindex` in the first HTML, hoping a script removes it.
+- A layout default giving many routes the same title.
+- Preview or staging deployments indexable.
+- Slow taps from hydration and third-party scripts: measure INP in the field first (tracking/snippets/web-vitals.js).
+- Paginated and filtered routes: see references/03.
+
+## JSON-LD and tracking
+- JSON-LD: a `<script type="application/ld+json">` in the page or layout; escape `<` as `\u003c` in the JSON.
+- Tracking: GTM or gtag once, and send page views on client side navigation.
+
+## Read-only access
+- Ask for read access to the repository and a viewer role on the host (names vary; unverified). No production secrets or environment files.
+
+## Windows notes
+- Crawl the live site: `python -I scripts/crawl_audit.py https://SITE --out crawl_out --rendered`.
+- Rendered mode trigger: if `crawl_audit.py` reports pages with little raw HTML or no links, rerun with `--rendered` (needs Chrome or Edge) and compare.
+- Also use the URL Inspection live test in Search Console to see what Google renders.
+
+## Before and after any change
+- Backup and rollback plan first (references/06). The owner approves live changes.
+- Snapshot: `python -I scripts/seo_diff.py snap URL --out before.json`, again after, then `diff before.json after.json`.
+- Test the enquiry form and the phone link end to end.
+
+## Sources
+Checked 2026-12-22 (sources/evidence-register.md). Menus change: confirm in the live screen.
+- https://nextjs.org/docs/app/getting-started/metadata-and-og-images
+- https://nextjs.org/docs/app/guides/redirecting
+- https://nextjs.org/docs/app/guides/json-ld

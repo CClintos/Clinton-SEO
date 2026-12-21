@@ -1,0 +1,12 @@
+#!/bin/sh
+# Python launcher for the repo lint. Enable once per clone:  git config core.hooksPath .githooks
+# It checks the staged content and the working tree (see RELEASE.md).
+root=$(git rev-parse --show-toplevel) || exit 1
+for py in python3 python py; do
+  # Run a real command: on Windows "python3" can be the Microsoft Store stub.
+  if "$py" -c 'import sys; sys.exit(sys.version_info < (3, 10))' >/dev/null 2>&1; then
+    exec "$py" -I "$root/tests/test_repo_lint.py" --staged
+  fi
+done
+echo "pre-commit: Python 3.10 or later not found" >&2
+exit 1

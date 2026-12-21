@@ -60,6 +60,18 @@ This skill learns from other open source projects. Where code or substantial str
 
 **claude-seo crux_history.py and lcp_subparts.py** (MIT) and **avansaber/seo-monster** (MIT): ideas only for performance_check.py and change_impact.py.
 
+**Google Search Central, "Do you need an SEO?"** (CC BY 4.0): paraphrased in templates/how-we-work.md.
+
+**garrettjsmith/localseoskills** (MIT): the idea of scheduled monitoring tasks; no text copied.
+
+**AgriciDaniel/claude-seo** (MIT): seo-images checks (LCP priority, lazy loading, dimensions) adapted in references/28.
+
+**janreges/siteone-crawler** (MIT): command-line option example and JSON report field names, for scripts/siteone_to_triage.py.
+
+**elmohq/elmo** (MIT): metric model (mentions, position, share of named businesses, cited domain classes) adapted in scripts/ai_prompt_runner.py.
+
+**towfiqi/serpbear** (MIT): described in integrations/serpbear.md; no code copied.
+
 **claude-seo maps-gbp-checklist** (AgriciDaniel, MIT, see above) and **seo-local SKILL** (SAB signals and the 0 to 100 local weights): templates/gbp-scorecard.md and scripts/gbp_score.py, adapted with the Q&A field marked not applicable, industry multipliers left out, and the weights labelled an upstream heuristic. **localseoskills gbp-suspension-recovery** (MIT): the one-change-at-a-time idea in the suspension steps in references/17.
 
 **claude-seo quality gates** (AgriciDaniel, MIT, see above): the location page warning and stop levels and uniqueness targets in templates/location-page-gate.md, adapted and labelled as an upstream heuristic.

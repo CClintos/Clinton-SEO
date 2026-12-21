@@ -15,7 +15,36 @@ Check every fact with the owner. Lines marked (unverified) were not checked: con
 - Money: category pages (unique intro, controlled filters), product pages with price, stock, shipping, returns.
 - Proof: real reviews, clear contact and ABN.
 - Guides: buying guides, size and fit, care.
-- Redirect or label discontinued items; track revenue with GA4 ecommerce events; use seo-ecommerce for detail.
+- Redirect or label discontinued items (table below); track revenue with GA4 ecommerce events.
+
+## Free product listings and feed
+- Merchant Center free listings can show on the Shopping tab, Google Search, Images and Lens. Australia needs delivery costs set, and products need a return policy. Checklist: templates/merchant-center-checklist.md.
+- Link the Google Business Profile (GBP) to Merchant Center for shop stock, and fill the GBP products section.
+- Free local listings: Australia is on Google's list and you must opt in; eligibility for a given client is (unverified) until Merchant Center shows it active. A reported September 2026 free listing policy consolidation is (unverified).
+- Check the feed: `python scripts/feed_check.py FEED --check-pages` (missing GTIN, price and availability mismatch).
+
+## Product markup
+- `Product` with `name`, `image` and `Offer` (price and `priceCurrency`); add `availability`, `brand`, GTIN or MPN.
+- `shippingDetails` (OfferShippingDetails) and `hasMerchantReturnPolicy` (MerchantReturnPolicy), only as the store really works.
+- Markup, page, feed and checkout must show the same price and stock.
+
+## Filters and pagination
+- Block filter parameter URLs you do not want indexed (robots.txt), return 404 for empty filter combinations, keep filter order fixed.
+- Paginated pages keep their own canonical; do not canonical page 2 to page 1.
+
+## Out of stock (our working rule)
+| Situation | Page | Feed and markup |
+|---|---|---|
+| Back soon | Keep, show price and expected date, offer a back-in-stock notice | out_of_stock, or backorder with a date |
+| Gone, has a replacement | 301 to the replacement | Remove from feed |
+| Gone, no replacement, page has links or traffic | Keep, say discontinued, show alternatives | Remove from feed; `Discontinued` in markup |
+| Gone, no value | 404 or 410 | Remove from feed |
+
+## Prices
+- Show one total price with GST and compulsory fees, as prominent as any part price (references/23). No drip pricing.
+
+## Deeper work
+Use the installed seo-ecommerce skill for product page, marketplace and Shopping analysis.
 
 ## Buyer question patterns
 1. How much is shipping?

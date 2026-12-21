@@ -204,5 +204,103 @@ Authoritative sources behind the rule corrections in references/20. Re-check a p
 | Structured data required properties | https://developers.google.com/search/docs/appearance/structured-data/local-business (and job-posting, event, product-snippet, review-snippet) | required property map in schema_validate.py; self-serving reviews not eligible | High | 2026-12-22 content |
 | Claude Code hooks | https://code.claude.com/docs/en/hooks | PostToolUse stdin JSON, exit 2, additionalContext, exec form args | High | 2026-12-22 content |
 
+| lychee licence, winget id, flags | https://github.com/lycheeverse/lychee | integrations/README.md, lychee.toml | High | 2026-12-22 content |
+| Lighthouse CI upload targets; public storage is readable by link | https://github.com/GoogleChrome/lighthouse-ci/blob/main/docs/configuration.md | LHCI config and gate | High | 2026-12-22 content |
+| Lighthouse CI licence and Node engine | https://raw.githubusercontent.com/GoogleChrome/lighthouse-ci/main/packages/cli/package.json | Apache-2.0, Node 22.19+ on main | High | 2026-12-22 content |
+| Unlighthouse licence and Node 24.13.1+ | https://github.com/harlan-zw/unlighthouse | integrations/unlighthouse.md | High | 2026-12-22 content |
+| pa11y-ci licence, Node versions, config | https://github.com/pa11y/pa11y-ci | pa11y-ci.example.json | High | 2026-12-22 content |
+| axe-core licence MPL-2.0 | https://github.com/dequelabs/axe-core | external use only | High | 2026-12-22 content |
+| MDN HTTP Observatory package and licence | https://github.com/mdn/mdn-http-observatory | pre-publish gate | High | 2026-12-22 content |
+| SiteOne flags --browser, Markdown export, --ci | https://github.com/janreges/siteone-crawler | integrations/site-crawlers.md | High | 2026-12-22 content |
+| LibreCrawl licence and Windows install | https://github.com/PhialsBasement/LibreCrawl | integrations/site-crawlers.md | High | 2026-12-22 content |
+| Community Screaming Frog MCP: MIT, needs paid licence | https://github.com/bzsasson/screaming-frog-mcp | integrations/screaming-frog-mcp.md | High | 2026-12-22 content |
+| Official Screaming Frog MCP ships in v24 (page not fetched, search result only; licence need unverified) | https://www.screamingfrog.co.uk/blog/seo-spider-24/ | integrations/screaming-frog-mcp.md | Medium | 2026-12-22 content |
+| Google advice on hiring an SEO | https://developers.google.com/search/docs/fundamentals/do-i-need-seo | templates/how-we-work.md | High | 2026-12-22 content |
+| Unfair contract terms from 9 Nov 2023; small business under 100 employees or under $10m turnover | https://business.sa.gov.au/news/penalties-for-unfair-contract-terms | templates/sow.md (accc.gov.au blocked fetches) | Medium | 2026-12-22 content |
+| Posts with unverified phone numbers may be removed | https://support.google.com/business/answer/7213077 | owner one-pager post-on-gbp.md | High | 2026-12-22 content |
+| Ahrefs free AI visibility checker needs no signup | https://ahrefs.com/ai-visibility-checker | templates/prospect-snapshot.md | High | 2026-12-22 content |
+
+| Platform: duda | https://support.duda.co/hc/en-us/articles/26519925447703-URL-Redirects | Duda redirects and SEO settings | Confirmed | 2026-12-22 content |
+| Platform: duda | https://support.duda.co/hc/en-us/articles/26519956078103-Site-SEO-AEO-Settings | Duda redirects and SEO settings (read as a search extract; page refuses scripted fetch or not fetched) | Probable | 2026-12-22 content |
+| Platform: Elementor | https://elementor.com/help/ | Help hub only; builder notes not confirmed on a page | Unverified | 2026-12-22 link |
+| Platform: framer | https://www.framer.com/help/articles/how-to-setup-redirects-to-maintain-seo-ranking/ | Framer redirects and custom code | Confirmed | 2026-12-22 content |
+| Platform: framer | https://www.framer.com/help/articles/how-to-add-custom-code/ | Framer redirects and custom code | Confirmed | 2026-12-22 content |
+| Platform: godaddy-builder | https://www.godaddy.com/help/back-up-my-website-32228 | GoDaddy site backup and restore (read as a search extract; page refuses scripted fetch or not fetched) | Probable | 2026-12-22 content |
+| Platform: godaddy-builder | https://www.godaddy.com/help/restore-my-websites-marketing-site-from-a-previous-backup-32229 | GoDaddy site backup and restore (read as a search extract; page refuses scripted fetch or not fetched) | Probable | 2026-12-22 content |
+| Platform: hubspot-cms | https://knowledge.hubspot.com/website-and-landing-pages/change-content-urls | HubSpot URL changes and version restore | Confirmed | 2026-12-22 content |
+| Platform: hubspot-cms | https://knowledge.hubspot.com/website-pages/restore-a-previous-version-of-content | HubSpot URL changes and version restore | Confirmed | 2026-12-22 content |
+| Platform: joomla | https://docs.joomla.org/Backup_Basics_for_a_Joomla!_Web_Site | Joomla backup and redirects (read as a search extract; page refuses scripted fetch or not fetched) | Probable | 2026-12-22 content |
+| Platform: joomla | https://help.joomla.org/proxy/index.php?keyref=Help31%3AComponents_Redirect_Manager | Joomla backup and redirects (read as a search extract; page refuses scripted fetch or not fetched) | Probable | 2026-12-22 content |
+| Platform: nextjs-javascript | https://nextjs.org/docs/app/getting-started/metadata-and-og-images | Next.js metadata, redirects, JSON-LD | Confirmed | 2026-12-22 content |
+| Platform: nextjs-javascript | https://nextjs.org/docs/app/guides/redirecting | Next.js metadata, redirects, JSON-LD | Confirmed | 2026-12-22 content |
+| Platform: nextjs-javascript | https://nextjs.org/docs/app/guides/json-ld | Next.js metadata, redirects, JSON-LD | Confirmed | 2026-12-22 content |
+| Platform: shopify | https://help.shopify.com/en/manual/online-store/menus-and-links/url-redirect | Shopify redirects, themes, robots, noindex, collaborators | Confirmed | 2026-12-22 content |
+| Platform: shopify | https://help.shopify.com/en/manual/online-store/themes/managing-themes/duplicating-themes | Shopify redirects, themes, robots, noindex, collaborators | Confirmed | 2026-12-22 content |
+| Platform: shopify | https://help.shopify.com/en/manual/promoting-marketing/seo/editing-robots-txt | Shopify redirects, themes, robots, noindex, collaborators | Confirmed | 2026-12-22 content |
+| Platform: shopify | https://help.shopify.com/en/manual/promoting-marketing/seo/hide-a-page-from-search-engines | Shopify redirects, themes, robots, noindex, collaborators | Confirmed | 2026-12-22 content |
+| Platform: shopify | https://help.shopify.com/en/manual/your-account/users/security/collaborator-accounts | Shopify redirects, themes, robots, noindex, collaborators | Confirmed | 2026-12-22 content |
+| Platform: squarespace | https://support.squarespace.com/hc/en-us/articles/205815308-URL-mappings | Squarespace URL mappings, export, code, roles | Confirmed | 2026-12-22 content |
+| Platform: squarespace | https://support.squarespace.com/hc/en-us/articles/206566687-Exporting-your-site | Squarespace URL mappings, export, code, roles | Confirmed | 2026-12-22 content |
+| Platform: squarespace | https://support.squarespace.com/hc/en-us/articles/216107348-Code-based-customizations | Squarespace URL mappings, export, code, roles (read as a search extract; page refuses scripted fetch or not fetched) | Probable | 2026-12-22 content |
+| Platform: squarespace | https://support.squarespace.com/hc/en-us/articles/206537297-Contributor-roles-and-permissions | Squarespace URL mappings, export, code, roles (read as a search extract; page refuses scripted fetch or not fetched) | Probable | 2026-12-22 content |
+| Platform: static-html | https://developers.google.com/search/docs/crawling-indexing/301-redirects | Google redirect guidance | Confirmed | 2026-12-22 link |
+| Platform: webflow | https://help.webflow.com/hc/en-us/articles/33961244069395-Save-and-restore-backups | Webflow backups and redirects (read as a search extract; page refuses scripted fetch or not fetched) | Probable | 2026-12-22 content |
+| Platform: webflow | https://help.webflow.com/hc/en-us/articles/33961294898835-How-do-I-set-up-redirects-in-Webflow | Webflow backups and redirects (read as a search extract; page refuses scripted fetch or not fetched) | Probable | 2026-12-22 content |
+| Platform: wix | https://support.wix.com/en/article/setting-up-a-301-redirect-for-a-page-on-your-site | Wix redirects, robots.txt, site history | Confirmed | 2026-12-22 content |
+| Platform: wix | https://support.wix.com/en/article/editing-your-sites-robotstxt-file | Wix redirects, robots.txt, site history | Confirmed | 2026-12-22 content |
+| Platform: wix | https://support.wix.com/en/article/viewing-and-managing-your-site-history | Wix redirects, robots.txt, site history | Confirmed | 2026-12-22 content |
+| Platform: woocommerce | https://woocommerce.com/document/woocommerce-pages/ | WooCommerce page setup and product CSV | Confirmed | 2026-12-22 content |
+| Platform: woocommerce | https://woocommerce.com/document/product-csv-importer-exporter/ | WooCommerce page setup and product CSV | Confirmed | 2026-12-22 content |
+| Platform: wordpress | https://developer.wordpress.org/advanced-administration/security/backup/ | WordPress settings, backup and attachment pages | Confirmed | 2026-12-22 content |
+| Platform: wordpress | https://wordpress.org/documentation/article/settings-reading-screen/ | WordPress settings, backup and attachment pages | Confirmed | 2026-12-22 content |
+| Platform: wordpress | https://make.wordpress.org/core/2023/10/16/changes-to-attachment-pages/ | WordPress settings, backup and attachment pages (read as a search extract; page refuses scripted fetch or not fetched) | Probable | 2026-12-22 content |
+| Business Profile bulk verification: 10 or more locations of one business, no service-area businesses | https://support.google.com/business/answer/4490296 | references/33 | Confirmed | 2026-12-22 content |
+| Business groups for shared access to profiles | https://support.google.com/business/answer/6085339 | references/33 | Confirmed | 2026-12-22 content |
+| Business group owner and manager roles | https://support.google.com/business/answer/6085300 | references/33 | Probable | 2026-12-22 content |
+| Store codes: unique per location; bulk change on existing location duplicates it | https://support.google.com/business/answer/4542487 | references/33 | Confirmed | 2026-12-22 content |
+| Facebook Page action button | https://www.facebook.com/business/help/2150969905216708 | references/35 | Probable | 2026-12-22 content |
+| Facebook Page categories, up to three | https://en-gb.facebook.com/business/help/376650512904346 | references/35 | Probable | 2026-12-22 content |
+| Instagram alt text | https://help.instagram.com/503708446705527 | references/35 | Probable | 2026-12-22 content |
+| Instagram location tags come from the connected Facebook Page | https://help.instagram.com/1618893218361276/ | references/35 | Probable | 2026-12-22 content |
+| LinkedIn Page admin roles | https://www.linkedin.com/help/linkedin/answer/a541981 | references/35 | Probable | 2026-12-22 content |
+| TikTok business account | https://support.tiktok.com/en/using-tiktok/growing-your-audience/switching-to-a-creator-or-business-account | references/35 | Probable | 2026-12-22 content |
+
+| Image SEO: img not CSS, src fallback, file names, alt text | https://developers.google.com/search/docs/appearance/google-images | Image rules in references/28 | High | 2026-12-22 content |
+| Image licence metadata (ImageObject or IPTC) | https://developers.google.com/search/docs/appearance/structured-data/image-license-metadata | Optional licence metadata | High | 2026-12-22 content |
+| Video indexing: watch page, visibility, thumbnail | https://developers.google.com/search/docs/appearance/video | Video rules | High | 2026-12-22 content |
+| VideoObject, Clip and SeekToAction properties; 30 second minimum for key moments | https://developers.google.com/search/docs/appearance/structured-data/video | Snippet and references/28 | High | 2026-12-22 content |
+| YouTube chapters | https://support.google.com/youtube/answer/9884579 | First at 00:00, at least 3, each 10 seconds | High | 2026-12-22 content |
+| YouTube title limit 100 characters | https://support.google.com/youtube/answer/57404 | Title limit | High | 2026-12-22 content |
+| YouTube Audio Library not claimed by Content ID | https://support.google.com/youtube/answer/3376882 | Music rule | High | 2026-12-22 content |
+| YouTube Data API: search.list own bucket of 100 calls a day | https://developers.google.com/youtube/v3/determine_quota_cost | Quota note | High | 2026-12-22 content |
+| Search Console platform properties (YouTube, Instagram, TikTok, X), gradual rollout | https://support.google.com/webmasters/answer/17148418 | references/28; API access unverified | High | 2026-12-22 content |
+| sharp strips metadata by default | https://sharp.pixelplumbing.com/api-output | Image recipe | High | 2026-12-22 content |
+| cwebp -metadata defaults to none | https://developers.google.com/speed/webp/docs/cwebp | Image recipe | High | 2026-12-22 content |
+| hreflang codes, return links, methods | https://developers.google.com/search/docs/specialty/international/localized-versions | references/29 and hreflang_check.py | High | 2026-12-22 content |
+| No automatic redirect by guessed language or IP | https://developers.google.com/search/docs/specialty/international/managing-multi-regional-sites | references/29 | High | 2026-12-22 content |
+| Googlebot sends no Accept-Language | https://developers.google.com/search/docs/specialty/international/locale-adaptive-pages | references/29 | High | 2026-12-22 content |
+| Free listing surfaces; delivery cost and returns for Australia | https://support.google.com/merchants/answer/13889434?hl=en-AU | Merchant checklist | High | 2026-12-22 content |
+| Product data attributes, availability values, 500x500 images from 31 Jan 2027 | https://support.google.com/merchants/answer/7052112?hl=en-AU | feed_check.py and checklist | High | 2026-12-22 content |
+| GTIN lengths, check digit, restricted prefixes | https://support.google.com/merchants/answer/6324461?hl=en-AU | feed_check.py | High | 2026-12-22 content |
+| identifier_exists values | https://support.google.com/merchants/answer/6324478 | feed_check.py | High | 2026-12-22 content |
+| AI-generated product images keep IPTC DigitalSourceType | https://support.google.com/merchants/answer/14743464 | Image recipe and checklist | High | 2026-12-22 content |
+| Free local listings include Australia, opt-in | https://support.google.com/merchants/answer/14615117 | Ecommerce playbook; client eligibility unverified | High | 2026-12-22 content |
+| Merchant listing markup, shipping and returns | https://developers.google.com/search/docs/appearance/structured-data/merchant-listing | Ecommerce playbook | High | 2026-12-22 content |
+| Faceted navigation: block, 404 empty, fixed order | https://developers.google.com/crawling/docs/faceted-navigation | Ecommerce playbook | High | 2026-12-22 content |
+
+| Gemini API Google Search grounding: generateContent with google_search tool; Gemini 3+ billed per search query, 5,000 free a month on paid tier then USD 14 per 1,000, 1,500 a day default; no grounding on free tier for Gemini 3.x; free tier content used to improve products | https://aistudio.google.com/docs/google-search and https://aistudio.google.com/docs/pricing | ai_prompt_runner.py defaults and warnings | Confirmed | 2026-12-22 content |
+| Cloud Natural Language: 5,000 entity units free a month then USD 1.00 per 1,000; 1 unit is 1,000 characters | https://cloud.google.com/natural-language/pricing | entity_gap.py budget | Confirmed | 2026-12-22 content |
+| Natural Language v1 Entity returns salience; v2 Entity does not | https://docs.cloud.google.com/natural-language/docs/reference/rest/v1/Entity and .../v2/Entity | entity_gap.py uses v1 | Confirmed | 2026-12-22 content |
+| DataForSEO Google organic per 10 results: standard USD 0.0012 then 0.0006; live 0.004 then 0.002 | https://dataforseo.com/pricing/serp/google-organic-serp-api | dfs_client.py estimates (ROADMAP quoted Maps prices only) | Confirmed | 2026-12-22 content |
+| DataForSEO Maps per 100 results: standard USD 0.0006, live 0.002 | https://dataforseo.com/pricing/serp/google-maps-serp-api | dfs_client.py estimates | Confirmed | 2026-12-22 content |
+| SerpApi free plan: 250 searches a month, 50 an hour | https://serpapi.com/pricing | ledger cap and SerpBear budget maths | Confirmed | 2026-12-22 content |
+| SerpBear: MIT, 2,223 stars, pushed 2026-10-30; scrape frequency includes Weekly; supports serper.dev, serpapi.com, SearchApi, ValueSERP; has a proxy mode; Search Console integration | https://github.com/towfiqi/serpbear | integrations/serpbear.md | Confirmed | 2026-12-22 content |
+| SiteOne Crawler JSON output: results, summary, tables (seo, redirects); MIT | https://github.com/janreges/siteone-crawler/blob/main/docs/JSON-OUTPUT.md | siteone_to_triage.py field names (read from source, not tested on a live run) | Evidence informed | 2026-12-22 content |
+
+| ACMA numbers reserved for creative works | https://www.acma.gov.au/phone-numbers-use-tv-shows-films-and-creative-works | Fictional phone numbers in examples/ (F4) | Confirmed | 2026-12-22 content |
+| UptimeRobot free plan | https://uptimerobot.com/pricing/ | 50 monitors, 5 minutes, commercial use; SSL monitoring on free plan is inconsistent on the page (E5) | Confirmed (SSL unverified) | 2026-12-22 content |
+| Uptime Kuma monitors and expiry alerts | https://github.com/louislam/uptime-kuma | MIT; keyword and DNS monitors with conditions; certificate and domain expiry day lists (E5) | Confirmed (source read) | 2026-12-22 content |
+| Internet.nl test coverage | https://internet.nl/faqs/report/ | HTTPS, security headers, DNSSEC, SPF, DKIM, DMARC (E5) | Confirmed | 2026-12-22 content |
+
 ## Related projects and what was actually used
 See THIRD_PARTY_NOTICES.md for licences and credit. Read in full for v2.1: coreyhaines31/marketingskills (CRO, form, conversion tracking snippets), EshaRana17/claude-seo-skill (keywords, brief), SiteOne Crawler and Lighthouse CI (README and configuration docs). AgriciDaniel/claude-seo was only seen in a summary; nothing taken. Keep one set of instructions in this skill to avoid contradictory guidance from overlapping skills.

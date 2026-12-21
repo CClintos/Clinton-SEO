@@ -1,0 +1,41 @@
+# Business profile: Exampleton Pipeworks (fictional)
+- Legal name / trading name: Exampleton Pipeworks (invented)
+- ABN or company number: not given (fictional)
+- Founded (confirmed?): 2019, owner stated
+- Address / phone / public email (used everywhere, identical): address hidden (service-area business) / (02) 5550 1234 / hello@example.com.au
+- Account email (for signups, not shown publicly): accounts@example.com.au
+- Service area and priority hubs: Exampleton and nearby Sampleford, NSW (both invented)
+- Services offered: blocked drains, hot water repair and replacement, leaking taps and toilets
+- Services NOT offered (never claim): gas fitting, roofing
+- Customer types: home owners, property managers
+- Hours (opening / after hours / emergency): Monday to Friday 7 am to 5 pm; no after hours service
+- Proof allowed: 24 Google reviews, rating 4.7 (invented), licence number held on file
+- Do NOT claim: 24/7, awards, prices, "best"
+- Named expert or author (consented): Alex Sample, owner (invented), consent recorded
+- Copy rules (punctuation, tone, spelling): Australian English, no dashes, plain words
+- Price rule: no prices; explain what affects cost
+- Free offer (exact wording approved): none
+- Site stack, host, deploy method, CSP or cache notes: static HTML, shared hosting, SFTP
+- Past incidents: none known
+- Industry playbook and platform playbook chosen (playbooks/): trades; static site
+- Most profitable services / services to grow / enquiries not wanted: hot water / blocked drains / gas work
+- Average job or customer value / enquiry to sale rate (labelled guess if unknown) / spare capacity: $420 (owner estimate) / 50% (guess) / about 6 jobs a week
+- Best customer types and areas worth serving: property managers in Exampleton
+- Primary conversion action (call, booking, quote, consultation): call
+- Lead outcome updates: who records qualified and won, how often: owner, every Friday
+- Regulated advertising rules (health, legal, finance, building licences): show the licence number where the law requires it
+- Business type: service-area (SAB)
+- Single location or several (list them; one Business Profile each): single
+- Industry: plumbing
+- YMYL / regulated (health, legal, finance)? yes or no: no
+- Seasonality (peak and quiet months): hot water calls peak in winter
+- Goal and date: 20 qualified enquiries a month by June 2027 (a goal, not a promise)
+- Baseline: GSC 310 clicks and 9,400 impressions (October 2026), GA4 leads 14, calls 41, reviews 24, indexed pages 7
+
+## Style
+- Style file path: none
+- Heading case: sentence case
+- Dashes and hyphens allowed? no dashes; hyphens allowed
+- Banned words or phrases: seamless, cheap
+- Spelling and voice notes: Australian English, "we"
+- Publishing pace the owner is comfortable with: one page a month

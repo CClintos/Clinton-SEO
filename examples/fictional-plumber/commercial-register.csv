@@ -1,0 +1,4 @@
+cluster,example_searches,intent,demand_source,monthly_demand,competition_winnability,business_fit_1to5,expected_lead_value,effort_S_M_L,target_url,decision,confidence_label,notes
+blocked drains,blocked drain Exampleton; drain plumber Sampleford,transactional,GSC,about 180 impressions a month (invented),medium,5,6 enquiries x 50% x $420 (guess),S,/blocked-drains/,build,evidence-informed,fictional
+hot water,no hot water Exampleton; hot water repair,transactional,GSC,about 120 impressions a month (invented),medium,5,owner says highest margin,M,/hot-water/,improve,evidence-informed,fictional
+dripping tap DIY,how to fix a dripping tap,informational,GSC,unknown,hard,1,low,S,,do not build,experimental,fictional: few local buyers

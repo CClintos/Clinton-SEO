@@ -35,3 +35,17 @@ Fast, clean access means faster results. Client-owned accounts build trust, and 
 ## Offboarding
 - Only after the client confirms they are the owner of every account and the domain: hand over logins we created for them, exports and the final report; remove our users and revoke API tokens and OAuth grants; then start the retention step in references/36 (export, delete the working folder after the retention period, log it).
 - Record every removal date in the access register and send the client written confirmation.
+
+## Sales kit
+| Stage | Template | Note |
+|---|---|---|
+| Pitch | prospect-snapshot.md | Public pages only (`crawl_audit.py --prospect`), free checks, no trial accounts; delete 90 days after the pitch if not signed |
+| Offer | proposal.md, packages.md, deliverable-menu.csv | Hours are estimates; price is hours x the MSP's `{hourly_rate}` |
+| Sign | sow.md, how-we-work.md, sla.md, data-processing-disclosure.md | Lawyer reviews the statement of work |
+| Deliver | audit-report.md, 90-day-plan.md | Include what we will not do |
+| Review | qbr.md | Leads, wins, misses, next quarter, tool costs |
+| Owner education | owner-one-pagers/ (job photos, asking for reviews, Business Profile posts) | Hand over at onboarding |
+
+- Never promise a position, traffic or lead number. If asked about page one, say no one can promise it, then offer a baseline and measures.
+- Templates are Markdown with `{name}` placeholders. Fill every one, then make a PDF with the browser's print dialog or Word. No paid tool is needed.
+- Do not put a market rate in any document; the MSP sets its own.

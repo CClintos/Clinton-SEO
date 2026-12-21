@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+<url><loc>{{BASE}}/au.html</loc><xhtml:link rel="alternate" hreflang="en-AU" href="{{BASE}}/au.html"/><xhtml:link rel="alternate" hreflang="en-NZ" href="{{BASE}}/nz.html"/><xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="{{BASE}}/tw.html"/><xhtml:link rel="alternate" hreflang="x-default" href="{{BASE}}/au.html"/></url>
+<url><loc>{{BASE}}/nz.html</loc><xhtml:link rel="alternate" hreflang="en-AU" href="{{BASE}}/au.html"/><xhtml:link rel="alternate" hreflang="en-NZ" href="{{BASE}}/nz.html"/><xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="{{BASE}}/tw.html"/><xhtml:link rel="alternate" hreflang="x-default" href="{{BASE}}/au.html"/></url>
+<url><loc>{{BASE}}/tw.html</loc><xhtml:link rel="alternate" hreflang="en-AU" href="{{BASE}}/au.html"/><xhtml:link rel="alternate" hreflang="en-NZ" href="{{BASE}}/nz.html"/><xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="{{BASE}}/tw.html"/><xhtml:link rel="alternate" hreflang="x-default" href="{{BASE}}/au.html"/></url>
+</urlset>

@@ -32,6 +32,10 @@ Load only what the current task needs (SKILL.md router). Size budget: each file 
 | 25-links-and-digital-pr.md | Link risk, disavow, free backlink sources, outreach, journalist requests | link building, digital PR, buying-links questions |
 | 26-site-migration.md | Redesigns, domain moves, redirects, registrant check | any migration or new domain |
 | 27-security-and-recovery.md | Hacked sites, manual actions, traffic drops, WordPress hardening | hacked, penalised or falling site |
+| 33-multi-location.md | Branches and franchises: ownership, business groups, store codes, location pages, per location reporting | a client with two or more locations or a franchise |
+| 35-social-profiles.md | Facebook, Instagram, LinkedIn, TikTok, YouTube setup, sameAs, ownership and posting rules | social profile or entity work |
+| 28-media-images-video.md | images, video, YouTube, licence and consent rules | job photos, video, image SEO, media ethics |
+| 29-international-hreflang.md | hreflang and multi-country set-up | AU plus NZ or multi-language sites only |
 | 30-agency-ops.md | Access levels, onboarding, auDA domain check, offboarding | onboard; offboarding |
 | 31-paid-tools-and-trials.md | Paid tool prices, verdicts, buy triggers and trial rules | Any paid tool or trial question |
 | 32-free-keyword-research.md | Free keyword ladder with limits, volume tiers | keywords mode before any trial |

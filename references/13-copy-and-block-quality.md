@@ -21,3 +21,8 @@ The owner's bar: copy must read as if an agency copywriter wrote it by hand. If 
 
 ## Missing tag breakage (a real failure)
 A missing closing nav tag silently blanked five pages for days because the page rendered but the main content sat inside an unclosed element. It was found only when someone looked at the live pages. So: run html_check.py on every changed file, look at every new page visually on the live site, and re check a sample of pages a few days later in Search Console (indexed but empty pages are a warning sign).
+
+## Images, testimonials and AI (media ethics)
+- Never present AI or stock images as job photos, staff, premises or results. Label illustrative images as illustrative.
+- Never AI-generate testimonials, case studies or reviews.
+- Full rules, consent and the media rights log: references/28 and references/23.

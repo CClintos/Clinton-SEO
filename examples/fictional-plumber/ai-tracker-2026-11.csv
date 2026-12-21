@@ -1,0 +1,5 @@
+date,platform,prompt,mentioned,position,sentiment_quote,competitors_named,cited_urls,cited_domain_class,fan_out_queries,source
+2026-11-18,ChatGPT,Who fixes blocked drains in Exampleton?,yes,2,neutral: listed as a local plumber,Sample Drains (fictional),https://www.example.com.au/,own site,unknown,"manual, logged out (invented)"
+2026-11-18,Perplexity,Who fixes blocked drains in Exampleton?,no,,,Sample Drains (fictional),https://directory.example.com.au/plumbers,directory,unknown,"manual, logged out (invented)"
+2026-11-18,Gemini,Why do I have no hot water?,no,,,,https://guide.example.com.au/hot-water,publisher,unknown,"manual, logged out (invented)"
+2026-11-18,ChatGPT,Is Exampleton Pipeworks any good?,yes,1,positive: mentions friendly service,,https://www.example.com.au/,own site,unknown,"manual, logged out (invented)"

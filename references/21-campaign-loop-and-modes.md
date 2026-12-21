@@ -42,3 +42,6 @@ The modes, what to load, and each mode's definition of done are in SKILL.md (rou
 
 ## Cadence
 Weekly 30 minutes (references/08). Monthly report to the client. Quarterly: re-read the industry playbook, re-check rules in references/20, re-run the commercial register.
+
+## Scheduled monitoring
+templates/monitoring-tasks.md lists recurring tasks in three tiers: Autonomous (read only, writes to the brief and client folder), Queue (drafts a person approves) and Notify (report for sign-off). Each task has inputs, outputs and a stop condition. A schedule never raises a task's tier. Quarterly maintenance rechecks rules against the evidence register, compares the tool list and reviews the usage ledger.

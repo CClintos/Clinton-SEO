@@ -1,2 +1,3 @@
 # Hash fixtures must keep exact bytes on every OS (no CRLF conversion).
 tests/fixtures/backup/** -text
+.githooks/* text eol=lf

@@ -61,3 +61,10 @@ WHERE origin = 'https://www.example.com.au' AND device = 'phone'
 ORDER BY yyyymm DESC
 LIMIT 24;
 ```
+
+## Pre-publish gate (optional external tools)
+Run on the final files or a staging copy, before the approval in the publish procedure. Setup: integrations/README.md. A missing tool does not block publishing; say which checks were skipped.
+1. **lychee** on the folder of final files: broken internal links and anchors (integrations/lychee.toml).
+2. **Lighthouse CI (LHCI)** on a staging or local copy with integrations/lighthouserc.example.json: fails on an SEO score under 0.95, a blocked page, a bad canonical or a missing title. Keep reports local; public report storage needs the client's OK.
+3. **MDN HTTP Observatory** (`mdn-http-observatory-scan HOST`) on the live or staging host after any server or header change: record the grade, and do not change headers without approval.
+4. Errors: fix and re-run. Warnings: note them in the change log.

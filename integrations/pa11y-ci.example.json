@@ -1,0 +1,13 @@
+{
+  "defaults": {
+    "standard": "WCAG2AA",
+    "runners": ["htmlcs", "axe"],
+    "timeout": 60000,
+    "concurrency": 2
+  },
+  "urls": [
+    "https://example.com.au/",
+    "https://example.com.au/service-page/",
+    "https://example.com.au/contact/"
+  ]
+}

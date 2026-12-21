@@ -39,7 +39,7 @@ def check(rules, root):
     root = pathlib.Path(root)
     fails = []
     for r in rules:
-        flags = re.I if "i" in r.get("flags", "") else 0
+        flags = (re.I if "i" in r.get("flags", "") else 0) | (re.M if "m" in r.get("flags", "") else 0)
         pat = re.compile(r["pattern"], flags)
         withp = re.compile(r["with"], flags) if r.get("with") else None
         globs = r["glob"] if isinstance(r["glob"], list) else [r["glob"]]

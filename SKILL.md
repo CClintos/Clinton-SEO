@@ -22,16 +22,19 @@ Full index of references with "load when" notes: references/README.md.
 | quick-audit | 03, 11, 21 | crawl_audit, gsc_opportunities, conversion_check | top 10 actions ranked by lead value | audit-findings.md (top 10) |
 | full-audit | 03, 11, 15, 17, 18 | crawl_audit, internal_links, schema_validate, sitemap_check, performance_check | every finding labelled and prioritised | audit-findings.md |
 | strategy | 14, 18, 04 | keyword_cluster, topical_map | 90-day plan tied to commercial value | opportunity register, plan |
-| local | 17, 22, 24, 07, 23 | | profile, listings and reviews plan agreed | listings register, local actions |
+| local | 17, 22, 24, 07, 23, 33, 35 | geo_grid, nap_compare, review_velocity, osm_competitors | profile, listings and reviews plan agreed | listings register, local actions |
 | keywords | 32, 14 | keyword_cluster, gsc_opportunities | clusters mapped to pages, volumes as ranges | opportunity register |
-| content | 19, 04, 05, 13 | check_copy --style, html_check | brief approved or page passes QA | page-brief.md, block QA |
+| content | 19, 04, 05, 13, 28 | check_copy --style, html_check, title_rewrite_check | brief approved or page passes QA | page-brief.md, block QA |
 | cro | 15 | conversion_check | changes proposed with expected effect | cro-review.md |
 | tracking | 16 | lead_report | test lead seen in GA4, spam reject not counted | tracking notes, lead register |
-| ai-visibility | 12 | ai_crawler_check | 20-prompt baseline recorded | ai-visibility-tracker.csv |
+| ai-visibility | 12 | ai_crawler_check, bot_log_check | 20-prompt baseline recorded | ai-visibility-tracker.csv |
 | publish | 06 | backup_verify, html_check, check_copy, sitemap_check, redirect_check, indexnow | live page checked, rollback ready | change log entry |
 | review | 21, 08 | content_decay, seo_diff | constraint found, next action chosen | decisions list |
 | report | 08, 16 | lead_report, gsc_opportunities | owner can see leads and next steps | client-monthly-report.md |
-| tools | 02 | | stack set up within free limits | access register |
+| links | 25 | links_merge, link_verify, mentions_check, disavow_build | prospects vetted, nothing bought | link prospect list |
+| migration or hacked | 26, 27 | wayback_urls, redirect_map, redirect_check | redirects tested, site verified clean | runbook, change log |
+| surfaces | 34, 28, 29 | hreflang_check, feed_check | only surfaces that apply to the business | actions list |
+| tools | 02, 31 | | stack set up within free limits | access register |
 
 ## Delegation to other installed seo-* skills
 Other SEO skills may be installed (for example seo-technical, seo-schema, seo-local, seo-maps, seo-geo, seo-google, seo-hreflang, seo-ecommerce, seo-unlighthouse). Use them for depth on one topic. Relabel their findings with our confidence labels, check them against references/20 (corrected rules win), and never let them override the non negotiables below or publish without our publish mode.
@@ -49,6 +52,9 @@ Other SEO skills may be installed (for example seo-technical, seo-schema, seo-lo
 Run with `python scripts/NAME.py` on Windows and `python3 scripts/NAME.py` on macOS and Linux (on Windows `python3` is often the Microsoft Store stub). Self test: `python -I tests/test_scripts.py` and `python -I tests/test_content_rules.py`.
 - Evidence: crawl_audit (sitemap index, redirect chains, soft 404, staging, --prospect, --rendered, --topic-check), internal_links, gsc_opportunities (CSV or API/MCP JSON; --mode page-query|ai-share; --regex-preset), index_coverage, drop_triage, gsc_snapshot, content_decay, ai_crawler_check (AI bots can reach the site), keyword_cluster (--serps), topical_map, content_overlap (--all-pairs, --ngrams), schema_validate, conversion_check, performance_check, seo_diff, lead_report (--redact).
 - Publishing safety: backup_verify, check_copy (--style per client), html_check, sitemap_check, redirect_check, indexnow. Local: gbp_score (profile completeness).
+- Also: change_impact, title_rewrite_check, geo_grid, nap_compare, review_velocity, osm_competitors, bot_log_check, wayback_urls, redirect_map, hreflang_check, feed_check, links_merge, link_verify, mentions_check, disavow_build, lead_to_ga4, clarity_snapshot, gbp_report, monthly_report, bing_wmt, siteone_to_triage, sf_to_triage.
+- Metered or paid, only with the owner's approval and a budget (references/31): serp_fetch, dfs_client, ai_prompt_runner, entity_gap.
+Selling and running the retainer: references/30 and the packages, SOW and report templates.
 Tracking code: tracking/ (GA4 bridge and lead snippets; credits in THIRD_PARTY_NOTICES.md). Connected mode (Search Console, GA4 via MCP or API) only when the owner authorises it: integrations/README.md.
 
 ## Output habits

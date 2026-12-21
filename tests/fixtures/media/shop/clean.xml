@@ -1,0 +1,2 @@
+<?xml version="1.0"?>
+<rss version="2.0" xmlns:g="http://example.com/ns/g"><channel><item><g:id>K1</g:id><title>Kettle</title><description>A kettle</description><link>{{BASE}}/kettle.html</link><g:image_link>{{BASE}}/k.jpg</g:image_link><g:availability>in_stock</g:availability><g:price>49.00 AUD</g:price><g:brand>Acme</g:brand><g:gtin>9300000000002</g:gtin></item></channel></rss>

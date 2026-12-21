@@ -7,3 +7,5 @@ clients/
 *.env
 exports/
 .client-denylist
+# Eval transcripts (F3); stay local.
+evals/runs/

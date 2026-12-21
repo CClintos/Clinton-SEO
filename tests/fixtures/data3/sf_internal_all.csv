@@ -1,0 +1,7 @@
+﻿Address,Content Type,Status Code,Indexability Status,Title 1,Meta Description 1,H1-1,Meta Robots 1,Canonical Link Element 1,Word Count,Redirect URL
+https://example.com.au/,text/html; charset=UTF-8,200,,Home plumber,About our plumbing,Plumber,,https://example.com.au/,400,
+https://example.com.au/private/,text/html; charset=UTF-8,200,noindex,Private page,Private,Private,noindex,https://example.com.au/private/,400,
+https://example.com.au/a/,text/html; charset=UTF-8,200,,Same title,Desc a,A,,https://example.com.au/a/,400,
+https://example.com.au/b/,text/html; charset=UTF-8,200,,Same title,,B,,https://example.com.au/b/,400,
+https://example.com.au/gone/,text/html,404,Client Error,,,,,,,
+https://example.com.au/logo.png,image/png,200,,,,,,,,

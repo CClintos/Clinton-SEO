@@ -1,0 +1,44 @@
+{
+ "/v1beta/models/gemini-3.5-flash-lite:generateContent": {
+  "status": 200,
+  "body": "{\"modelVersion\": \"gemini-3.5-flash-lite\", \"candidates\": [{\"content\": {\"parts\": [{\"text\": \"For blocked drains try Rival Plumbing. Example Plumbing also covers Ryde.\"}]}, \"groundingMetadata\": {\"webSearchQueries\": [\"plumber ryde\", \"blocked drain ryde\"], \"groundingChunks\": [{\"web\": {\"uri\": \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/abc\", \"title\": \"rivalplumbing.example.net\"}}, {\"web\": {\"uri\": \"https://www.yellowpages.com.au/x\", \"title\": \"Yellow Pages\"}}]}}]}",
+  "headers": {
+   "Content-Type": "application/json"
+  }
+ },
+ "/search.json": {
+  "status": 200,
+  "body": "{\"organic_results\": [{\"position\": 1, \"title\": \"=Formula title\", \"link\": \"https://one.example/\", \"snippet\": \"s\"}, {\"position\": 2, \"title\": \"Two\", \"link\": \"https://two.example/\", \"snippet\": \"t\"}]}",
+  "headers": {
+   "Content-Type": "application/json"
+  }
+ },
+ "/search": {
+  "status": 200,
+  "body": "{\"organic\": [{\"title\": \"One\", \"link\": \"https://one.example/\", \"snippet\": \"s\", \"position\": 1}]}",
+  "headers": {
+   "Content-Type": "application/json"
+  }
+ },
+ "/v3/serp/google/organic/task_post": {
+  "status": 200,
+  "body": "{\"status_code\": 20000, \"cost\": 0.0012, \"tasks\": [{\"id\": \"t1\", \"status_code\": 20100, \"cost\": 0.0012}]}",
+  "headers": {
+   "Content-Type": "application/json"
+  }
+ },
+ "/v3/serp/google/organic/task_get/advanced/t1": {
+  "status": 200,
+  "body": "{\"status_code\": 20000, \"tasks\": [{\"id\": \"t1\", \"status_code\": 20000, \"result\": [{\"items\": [{\"type\": \"paid\", \"rank_group\": 1, \"url\": \"https://ad.example/\"}, {\"type\": \"organic\", \"rank_group\": 1, \"url\": \"https://one.example/\", \"title\": \"One\", \"description\": \"d\"}]}]}]}",
+  "headers": {
+   "Content-Type": "application/json"
+  }
+ },
+ "/v3/serp/google/maps/live/advanced": {
+  "status": 200,
+  "body": "{\"status_code\": 20000, \"tasks\": [{\"id\": \"m1\", \"status_code\": 20000, \"cost\": 0.002, \"result\": [{\"items\": [{\"type\": \"maps_search\", \"rank_group\": 1, \"url\": \"https://rival.example/\", \"title\": \"Rival\", \"domain\": \"rival.example\"}]}]}]}",
+  "headers": {
+   "Content-Type": "application/json"
+  }
+ }
+}

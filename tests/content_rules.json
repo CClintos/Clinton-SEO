@@ -122,6 +122,15 @@
   ]
  },
  {
+  "id": "CR-08",
+  "wp": "E4",
+  "glob": "templates/**/*",
+  "mode": "absent",
+  "flags": "i",
+  "pattern": "guarantee[ds]?\\b.{0,40}\\b(rank|ranking|page one|first page|#?1|top)",
+  "note": "no ranking promises in templates"
+ },
+ {
   "id": "CR-09",
   "wp": "B4",
   "glob": "templates/location-page-gate.md",
@@ -140,6 +149,78 @@
   "note": "per-file heading check is in docs3_tests.py"
  },
  {
+  "id": "CR-11-01",
+  "wp": "B19",
+  "glob": "playbooks/platforms/[!R]*.md",
+  "mode": "present",
+  "flags": "m",
+  "pattern": "^## Where settings live\\b",
+  "note": "platform playbook needs the heading 'Where settings live'"
+ },
+ {
+  "id": "CR-11-02",
+  "wp": "B19",
+  "glob": "playbooks/platforms/[!R]*.md",
+  "mode": "present",
+  "flags": "m",
+  "pattern": "^## Backup and rollback\\b",
+  "note": "platform playbook needs the heading 'Backup and rollback'"
+ },
+ {
+  "id": "CR-11-03",
+  "wp": "B19",
+  "glob": "playbooks/platforms/[!R]*.md",
+  "mode": "present",
+  "flags": "m",
+  "pattern": "^## Known traps\\b",
+  "note": "platform playbook needs the heading 'Known traps'"
+ },
+ {
+  "id": "CR-11-04",
+  "wp": "B19",
+  "glob": "playbooks/platforms/[!R]*.md",
+  "mode": "present",
+  "flags": "m",
+  "pattern": "^## JSON-LD and tracking\\b",
+  "note": "platform playbook needs the heading 'JSON-LD and tracking'"
+ },
+ {
+  "id": "CR-11-05",
+  "wp": "B19",
+  "glob": "playbooks/platforms/[!R]*.md",
+  "mode": "present",
+  "flags": "m",
+  "pattern": "^## Read-only access\\b",
+  "note": "platform playbook needs the heading 'Read-only access'"
+ },
+ {
+  "id": "CR-11-06",
+  "wp": "B19",
+  "glob": "playbooks/platforms/[!R]*.md",
+  "mode": "present",
+  "flags": "m",
+  "pattern": "^## Windows notes\\b",
+  "note": "platform playbook needs the heading 'Windows notes'"
+ },
+ {
+  "id": "CR-11-07",
+  "wp": "B19",
+  "glob": "playbooks/platforms/[!R]*.md",
+  "mode": "present",
+  "flags": "m",
+  "pattern": "^## Sources\\b",
+  "note": "platform playbook needs the heading 'Sources'"
+ },
+ {
+  "id": "CR-11-08",
+  "wp": "B19",
+  "glob": "playbooks/platforms/[!R]*.md",
+  "mode": "present",
+  "flags": "",
+  "pattern": "https://",
+  "note": "platform playbook cites at least one source URL"
+ },
+ {
   "id": "CR-12",
   "wp": "B5",
   "glob": "templates/review-request-templates.md",
@@ -147,6 +228,42 @@
   "flags": "i",
   "pattern": "\\b(discount|voucher|prize|gift card|in exchange|entry into a draw)\\b",
   "note": "CR-12"
+ },
+ {
+  "id": "CR-13",
+  "wp": "B14",
+  "glob": "references/28-media-images-video.md",
+  "mode": "present",
+  "flags": "i",
+  "pattern": "never present AI or stock images as job photos",
+  "note": "media ethics rule"
+ },
+ {
+  "id": "CR-13x",
+  "wp": "B14",
+  "glob": "references/13-copy-and-block-quality.md",
+  "mode": "present",
+  "flags": "i",
+  "pattern": "never present AI or stock images as job photos",
+  "note": "media ethics rule"
+ },
+ {
+  "id": "CR-13xx",
+  "wp": "B14",
+  "glob": "references/28-media-images-video.md",
+  "mode": "present",
+  "flags": "i",
+  "pattern": "never AI-generate testimonials",
+  "note": "testimonial rule"
+ },
+ {
+  "id": "CR-13xxx",
+  "wp": "B14",
+  "glob": "references/13-copy-and-block-quality.md",
+  "mode": "present",
+  "flags": "i",
+  "pattern": "never AI-generate testimonials",
+  "note": "testimonial rule"
  },
  {
   "id": "CR-14",
@@ -165,6 +282,51 @@
   "flags": "i",
   "pattern": "(?s)Top-10 page-type comparison.*SERP evidence.*Copy changes.*Re-measure date \\(4-6 weeks\\)",
   "note": "CR-15"
+ },
+ {
+  "id": "CR-16-1",
+  "wp": "E4",
+  "glob": "templates/sow.md",
+  "mode": "present",
+  "flags": "i",
+  "pattern": "## Data handling",
+  "note": "SOW heading"
+ },
+ {
+  "id": "CR-16-2",
+  "wp": "E4",
+  "glob": "templates/sow.md",
+  "mode": "present",
+  "flags": "i",
+  "pattern": "## AI processing",
+  "note": "SOW heading"
+ },
+ {
+  "id": "CR-16-3",
+  "wp": "E4",
+  "glob": "templates/sow.md",
+  "mode": "present",
+  "flags": "i",
+  "pattern": "## Third-party tools",
+  "note": "SOW heading"
+ },
+ {
+  "id": "CR-16-4",
+  "wp": "E4",
+  "glob": "templates/sow.md",
+  "mode": "present",
+  "flags": "i",
+  "pattern": "## Retention and deletion",
+  "note": "SOW heading"
+ },
+ {
+  "id": "CR-16-5",
+  "wp": "E4",
+  "glob": "templates/sow.md",
+  "mode": "present",
+  "flags": "i",
+  "pattern": "## Variation and termination",
+  "note": "SOW heading"
  },
  {
   "id": "CR-20",
@@ -718,6 +880,33 @@
   "with": "\\bnot\\b|never"
  },
  {
+  "id": "CR-38",
+  "wp": "B16",
+  "glob": "references/29-international-hreflang.md",
+  "mode": "present",
+  "flags": "i",
+  "pattern": "## When not to bother",
+  "note": "says when to skip hreflang"
+ },
+ {
+  "id": "CR-39",
+  "wp": "B17",
+  "glob": "templates/merchant-center-checklist.md",
+  "mode": "present",
+  "flags": "i",
+  "pattern": "Google Business Profile \\(GBP\\) linked to Merchant Center",
+  "note": "checklist links GBP and Merchant Center"
+ },
+ {
+  "id": "CR-39x",
+  "wp": "B17",
+  "glob": "templates/merchant-center-checklist.md",
+  "mode": "present",
+  "flags": "i",
+  "pattern": "\\(unverified\\)",
+  "note": "unverified AU claims labelled"
+ },
+ {
   "id": "CR-40",
   "wp": "B18",
   "glob": "playbooks/industries/*.md",
@@ -725,6 +914,60 @@
   "flags": "i",
   "pattern": "## Compliance and claims check",
   "note": "old one-line compliance stub heading; per-file bullet check is in docs3_tests.py"
+ },
+ {
+  "id": "CR-41-01",
+  "wp": "B19",
+  "glob": "playbooks/platforms/wix.md",
+  "mode": "present",
+  "flags": "",
+  "pattern": "--rendered",
+  "note": "rendered mode trigger named"
+ },
+ {
+  "id": "CR-41-02",
+  "wp": "B19",
+  "glob": "playbooks/platforms/squarespace.md",
+  "mode": "present",
+  "flags": "",
+  "pattern": "--rendered",
+  "note": "rendered mode trigger named"
+ },
+ {
+  "id": "CR-41-03",
+  "wp": "B19",
+  "glob": "playbooks/platforms/webflow.md",
+  "mode": "present",
+  "flags": "",
+  "pattern": "--rendered",
+  "note": "rendered mode trigger named"
+ },
+ {
+  "id": "CR-41-04",
+  "wp": "B19",
+  "glob": "playbooks/platforms/framer.md",
+  "mode": "present",
+  "flags": "",
+  "pattern": "--rendered",
+  "note": "rendered mode trigger named"
+ },
+ {
+  "id": "CR-41-05",
+  "wp": "B19",
+  "glob": "playbooks/platforms/duda.md",
+  "mode": "present",
+  "flags": "",
+  "pattern": "--rendered",
+  "note": "rendered mode trigger named"
+ },
+ {
+  "id": "CR-41-06",
+  "wp": "B19",
+  "glob": "playbooks/platforms/nextjs-javascript.md",
+  "mode": "present",
+  "flags": "",
+  "pattern": "--rendered",
+  "note": "rendered mode trigger named"
  },
  {
   "id": "CR-42",
@@ -754,6 +997,87 @@
   "note": "CR-43"
  },
  {
+  "id": "CR-44-01",
+  "wp": "B22",
+  "glob": "references/33-multi-location.md",
+  "mode": "present",
+  "flags": "m",
+  "pattern": "^## Ownership first",
+  "note": "multi-location reference section"
+ },
+ {
+  "id": "CR-44-02",
+  "wp": "B22",
+  "glob": "references/33-multi-location.md",
+  "mode": "present",
+  "flags": "m",
+  "pattern": "^## Business Profile",
+  "note": "multi-location reference section"
+ },
+ {
+  "id": "CR-44-03",
+  "wp": "B22",
+  "glob": "references/33-multi-location.md",
+  "mode": "present",
+  "flags": "m",
+  "pattern": "business group",
+  "note": "multi-location reference section"
+ },
+ {
+  "id": "CR-44-04",
+  "wp": "B22",
+  "glob": "references/33-multi-location.md",
+  "mode": "present",
+  "flags": "m",
+  "pattern": "[Ss]tore code",
+  "note": "multi-location reference section"
+ },
+ {
+  "id": "CR-44-05",
+  "wp": "B22",
+  "glob": "references/33-multi-location.md",
+  "mode": "present",
+  "flags": "m",
+  "pattern": "10 or more",
+  "note": "multi-location reference section"
+ },
+ {
+  "id": "CR-44-06",
+  "wp": "B22",
+  "glob": "references/33-multi-location.md",
+  "mode": "present",
+  "flags": "m",
+  "pattern": "^## Store-locator",
+  "note": "multi-location reference section"
+ },
+ {
+  "id": "CR-44-07",
+  "wp": "B22",
+  "glob": "references/33-multi-location.md",
+  "mode": "present",
+  "flags": "m",
+  "pattern": "location-page-gate",
+  "note": "multi-location reference section"
+ },
+ {
+  "id": "CR-44-08",
+  "wp": "B22",
+  "glob": "references/33-multi-location.md",
+  "mode": "present",
+  "flags": "m",
+  "pattern": "parentOrganization",
+  "note": "multi-location reference section"
+ },
+ {
+  "id": "CR-44-09",
+  "wp": "B22",
+  "glob": "references/33-multi-location.md",
+  "mode": "present",
+  "flags": "m",
+  "pattern": "^## Reporting",
+  "note": "multi-location reference section"
+ },
+ {
   "id": "CR-45",
   "wp": "B23",
   "glob": "references/34-google-free-surfaces.md",
@@ -771,6 +1095,60 @@
   "flags": "i",
   "pattern": "Australia is not listed on Google's region list",
   "note": "do not promise Google jobs results in AU"
+ },
+ {
+  "id": "CR-46-01",
+  "wp": "B24",
+  "glob": "templates/social-profile-checklist.md",
+  "mode": "present",
+  "flags": "",
+  "pattern": "## Facebook page\\nIndustries where it matters:",
+  "note": "section and industries line"
+ },
+ {
+  "id": "CR-46-02",
+  "wp": "B24",
+  "glob": "templates/social-profile-checklist.md",
+  "mode": "present",
+  "flags": "",
+  "pattern": "## Instagram\\nIndustries where it matters:",
+  "note": "section and industries line"
+ },
+ {
+  "id": "CR-46-03",
+  "wp": "B24",
+  "glob": "templates/social-profile-checklist.md",
+  "mode": "present",
+  "flags": "",
+  "pattern": "## LinkedIn company page\\nIndustries where it matters:",
+  "note": "section and industries line"
+ },
+ {
+  "id": "CR-46-04",
+  "wp": "B24",
+  "glob": "templates/social-profile-checklist.md",
+  "mode": "present",
+  "flags": "",
+  "pattern": "## TikTok\\nIndustries where it matters:",
+  "note": "section and industries line"
+ },
+ {
+  "id": "CR-46-05",
+  "wp": "B24",
+  "glob": "templates/social-profile-checklist.md",
+  "mode": "present",
+  "flags": "",
+  "pattern": "## YouTube\\nIndustries where it matters:",
+  "note": "section and industries line"
+ },
+ {
+  "id": "CR-46-06",
+  "wp": "B24",
+  "glob": "templates/social-profile-checklist.md",
+  "mode": "present",
+  "flags": "",
+  "pattern": "sameAs.*B7",
+  "note": "sameAs guidance links to B7"
  },
  {
   "id": "CR-47",
@@ -827,6 +1205,24 @@
   "note": "Keyword Surfer volumes labelled estimates"
  },
  {
+  "id": "CR-48-1",
+  "wp": "D1",
+  "glob": "integrations/README.md",
+  "mode": "present",
+  "flags": "i",
+  "pattern": "Licence \\| Install \\| Windows notes \\| What it adds",
+  "note": "each tool entry has licence, install, Windows notes, what it adds"
+ },
+ {
+  "id": "CR-48-2",
+  "wp": "D1",
+  "glob": "references/06-publish-and-safety.md",
+  "mode": "present",
+  "flags": "i",
+  "pattern": "## Pre-publish gate(?s:.*)lychee(?s:.*)Lighthouse CI \\(LHCI\\)(?s:.*)Observatory",
+  "note": "pre-publish gate names lychee, LHCI, Observatory"
+ },
+ {
   "id": "CR-49",
   "wp": "D4",
   "glob": "references/08-measurement.md",
@@ -852,6 +1248,42 @@
   "flags": "i",
   "pattern": "2 consecutive monthly reports",
   "note": "cancel if unused"
+ },
+ {
+  "id": "CR-51a",
+  "wp": "D7",
+  "glob": "integrations/serpbear.md",
+  "mode": "present",
+  "flags": "i",
+  "pattern": "43 searches a month",
+  "note": "budget maths"
+ },
+ {
+  "id": "CR-51b",
+  "wp": "D7",
+  "glob": "integrations/serpbear.md",
+  "mode": "present",
+  "flags": "i",
+  "pattern": "never use proxy mode",
+  "note": "no proxy mode"
+ },
+ {
+  "id": "CR-51c",
+  "wp": "D7",
+  "glob": "integrations/serpbear.md",
+  "mode": "present",
+  "flags": "i",
+  "pattern": "CLINTON_SEO_LEDGER",
+  "note": "D2 ledger link"
+ },
+ {
+  "id": "CR-51d",
+  "wp": "D7",
+  "glob": "references/08-measurement.md",
+  "mode": "present",
+  "flags": "i",
+  "pattern": "proxy mode",
+  "note": "rank tracking section"
  },
  {
   "id": "CR-52-01",
@@ -982,6 +1414,42 @@
   "note": "access register has a removal date column"
  },
  {
+  "id": "CR-53",
+  "wp": "E3",
+  "glob": "templates/monitoring-tasks.md",
+  "mode": "present",
+  "flags": "i",
+  "pattern": "Tier: Autonomous(?s:.*)Inputs:(?s:.*)Outputs:(?s:.*)Stop condition:",
+  "note": "tasks list tier, inputs, outputs, stop condition (verbs checked in tests)"
+ },
+ {
+  "id": "CR-54",
+  "wp": "E5",
+  "glob": "templates/site-health-monitoring.md",
+  "mode": "present",
+  "flags": "im",
+  "pattern": "^## Alert routing",
+  "note": "alert routing table"
+ },
+ {
+  "id": "CR-54-02",
+  "wp": "E5",
+  "glob": "templates/site-health-monitoring.md",
+  "mode": "present",
+  "flags": "im",
+  "pattern": "^## What to do on each alert",
+  "note": "action per alert"
+ },
+ {
+  "id": "CR-54-03",
+  "wp": "E5",
+  "glob": "templates/site-health-monitoring.md",
+  "mode": "present",
+  "flags": "i",
+  "pattern": "hacked-site SOP.{0,80}27-security-and-recovery",
+  "note": "link to hacked-site SOP"
+ },
+ {
   "id": "CR-55-consent",
   "wp": "E6",
   "glob": "references/36-msp-data-handling.md",
@@ -1020,6 +1488,24 @@
   "mode": "present",
   "pattern": "(?m)^## Retention and deletion$",
   "note": "references/36 must keep each E6 rule heading"
+ },
+ {
+  "id": "CR-56-1",
+  "wp": "E7",
+  "glob": "templates/prospect-snapshot.md",
+  "mode": "present",
+  "flags": "i",
+  "pattern": "Public pages only",
+  "note": "prospect snapshot: public pages only"
+ },
+ {
+  "id": "CR-56-2",
+  "wp": "E7",
+  "glob": "templates/prospect-snapshot.md",
+  "mode": "present",
+  "flags": "i",
+  "pattern": "Deleted 90 days after the pitch if not signed",
+  "note": "prospect snapshot: 90-day deletion"
  },
  {
   "id": "CR-60",
@@ -1090,6 +1576,15 @@
   "flags": "i",
   "pattern": "upstream verified 2026-12-02.*localseoskills|localseoskills.*upstream verified 2026-12-02",
   "note": "attribution header with upstream verified date"
+ },
+ {
+  "id": "CR-C16",
+  "wp": "C16",
+  "glob": "scripts/ai_prompt_runner.py",
+  "mode": "present",
+  "flags": "i",
+  "pattern": "API answers are a proxy, not what users see in apps",
+  "note": "proxy label"
  },
  {
   "id": "CR-C6-01",

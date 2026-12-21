@@ -1,0 +1,11 @@
+# lychee settings for the pre-publish check of a local folder (references/06).
+# Run from the folder of final files:
+#   PowerShell: lychee --config PATH/lychee.toml --root-dir (Get-Location).Path .
+#   bash:       lychee --config PATH/lychee.toml --root-dir "$PWD" .
+# offline = local files and anchors only. To check external links, set offline = false in a copy of this file.
+offline = true
+# Values: none, anchor-only, text-only, full. Older releases used true or false (unverified).
+include_fragments = "anchor-only"
+timeout = 20
+max_concurrency = 8
+exclude_path = ["\\.bak$", "(^|/)node_modules/"]

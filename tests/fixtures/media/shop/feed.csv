@@ -1,0 +1,3 @@
+id,title,description,link,image_link,availability,price,brand,gtin
+K1,Kettle,A kettle,{{BASE}}/kettle.html,{{BASE}}/k.jpg,in_stock,49.00 AUD,Acme,9300000000002
+T1,Toaster,A toaster,{{BASE}}/toaster.html,{{BASE}}/t.jpg,out_of_stock,79.00 AUD,Acme,

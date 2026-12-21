@@ -1,0 +1,17 @@
+{
+ "business": "Example Plumbing",
+ "domains": [
+  "example.com.au"
+ ],
+ "competitors": [
+  {
+   "name": "Rival Plumbing",
+   "domains": [
+    "rivalplumbing.example.net"
+   ]
+  },
+  {
+   "name": "Other Pipes"
+  }
+ ]
+}

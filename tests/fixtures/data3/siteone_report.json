@@ -1,0 +1,81 @@
+{
+ "results": [
+  {
+   "url": "https://example.com.au/",
+   "status": "200",
+   "type": 1
+  },
+  {
+   "url": "https://example.com.au/private/",
+   "status": "200",
+   "type": 1
+  },
+  {
+   "url": "https://example.com.au/a/",
+   "status": "200",
+   "type": 1
+  },
+  {
+   "url": "https://example.com.au/b/",
+   "status": "200",
+   "type": 1
+  },
+  {
+   "url": "https://example.com.au/gone/",
+   "status": "404",
+   "type": 1
+  },
+  {
+   "url": "https://cdn.other.test/x.js",
+   "status": "200",
+   "type": 2
+  }
+ ],
+ "tables": {
+  "seo": {
+   "aplCode": "seo",
+   "rows": [
+    {
+     "urlPathAndQuery": "/",
+     "title": "Home plumber",
+     "h1": "Plumber",
+     "description": "About our plumbing",
+     "deniedByRobotsTxt": "false",
+     "robotsIndex": "1",
+     "indexing": ""
+    },
+    {
+     "urlPathAndQuery": "/private/",
+     "title": "Private page",
+     "h1": "Private",
+     "description": "Private",
+     "deniedByRobotsTxt": "false",
+     "robotsIndex": "0",
+     "indexing": ""
+    },
+    {
+     "urlPathAndQuery": "/a/",
+     "title": "Same title",
+     "h1": "A",
+     "description": "Desc a",
+     "deniedByRobotsTxt": "false",
+     "robotsIndex": "1",
+     "indexing": ""
+    },
+    {
+     "urlPathAndQuery": "/b/",
+     "title": "Same title",
+     "h1": "B",
+     "description": "",
+     "deniedByRobotsTxt": "false",
+     "robotsIndex": "1",
+     "indexing": ""
+    }
+   ]
+  },
+  "redirects": {
+   "aplCode": "redirects",
+   "rows": []
+  }
+ }
+}

@@ -17,7 +17,7 @@ Sources: Security Issues report (support.google.com/webmasters/answer/9044101), 
 5. **Close the entry vector.** Patch the CMS, plugin or PHP, remove unused components, fix permissions. Check logs to find how they got in (`scripts/bot_log_check.py` shows crawler traffic).
 6. **Return 410 for spam URLs** that the attacker created. Collect them from GSC and `scripts/wayback_urls.py`.
 7. **Request review** in Security Issues with a write-up: the exact issue, the steps taken and the outcome (templates/reconsideration-request.md). Do not resubmit while one is pending. Reviews take days to weeks.
-8. **Monitor for 30 days:** Security Issues, Manual actions, `site:` results, new users and files, logs, uptime.
+8. **Monitor for 30 days:** Security Issues, Manual actions, `site:` results, new users and files, logs, uptime. Ongoing monitors and alert routing: templates/site-health-monitoring.md.
 
 ## Manual actions
 Look up the action in templates/manual-action-lookup.md (all types on support.google.com/webmasters/answer/9044175). Fix every affected page, make pages crawlable, then request review and describe the fix. Site reputation abuse is on the spam policy list (references/25).

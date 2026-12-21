@@ -39,3 +39,12 @@
 - Banned words or phrases:
 - Spelling (Australian English unless told otherwise) and voice notes:
 - Publishing pace the owner is comfortable with (no universal rate; see references/20):
+
+## Multiple locations and franchises (skip for one location; see references/33)
+- Number of locations and location map file (copy templates/location-map.csv):
+- Corporate owned, franchised or both:
+- Who owns each Business Profile and domain, and where that is written down:
+- Business group name and primary owner:
+- Store code pattern:
+- Store-locator page URL:
+- Who approves local posts and review replies:

@@ -35,3 +35,10 @@ The Bing index feeds Copilot. Set up Bing Webmaster Tools (it can import from Se
 - Key file: 8 to 128 letters, digits or dashes, saved as KEY.txt in the site root, holding only the key.
 - URL Submission API limits vary by site: read the live figure with `bing_wmt.py quota SITE`.
 - Microsoft's notice retires the legacy SOAP and XML (POX) APIs on 31 August 2026. The script uses the JSON endpoint.
+
+## Rank tracking
+Free option: SerpBear, self-hosted, fed by a licensed SERP API (integrations/serpbear.md).
+- Track only the top 5 to 10 money keywords, weekly. 10 keywords weekly is about 43 searches a month per client. The SerpApi free plan (250 a month across all clients) covers about 5 clients, with nothing left for clustering.
+- Never use SerpBear's proxy mode or direct scraping of Google.
+- Its searches share the free quota in the usage ledger (`CLINTON_SEO_LEDGER`, templates/api-usage-ledger.csv): add the month's figure there.
+- Reports: Search Console average position and clicks come first. A tracked position is one sample from one place and device. Map pack visibility is a geo grid job.
