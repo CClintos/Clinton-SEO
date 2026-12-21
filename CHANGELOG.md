@@ -1,6 +1,24 @@
 # Changelog
 
 ## Unreleased (v2.4.0)
+- C5: seo_diff.py now applies 17 drift rules in three severities, keeps per-URL history and refuses cut-off fetches.
+- C5: new change_impact.py measures a change against unchanged control pages (difference-in-differences with a bootstrap interval).
+- C6: performance_check.py reads CrUX field data (URL then origin), 40-period history and LCP subparts, takes the median of 3 lab runs and picks one URL per template from crawl.csv.
+- C7: schema_validate.py checks nested nodes and @type arrays against Google's required properties, plus placeholders, dates, @id consistency and visible NAP.
+- C7: optional opt-in Claude Code hook (integrations/schema_hook.py) checks JSON-LD after Edit or Write.
+- C11: added link_verify.py, links_merge.py, mentions_check.py and disavow_build.py.
+- C13: added lead_to_ga4.py (dry run by default), clarity_snapshot.py, gbp_report.py and monthly_report.py; lead_report.py gained currency, AI assistant segment, reconciliation and spam exclusion; the monthly report template is now filled by script.
+- D4: added bing_wmt.py; indexnow.py now batches up to 10,000 URLs, reads a list, sitemap or seo_diff snapshots, explains status codes and hides the key; added a Bing section to references/08.
+- C8: check_copy gains --claims, --unicode, --phrases, --fix and --readability; html_check checks images and likely LCP hints; conversion_check checks privacy link, collection notice, opt-in, spam control, price wording and can render JavaScript forms.
+- C9: new bot_log_check.py reports search and AI bot hits from combined access logs, with DNS checks for Googlebot and Bingbot.
+- C10: new wayback_urls.py lists archived URLs and redirect_map.py proposes redirects for owner approval.
+- B11: new reference 25 on links, digital PR and mentions, with link prospect, outreach, expert and journalist templates; reference 07 now points to it.
+- B12: new site migration reference 26 and migration runbook, including the auDA registrant check.
+- B13: new security and recovery reference 27 with manual action, traffic drop and reconsideration templates.
+- B18: industry playbooks rebuilt to one fixed structure, with new playbooks for automotive, beauty and wellness, cleaning, childcare, education and tutoring, NDIS providers, veterinary, removalists, landscaping and pest control.
+- C3: added geo_grid.py, nap_compare.py, review_velocity.py and osm_competitors.py, a geo-grid log template and a list of free ways to see the local results page from a location.
+- B15: added JavaScript, mobile parity, pagination and filter checks, a WordPress INP fix SOP, a web-vitals GA4 snippet, an accessibility quick-wins template and Chrome DevTools MCP notes.
+- B23: added references/34 (Google free surfaces), JobPosting, Event and WebSite snippets, and scripts/title_rewrite_check.py.
 - B5: reputation and reviews reference, request and reply templates, tracker, Australian platform list. CR-12, CR-27, CR-28.
 - B21: Business Profile eligibility rules and competitor spam process with owner approval, report log. CR-43.
 - D2: connected data-source detection, shared usage ledger with caps (scripts/_common.py ledger_check and ledger_append), data-source checklist.

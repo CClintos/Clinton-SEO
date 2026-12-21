@@ -37,3 +37,27 @@ New page: delete it and remove sitemap, llms.txt, cards and links. Edited page: 
 
 ## Dated content
 Date driven guides need a day-of check (rewrite wording like "about a month away"), and a past tense rewrite after the date passes. Recheck legal and price facts on publishing day.
+
+## Drift check around every change
+1. Before: `python scripts/seo_diff.py snap URL... --out before.json` (add `--history DIR` to keep a record per URL, `--perf perf.json` to include speed figures from `performance_check.py --save`).
+2. After publishing: snap again to `after.json`, then `seo_diff.py diff before.json after.json`.
+3. CRITICAL (schema, H1 or title removed, canonical changed or removed, noindex added, H1 mostly rewritten, page now 4xx or 5xx): fix or roll back the same day. WARNING (title, description, schema or social tags changed, speed clearly worse): confirm it was meant. INFO: note it.
+4. A refused snapshot (cut-off or failed fetch) means no baseline exists. Fix the fetch first.
+
+## Did the change work?
+Wait five weeks (a 7 day gap, then 28 days), export Search Console by date and page, then run:
+`python scripts/change_impact.py data.csv --change-date YYYY-MM-DD --treated URL --exclude OTHER_EDITED_PAGES`
+It compares the changed pages with similar unchanged pages. Report "inconclusive" as inconclusive. Small sites have few control pages, so the intervals are wide. Season, tracking changes and Google updates can still explain a result.
+
+## Speed figures
+`performance_check.py` prints field data (real Chrome visits, what Google assesses) and lab data (a simulated load) separately. Good up to: LCP 2.5 s, INP 200 ms, CLS 0.1. Poor above: LCP 4.0 s, INP 500 ms, CLS 0.25. If it says "insufficient field data, lab only", tell the client that and do not quote a field number. The trend label (improving, stable, degrading) is our own rule of thumb.
+
+For a longer history than the CrUX History API's 40 weekly periods, the public CrUX BigQuery dataset holds monthly, origin-level figures. Run it in the client's or your own BigQuery project; the first 1 TiB of queries a month is free (checked 2026-12-22; sandbox limits unverified). Set a maximum bytes billed. The scripts do not use it. In the query below the `p75_inp` and `p75_cls` column names and the `'phone'` value are (unverified): check the table schema first.
+
+```sql
+SELECT yyyymm, device, p75_lcp, p75_inp, p75_cls
+FROM `chrome-ux-report.materialized.device_summary`
+WHERE origin = 'https://www.example.com.au' AND device = 'phone'
+ORDER BY yyyymm DESC
+LIMIT 24;
+```

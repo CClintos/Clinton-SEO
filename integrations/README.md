@@ -18,3 +18,18 @@ The skill works with no connections (free standalone mode): CSV exports, the cra
 Never store API keys, tokens or client data in this repository. Use environment variables (for example PSI_API_KEY) or the local MCP configuration.
 
 Free limits, sign-up needs and links for every tool, plus a quota cheat-sheet: references/02-free-tool-stack.md.
+
+Optional performance tracing: integrations/chrome-devtools-mcp.md.
+
+## Schema check hook (optional, off by default)
+
+`schema_hook.py` runs `scripts/schema_validate.py` after Claude Code edits or writes an `.html`, `.htm` or `.jsonld` file. Critical errors (unparseable JSON, placeholders, a missing property Google requires) exit 2 so Claude reads them. Warnings are passed as context. Nothing is blocked or undone, and files with no JSON-LD are ignored.
+
+It changes your Claude Code settings, so install it only if you want it:
+
+1. Copy the `hooks` block from `claude-hooks.example.json` into the project's `.claude/settings.json` (or `~/.claude/settings.json` for every project). Merge it with any hooks already there.
+2. Replace `/ABSOLUTE/PATH/TO/clinton-seo` with the folder where the skill is installed. On Windows use forward slashes, for example `C:/Users/you/.claude/skills/clinton-seo/integrations/schema_hook.py`.
+3. Set `command` to the Python that works in your terminal: `python` or `py` on Windows, `python3` on macOS and Linux.
+4. Check it: edit a test page that has `"name":"[Business Name]"` in its JSON-LD. Claude should report the placeholder.
+
+To remove it, delete the block. Files such as `templates/jsonld-snippets.html` hold placeholders on purpose, so expect them to be reported.

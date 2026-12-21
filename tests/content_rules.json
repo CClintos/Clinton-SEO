@@ -131,6 +131,15 @@
   "note": "gate lists the unique data point options and the launch batch field"
  },
  {
+  "id": "CR-10",
+  "wp": "B18",
+  "glob": "playbooks/industries/*.md",
+  "mode": "present",
+  "flags": "i",
+  "pattern": "^## Compliance$|## Compliance\\n",
+  "note": "per-file heading check is in docs3_tests.py"
+ },
+ {
   "id": "CR-12",
   "wp": "B5",
   "glob": "templates/review-request-templates.md",
@@ -343,6 +352,381 @@
   "note": "CR-33"
  },
  {
+  "id": "CR-34-01",
+  "wp": "B11",
+  "glob": "references/25-links-and-digital-pr.md",
+  "mode": "present",
+  "flags": "i",
+  "pattern": "\\| Red \\| Link spam",
+  "note": "CR-34"
+ },
+ {
+  "id": "CR-34-02",
+  "wp": "B11",
+  "glob": "references/25-links-and-digital-pr.md",
+  "mode": "present",
+  "flags": "i",
+  "pattern": "Expired domain abuse",
+  "note": "CR-34"
+ },
+ {
+  "id": "CR-34-03",
+  "wp": "B11",
+  "glob": "references/25-links-and-digital-pr.md",
+  "mode": "present",
+  "flags": "i",
+  "pattern": "Site reputation policy",
+  "note": "CR-34"
+ },
+ {
+  "id": "CR-34-04",
+  "wp": "B11",
+  "glob": "references/25-links-and-digital-pr.md",
+  "mode": "present",
+  "flags": "i",
+  "pattern": "Hacked content",
+  "note": "CR-34"
+ },
+ {
+  "id": "CR-34-05",
+  "wp": "B11",
+  "glob": "references/25-links-and-digital-pr.md",
+  "mode": "present",
+  "flags": "i",
+  "pattern": "private blog networks",
+  "note": "CR-34"
+ },
+ {
+  "id": "CR-34-06",
+  "wp": "B11",
+  "glob": "references/25-links-and-digital-pr.md",
+  "mode": "present",
+  "flags": "i",
+  "pattern": "100,000 lines",
+  "note": "CR-34"
+ },
+ {
+  "id": "CR-34-07",
+  "wp": "B11",
+  "glob": "references/25-links-and-digital-pr.md",
+  "mode": "present",
+  "flags": "i",
+  "pattern": "2 MB",
+  "note": "CR-34"
+ },
+ {
+  "id": "CR-34-08",
+  "wp": "B11",
+  "glob": "references/25-links-and-digital-pr.md",
+  "mode": "present",
+  "flags": "i",
+  "pattern": "2,048 characters",
+  "note": "CR-34"
+ },
+ {
+  "id": "CR-34-09",
+  "wp": "B11",
+  "glob": "references/25-links-and-digital-pr.md",
+  "mode": "present",
+  "flags": "i",
+  "pattern": "replaces the old list",
+  "note": "CR-34"
+ },
+ {
+  "id": "CR-34-10",
+  "wp": "B11",
+  "glob": "references/25-links-and-digital-pr.md",
+  "mode": "present",
+  "flags": "i",
+  "pattern": "Domain properties are not supported",
+  "note": "CR-34"
+ },
+ {
+  "id": "CR-34-11",
+  "wp": "B11",
+  "glob": "references/25-links-and-digital-pr.md",
+  "mode": "present",
+  "flags": "i",
+  "pattern": "UTF-8",
+  "note": "CR-34"
+ },
+ {
+  "id": "CR-34-12",
+  "wp": "B11",
+  "glob": "references/25-links-and-digital-pr.md",
+  "mode": "present",
+  "flags": "i",
+  "pattern": "we never buy links",
+  "note": "CR-34"
+ },
+ {
+  "id": "CR-34-13",
+  "wp": "B11",
+  "glob": "references/25-links-and-digital-pr.md",
+  "mode": "present",
+  "flags": "i",
+  "pattern": "rel=\"sponsored\"",
+  "note": "CR-34"
+ },
+ {
+  "id": "CR-34-20",
+  "wp": "B11",
+  "glob": "templates/outreach-templates.md",
+  "mode": "present",
+  "flags": "i",
+  "pattern": "unsubscribe",
+  "note": "opt-out line"
+ },
+ {
+  "id": "CR-34-21",
+  "wp": "B11",
+  "glob": "templates/outreach-templates.md",
+  "mode": "present",
+  "flags": "i",
+  "pattern": "ABN \\[ABN\\]",
+  "note": "sender ID"
+ },
+ {
+  "id": "CR-34-22",
+  "wp": "B11",
+  "glob": "templates/outreach-templates.md",
+  "mode": "absent",
+  "flags": "i",
+  "pattern": "(we will pay|fee) for (a|the) (dofollow |followed )?link",
+  "note": "no paying for followed links"
+ },
+ {
+  "id": "CR-35-01",
+  "wp": "B12",
+  "glob": "templates/migration-runbook.md",
+  "mode": "present",
+  "flags": "i",
+  "pattern": "URL inventory",
+  "note": "CR-35"
+ },
+ {
+  "id": "CR-35-02",
+  "wp": "B12",
+  "glob": "templates/migration-runbook.md",
+  "mode": "present",
+  "flags": "i",
+  "pattern": "GA4 landing pages",
+  "note": "CR-35"
+ },
+ {
+  "id": "CR-35-03",
+  "wp": "B12",
+  "glob": "templates/migration-runbook.md",
+  "mode": "present",
+  "flags": "i",
+  "pattern": "backlinks",
+  "note": "CR-35"
+ },
+ {
+  "id": "CR-35-04",
+  "wp": "B12",
+  "glob": "templates/migration-runbook.md",
+  "mode": "present",
+  "flags": "i",
+  "pattern": "no mass redirects to home",
+  "note": "CR-35"
+ },
+ {
+  "id": "CR-35-05",
+  "wp": "B12",
+  "glob": "templates/migration-runbook.md",
+  "mode": "present",
+  "flags": "i",
+  "pattern": "redirect_check",
+  "note": "CR-35"
+ },
+ {
+  "id": "CR-35-06",
+  "wp": "B12",
+  "glob": "templates/migration-runbook.md",
+  "mode": "present",
+  "flags": "i",
+  "pattern": "Change of Address",
+  "note": "CR-35"
+ },
+ {
+  "id": "CR-35-07",
+  "wp": "B12",
+  "glob": "templates/migration-runbook.md",
+  "mode": "present",
+  "flags": "i",
+  "pattern": "at least 1 year",
+  "note": "CR-35"
+ },
+ {
+  "id": "CR-35-08",
+  "wp": "B12",
+  "glob": "templates/migration-runbook.md",
+  "mode": "present",
+  "flags": "i",
+  "pattern": "Keep the old domain registered",
+  "note": "CR-35"
+ },
+ {
+  "id": "CR-35-09",
+  "wp": "B12",
+  "glob": "templates/migration-runbook.md",
+  "mode": "present",
+  "flags": "i",
+  "pattern": "auDA registrant check",
+  "note": "CR-35"
+ },
+ {
+  "id": "CR-36-01",
+  "wp": "B13",
+  "glob": "references/27-security-and-recovery.md",
+  "mode": "present",
+  "flags": "i",
+  "pattern": "1\\. \\*\\*Contain",
+  "note": "CR-36"
+ },
+ {
+  "id": "CR-36-02",
+  "wp": "B13",
+  "glob": "references/27-security-and-recovery.md",
+  "mode": "present",
+  "flags": "i",
+  "pattern": "2\\. \\*\\*Remove unknown",
+  "note": "CR-36"
+ },
+ {
+  "id": "CR-36-03",
+  "wp": "B13",
+  "glob": "references/27-security-and-recovery.md",
+  "mode": "present",
+  "flags": "i",
+  "pattern": "3\\. \\*\\*Detect cloaking",
+  "note": "CR-36"
+ },
+ {
+  "id": "CR-36-04",
+  "wp": "B13",
+  "glob": "references/27-security-and-recovery.md",
+  "mode": "present",
+  "flags": "i",
+  "pattern": "4\\. \\*\\*Clean",
+  "note": "CR-36"
+ },
+ {
+  "id": "CR-36-05",
+  "wp": "B13",
+  "glob": "references/27-security-and-recovery.md",
+  "mode": "present",
+  "flags": "i",
+  "pattern": "5\\. \\*\\*Close the entry",
+  "note": "CR-36"
+ },
+ {
+  "id": "CR-36-06",
+  "wp": "B13",
+  "glob": "references/27-security-and-recovery.md",
+  "mode": "present",
+  "flags": "i",
+  "pattern": "6\\. \\*\\*Return 410",
+  "note": "CR-36"
+ },
+ {
+  "id": "CR-36-07",
+  "wp": "B13",
+  "glob": "references/27-security-and-recovery.md",
+  "mode": "present",
+  "flags": "i",
+  "pattern": "7\\. \\*\\*Request review",
+  "note": "CR-36"
+ },
+ {
+  "id": "CR-36-08",
+  "wp": "B13",
+  "glob": "references/27-security-and-recovery.md",
+  "mode": "present",
+  "flags": "i",
+  "pattern": "8\\. \\*\\*Monitor",
+  "note": "CR-36"
+ },
+ {
+  "id": "CR-36-09",
+  "wp": "B13",
+  "glob": "references/27-security-and-recovery.md",
+  "mode": "present",
+  "flags": "i",
+  "pattern": "never request review before the fix is complete",
+  "note": "CR-36"
+ },
+ {
+  "id": "CR-36-10",
+  "wp": "B13",
+  "glob": "references/27-security-and-recovery.md",
+  "mode": "present",
+  "flags": "i",
+  "pattern": "Ownership boundary",
+  "note": "CR-36"
+ },
+ {
+  "id": "CR-36-11",
+  "wp": "B13",
+  "glob": "references/27-security-and-recovery.md",
+  "mode": "present",
+  "flags": "i",
+  "pattern": "non-commercial",
+  "note": "CR-36"
+ },
+ {
+  "id": "CR-36-12",
+  "wp": "B13",
+  "glob": "references/27-security-and-recovery.md",
+  "mode": "present",
+  "flags": "i",
+  "pattern": "forbid commercial use",
+  "note": "CR-36"
+ },
+ {
+  "id": "CR-37",
+  "wp": "B15",
+  "glob": "references/15-conversion-optimisation.md",
+  "mode": "present",
+  "flags": "i",
+  "pattern": "Start with field data",
+  "note": "INP SOP starts from field data"
+ },
+ {
+  "id": "CR-37b",
+  "wp": "B15",
+  "glob": "templates/accessibility-quick-wins.md",
+  "mode": "present",
+  "flags": "i",
+  "pattern": "Automated checks miss many issues",
+  "note": "a11y limits stated"
+ },
+ {
+  "id": "CR-37c",
+  "wp": "B15",
+  "glob": [
+   "references/**/*.md",
+   "templates/**/*",
+   "playbooks/**/*.md",
+   "integrations/*.md"
+  ],
+  "mode": "only_with",
+  "flags": "i",
+  "pattern": "accessibility (overlay|widget)",
+  "note": "overlays are never recommended",
+  "with": "\\bnot\\b|never"
+ },
+ {
+  "id": "CR-40",
+  "wp": "B18",
+  "glob": "playbooks/industries/*.md",
+  "mode": "absent",
+  "flags": "i",
+  "pattern": "## Compliance and claims check",
+  "note": "old one-line compliance stub heading; per-file bullet check is in docs3_tests.py"
+ },
+ {
   "id": "CR-42",
   "wp": "B20",
   "glob": "references/16-lead-tracking-and-attribution.md",
@@ -368,6 +752,88 @@
   "flags": "i",
   "pattern": "(?s)owner approval first.*Business Redressal Complaint Form",
   "note": "CR-43"
+ },
+ {
+  "id": "CR-45",
+  "wp": "B23",
+  "glob": "references/34-google-free-surfaces.md",
+  "mode": "only_with",
+  "flags": "i",
+  "pattern": "HotDoc|OpenTable|TheFork",
+  "note": "AU booking availability claims are labelled",
+  "with": "unverified"
+ },
+ {
+  "id": "CR-45b",
+  "wp": "B23",
+  "glob": "references/34-google-free-surfaces.md",
+  "mode": "present",
+  "flags": "i",
+  "pattern": "Australia is not listed on Google's region list",
+  "note": "do not promise Google jobs results in AU"
+ },
+ {
+  "id": "CR-47",
+  "wp": "C3",
+  "glob": "references/17-advanced-local-seo.md",
+  "mode": "present",
+  "flags": "i",
+  "pattern": "Ad Preview and Diagnosis",
+  "note": "free local-SERP list: Ad Preview"
+ },
+ {
+  "id": "CR-47x",
+  "wp": "C3",
+  "glob": "references/17-advanced-local-seo.md",
+  "mode": "present",
+  "flags": "i",
+  "pattern": "BrightLocal Local Search Results Checker",
+  "note": "free local-SERP list: BrightLocal"
+ },
+ {
+  "id": "CR-47xx",
+  "wp": "C3",
+  "glob": "references/17-advanced-local-seo.md",
+  "mode": "present",
+  "flags": "i",
+  "pattern": "Whitespark Free Local Ranking Checker[^\\n]*unverified",
+  "note": "Whitespark listed with its limits labelled"
+ },
+ {
+  "id": "CR-47xxx",
+  "wp": "C3",
+  "glob": "references/17-advanced-local-seo.md",
+  "mode": "present",
+  "flags": "i",
+  "pattern": "GMB Everywhere[^\\n]*unverified",
+  "note": "GMB Everywhere limits labelled"
+ },
+ {
+  "id": "CR-47xxxx",
+  "wp": "C3",
+  "glob": "references/17-advanced-local-seo.md",
+  "mode": "present",
+  "flags": "i",
+  "pattern": "GridRankTracker[^\\n]*unverified",
+  "note": "GridRankTracker labelled third-party"
+ },
+ {
+  "id": "CR-47xxxxx",
+  "wp": "C3",
+  "glob": "references/17-advanced-local-seo.md",
+  "mode": "present",
+  "flags": "i",
+  "pattern": "Keyword Surfer[^\\n]*estimate",
+  "note": "Keyword Surfer volumes labelled estimates"
+ },
+ {
+  "id": "CR-49",
+  "wp": "D4",
+  "glob": "references/08-measurement.md",
+  "mode": "present",
+  "flags": "i",
+  "pattern": "compare against up to 2 other sites \\(per research",
+  "note": "Bing compare wording matches B11"
  },
  {
   "id": "CR-50",
@@ -624,5 +1090,23 @@
   "flags": "i",
   "pattern": "upstream verified 2026-12-02.*localseoskills|localseoskills.*upstream verified 2026-12-02",
   "note": "attribution header with upstream verified date"
+ },
+ {
+  "id": "CR-C6-01",
+  "wp": "C6",
+  "glob": "references/06-publish-and-safety.md",
+  "mode": "present",
+  "flags": "i",
+  "pattern": "insufficient field data, lab only",
+  "note": "no field number is quoted without field data"
+ },
+ {
+  "id": "CR-C7-01",
+  "wp": "C7",
+  "glob": "integrations/README.md",
+  "mode": "present",
+  "flags": "i",
+  "pattern": "off by default",
+  "note": "the schema hook is opt-in only"
  }
 ]

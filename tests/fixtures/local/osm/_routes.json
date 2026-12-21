@@ -1,0 +1,3 @@
+{"/api/interpreter": {"status": 200, "file": "overpass.json"},
+ "/search": {"status": 200, "file": "search.json"},
+ "/busy": {"status": 429, "body": "slow down"}}

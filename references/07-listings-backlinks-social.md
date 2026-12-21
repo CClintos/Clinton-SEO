@@ -9,10 +9,7 @@
 - Platform features change: check the live profile or help page before recommending a feature. Current status of the main local platforms: references/17 (Platform status).
 
 ## Backlinks
-- Real gaps are clean local directories, associations, sponsorships, local media, supplier or customer pages (with consent), and expert quotes.
-- Use a free backlink checker on 2 to 3 competitors to find where they are linked and who is gettable. Ignore spam links; disavow only with clear evidence.
-- Expert media: register a named expert on free journalist request platforms, respond fast, write answers yourself (no AI written text if the platform bans it), no paid mentions.
-- Publish one useful, ungated resource (checklist PDF, annual report) that others cite.
+Link risk, disavow, free backlink sources, outreach, journalist requests and the local link catalogue are in references/25-links-and-digital-pr.md. Site moves that lose links: references/26. Hacked links: references/27. Rule: we never buy links.
 
 ## Reviews
 - Owner asks real customers directly (do not ask again if already running). Do not buy, incentivise or gate reviews. Reply to every review in plain words without naming clients unless the client already did.

@@ -62,3 +62,21 @@ Only needed for scripted access; the profile itself is managed in the app. Per G
 3. Escalate serious or repeated fraud on name, phone or website with Google's Business Redressal Complaint Form (https://support.google.com/business/contact/business_redressal_form). Google does not guarantee action or send updates.
 4. Log each report in templates/gbp-spam-report-log.csv and recheck after 2 to 4 weeks.
 5. Never mass-report, never report on suspicion alone, and never report a competitor's genuine reviews.
+
+## See the local SERP from a location
+All manual: no scraping and no automated queries against Google. These are viewers or small samples, so record what you see. Get the owner's consent before entering a client into a third-party tool. Vendor terms checked 2026-12-22 unless marked.
+
+| Option | Use it for | Free terms |
+|---|---|---|
+| Google Ads Ad Preview and Diagnosis | See the results page for a set location, language and device without recording ad impressions | Needs a Google Ads account |
+| BrightLocal Local Search Results Checker (https://www.brightlocal.com/local-search-results-checker/) | Google results from a chosen location, Australia included | 3 searches a day without a subscription |
+| Whitespark Free Local Ranking Checker (https://freelocalrankingchecker.com/) | Builds a Google search link for a chosen location | Free; limits not stated (unverified) |
+| GMB Everywhere (Chrome extension) | Competitors' primary and secondary categories on Google Maps | Category view free; limits on other tools (unverified) |
+| GTrack (https://wiremo.co/google-maps-rank-tracker) | Small geo grids | 200 scan credits a month, grids up to 5x5, one credit per point per keyword |
+| GridRankTracker | Small geo grids | 1 project, 100 lifetime credits (third-party, unverified) |
+| Keyword Surfer (Chrome extension) | Volume estimates beside the results; label them third-party estimates | Free |
+| Local Falcon | Baseline grid | 100 credits on signup, 1 per grid point (seen 2026-12-20) |
+
+**Repeatable sample:** `python scripts/geo_grid.py generate --lat L --lng L --radius 5 --size 5 --keyword "term" --out grid.csv`, check each link in a private window, fill `position` ("-" = not in the first 20), then `geo_grid.py score grid.csv`. Radius: urban 2-5 km, suburban 5-10, rural 10-25. The same grid and term each time, reported as a sample. `score --import` reads another tool's CSV with latitude, longitude and rank columns. A blank log is templates/geo-grid-log.csv.
+
+**Related scripts:** `nap_compare.py` (listings against templates/nap-matrix.csv), `review_velocity.py` (reviews a month, reply rate, competitor gap), `osm_competitors.py` (nearby businesses from OpenStreetMap; needs `--endpoint`, ODbL attribution, patchy coverage, no reviews).

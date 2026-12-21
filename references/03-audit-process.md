@@ -32,3 +32,22 @@ Check the Business Profile type first (storefront, service-area or hybrid: templ
 | Hacked, injected or abused sections | `--topic-check`: off-topic folders, spam words, language mismatches (candidates only) |
 Read the summary in this order: sitemap problems (listed but noindex, redirecting, 404, canonicalised elsewhere), redirect chains and loops, soft 404s, pages linked but missing from the sitemap, staging hosts, templated metadata. Then run `internal_links.py` (it resolves redirects first, so a page linked only through a redirect is not called an orphan). The script measures; you interpret, and every finding still gets a confidence label (references/20). Do not crawl a client's site while they are mid-migration or on weak hosting without agreeing a window.
 
+## JavaScript, mobile parity, pagination and filters
+Sources: Google Search Central JavaScript SEO basics, mobile-first, pagination and faceted navigation docs (CC BY 4.0, paraphrased; checked 2026-12-22).
+
+**Raw against rendered.** Fetch the HTML without JavaScript and compare it with the rendered page (`crawl_audit.py --rendered`, or the URL Inspection live test). Google renders pages that return 200, but the render can be delayed.
+- Title, canonical, main content and links should be in the raw HTML. A canonical added by script must match any canonical in the HTML, with only one on the page.
+- A `noindex` in the raw HTML can stop rendering, so script cannot reliably remove it.
+- Google finds links only in `<a href>`. Click handlers and `#/page` fragment links are not reliable: use real paths (History API).
+- Single-page apps: a "not found" view that returns 200 is a soft 404. Send it to a URL that returns 404, or add `noindex` to that view.
+
+**Mobile-first parity.** Google indexes the mobile version. Check it has the same main content, headings, title, description, image alt text, structured data and robots meta as desktop. Content that loads only after a tap, swipe or typing may not be seen. Do not block mobile CSS or JavaScript in robots.txt.
+
+**Pagination.**
+- Each page has its own URL (`?page=2`, not a `#` fragment) and its own self canonical. Never point the canonical of later pages at page 1.
+- Link to the next page with `<a href>`. Google no longer uses `rel=next` and `rel=prev`.
+- "Load more" and infinite scroll need crawlable page URLs behind them.
+
+**Filters (faceted navigation).**
+- Filtered views that should not rank: block them in robots.txt (canonical or `nofollow` are weaker).
+- Filtered views that should rank: join parameters with `&`, keep path filter order the same every time, no repeated filters, and return 404 (not a redirect) for combinations with no results and for pages past the end.

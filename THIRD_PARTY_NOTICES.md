@@ -34,6 +34,32 @@ This skill learns from other open source projects. Where code or substantial str
 
 **elmohq/elmo** (MIT): the AI mention measures in references/12 (name match, share of voice, position, cited domain classes), paraphrased. **claude-seo seo-geo and seo-agentic access policy** (AgriciDaniel, MIT): the AI crawler purpose table, corrected against vendor pages.
 
+**web-vitals by Google** (Apache-2.0): loaded at runtime by tracking/snippets/web-vitals.js; the snippet is our own and follows the library README's gtag field pattern. No library code copied.
+
+**Google Search Central and web.dev** (CC BY 4.0): paraphrased in references/03, references/15 and references/34.
+
+**chrome-devtools-mcp** (BSD-3-Clause), **axe-core** (MPL-2.0) and **pa11y** (LGPL-3.0): optional external tools only; nothing copied.
+
+**claude-seo** (MIT, AgriciDaniel): geo-grid point method and metrics (maps-geo-grid.md), NAP severity grading (seo-maps), Overpass tag query shapes (maps-free-apis.md) adapted in geo_grid.py, nap_compare.py and osm_competitors.py.
+
+**cablate/mcp-google-map** (MIT): ARP, ATRP and SoLV metric definitions.
+
+**OpenStreetMap contributors** (ODbL): data returned by osm_competitors.py; the script prints the attribution.
+
+**coreyhaines31/marketingskills** (MIT, copyright 2025 Corey Haines): link-building risk policy, prospecting, outreach templates and tactics, adapted and localised in references/25 and templates/outreach-templates.md.
+
+**claude-seo** (MIT, AgriciDaniel): free backlink source rule, stack and CVE exposure check, Git publish flow, and ideas from parasite_risk and domain_history, adapted in references/25, 26 and 27.
+
+**claude-seo content_verify.py and content_humanize.py** (AgriciDaniel, MIT): claim patterns, the invisible-character lists with the emoji and script joiner rules, and part of the phrase swap list, adapted in scripts/check_copy.py.
+
+**textstat** (MIT): the published Flesch Reading Ease and Flesch-Kincaid grade formulas in scripts/check_copy.py; the syllable estimate is ours, no code copied.
+
+**claude-seo seo-drift comparison rules** (AgriciDaniel, MIT): the 17 drift rules and severities in scripts/seo_diff.py, reimplemented.
+
+**claude-seo hooks/hooks.json and validate-schema.py** (AgriciDaniel, MIT): the PostToolUse hook pattern and placeholder checks adapted in integrations/schema_hook.py and scripts/schema_validate.py.
+
+**claude-seo crux_history.py and lcp_subparts.py** (MIT) and **avansaber/seo-monster** (MIT): ideas only for performance_check.py and change_impact.py.
+
 **claude-seo maps-gbp-checklist** (AgriciDaniel, MIT, see above) and **seo-local SKILL** (SAB signals and the 0 to 100 local weights): templates/gbp-scorecard.md and scripts/gbp_score.py, adapted with the Q&A field marked not applicable, industry multipliers left out, and the weights labelled an upstream heuristic. **localseoskills gbp-suspension-recovery** (MIT): the one-change-at-a-time idea in the suspension steps in references/17.
 
 **claude-seo quality gates** (AgriciDaniel, MIT, see above): the location page warning and stop levels and uniqueness targets in templates/location-page-gate.md, adapted and labelled as an upstream heuristic.

@@ -112,5 +112,97 @@ Authoritative sources behind the rule corrections in references/20. Re-check a p
 | Defamation: corporations, serious harm, concerns notice; NT adopted, WA bill | https://www.legislation.qld.gov.au/view/whole/html/inforce/current/act-2005-055 | Review legal notes (B5) | Partly confirmed (WA, NT secondary) | 2026-12-22 content |
 | ProductReview plans and trial eligibility | https://www.productreview.com.au/for-businesses/brand-management/plans-and-features | Review platforms (B5) | Confirmed | 2026-12-22 content |
 
+| INP thresholds | https://web.dev/articles/optimize-inp | Good 200 ms or less, poor over 500 ms, p75; field data first | Confirmed | 2026-12-22 content |
+| web-vitals library | https://github.com/GoogleChrome/web-vitals | Apache-2.0; v5 attribution IIFE URL; onLCP, onINP, onCLS; gtag pattern | Confirmed | 2026-12-22 content |
+| Chrome DevTools MCP | https://github.com/ChromeDevTools/chrome-devtools-mcp | BSD-3-Clause; plugin install; usage statistics on by default; CrUX calls; performance tools | Confirmed | 2026-12-22 content |
+| JavaScript SEO | https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics | Rendering queue, soft 404 in SPAs, no fragment URLs, noindex, canonical | Confirmed | 2026-12-22 content |
+| Mobile-first parity | https://developers.google.com/search/docs/crawling-indexing/mobile/mobile-sites-mobile-first-indexing | Content, metadata, structured data and robots parity | Confirmed | 2026-12-22 content |
+| Pagination | https://developers.google.com/search/docs/specialty/ecommerce/pagination-and-incremental-page-loading | Self canonical per page; rel next/prev not used by Google | Confirmed | 2026-12-22 content |
+| Faceted navigation | https://developers.google.com/crawling/docs/faceted-navigation | robots.txt blocking, filter order, 404 for empty combinations | Confirmed | 2026-12-22 content |
+| axe-core detection share | https://github.com/dequelabs/axe-core | MPL-2.0; vendor says about 57% of WCAG issues found automatically | Study | 2026-12-22 content |
+| pa11y | https://github.com/pa11y/pa11y | LGPL-3.0; pa11y 10 needs even Node 22.13+; --runner axe | Confirmed | 2026-12-22 content |
+| JobPosting | https://developers.google.com/search/docs/appearance/structured-data/job-posting | Required properties, expiry handling; Australia not on region list | Confirmed | 2026-12-22 content |
+| Indexing API scope | https://developers.google.com/search/apis/indexing-api/v3/quickstart | Job posting and livestream pages only | Confirmed | 2026-12-22 content |
+| Event markup | https://developers.google.com/search/docs/appearance/structured-data/event | Required properties; Australia (English) listed; no promotions | Confirmed | 2026-12-22 content |
+| Title links | https://developers.google.com/search/docs/appearance/title-link | Rewrite reasons and title practice | Confirmed | 2026-12-22 content |
+| Snippets | https://developers.google.com/search/docs/appearance/snippet | Snippets mostly from page content; no length limit | Confirmed | 2026-12-22 content |
+| Site names | https://developers.google.com/search/docs/appearance/site-names | WebSite name/url on domain or subdomain home page | Confirmed | 2026-12-22 content |
+| Favicon | https://developers.google.com/search/docs/appearance/favicon-in-search | Square, 8px minimum, over 48px recommended, crawlable | Confirmed | 2026-12-22 content |
+| Restaurant menu property | https://developers.google.com/search/docs/appearance/structured-data/local-business | menu URL for food establishments | Confirmed | 2026-12-22 content |
+| GBP bookings | https://support.google.com/business/answer/7475773 | Booking providers or own link; fees may apply | Confirmed | 2026-12-22 content |
+| GBP services | https://support.google.com/business/answer/9455399 | Price and description; no prices in custom names | Confirmed | 2026-12-22 content |
+| GBP product editor | https://support.google.com/business/answer/9124203 | Local stores with physical goods; Shopping ads policy | Confirmed | 2026-12-22 content |
+| Reserve with Google partners | https://www.google.com/maps/reserve/partners | OpenTable and TheFork listed; AU venue availability not stated | Confirmed | 2026-12-22 content |
+| Healthengine Google booking | https://healthengine.com.au/press/2025/02/06/boost-patient-bookings-with-healthengines-new-google-collaboration/ | Book Online button for AU practices (vendor announcement) | Consensus | 2026-12-22 content |
+
+| Nominatim use policy | https://operations.osmfoundation.org/policies/nominatim/ | 1 request a second, identifying User-Agent, caching, periodic requests strongly discouraged | Confirmed | 2026-12-22 |
+| Overpass fair use | https://dev.overpass-api.de/overpass-doc/en/preface/commons.html | About 10,000 requests and 1 GB a day guideline; run your own instance for app backends | Confirmed | 2026-12-22 |
+| BrightLocal checker | https://www.brightlocal.com/local-search-results-checker/ | Free, 3 searches a day without subscription, includes Australia | Confirmed | 2026-12-22 |
+| Whitespark checker | https://freelocalrankingchecker.com/ | Free tool building a location-set Google link; limits not stated | Confirmed (limits unverified) | 2026-12-22 |
+| GTrack free plan | https://wiremo.co/google-maps-rank-tracker | 200 scan credits a month, grids to 5x5 | Confirmed | 2026-12-22 |
+| Ad Preview and Diagnosis | https://support.google.com/google-ads/answer/148778 | Preview without recording impressions | Confirmed | 2026-12-22 |
+| Google Maps URLs | https://developers.google.com/maps/documentation/urls/get-started | Search action has no map-centre parameter, so the /@lat,lng URL form is undocumented | Confirmed | 2026-12-22 |
+
+| Card surcharging on eftpos, Mastercard and Visa not permitted from 1 Oct 2026; weekend, holiday and booking fees not affected | https://www.rba.gov.au/payments-and-infrastructure/review-of-retail-payments-regulation/2026-03/conclusions-paper/faqs/ | Hospitality and ecommerce playbooks | Confirmed | 2026-12-22 content |
+| NSW underquoting: price or range in residential ads from 17 Nov 2026; Statement of Information from 8 Feb 2027 | https://www.nsw.gov.au/ministerial-releases/start-dates-set-for-minns-labor-governments-new-underquoting-laws | Real estate playbook | Confirmed | 2026-12-22 content |
+| Victoria: Property Price Statement and reserve price publication from 1 Oct 2026 (conditions apply) | https://www.consumer.vic.gov.au/licensing-and-registration/estate-agents/new-changes-to-property-sales-and-underquoting-laws | Real estate playbook | Confirmed | 2026-12-22 content |
+| Australian Made logo on non-food goods only under licence | https://www.accc.gov.au/system/files/Country%20of%20origin%20claims%20and%20the%20ACL_2022.pdf | Manufacturing playbook (read through search summary only) | Evidence informed | 2026-12-22 link |
+
+| Spam policy headings: link spam, site reputation, expired domain abuse, hacked content; paid links need rel sponsored or nofollow | https://developers.google.com/search/docs/essentials/spam-policies | Link risk table, hacked-site procedure | Confirmed | 2026-12-22 content |
+| rel sponsored, ugc, nofollow | https://developers.google.com/search/docs/crawling-indexing/qualify-outbound-links | Outbound link qualification | Confirmed | 2026-12-22 content |
+| Disavow only for many artificial links with a manual action or likely one; UTF-8 or ASCII, 100,000 lines, 2 MB, 2,048 characters, replaces old list, no Domain properties | https://support.google.com/webmasters/answer/2648487 | Disavow decision tree | Confirmed | 2026-12-22 content |
+| Links report: 1,000 rows per table, exports to 100,000 rows | https://support.google.com/webmasters/answer/9049606 | Free backlink sources | Confirmed | 2026-12-22 content |
+| Qwoted free plan: 2 pitches a month, 2 hour delay | https://www.qwoted.com/pricing/ | Journalist platforms | Confirmed | 2026-12-22 content |
+| SourceBottle free plan: 10 keywords, call-outs; $25 per pitch, $65 a month | https://www.sourcebottle.com/pricing.asp | Journalist platforms | Confirmed | 2026-12-22 content |
+| Source of Sources is free | https://www.sourceofsources.com/ | Journalist platforms | Confirmed | 2026-12-22 content |
+| HARO free daily queries | https://www.helpareporter.com/ | Journalist platforms | Confirmed | 2026-12-22 content |
+| Featured acquired HARO (2025) and runs AI detection on pitches | https://www.newswire.ca/news-releases/featured-com-acquires-help-a-reporter-out-haro-from-cision-823809336.html | Journalist platforms (seen via search summary; page not fetched) | Evidence informed | 2026-12-22 link |
+| F5Bot free tier: Reddit, Hacker News, Lobsters | https://f5bot.com/ | Mention monitoring | Confirmed | 2026-12-22 content |
+| Talkwalker Alerts offered free | https://www.talkwalker.com/alerts | Mention monitoring | Confirmed | 2026-12-22 content |
+| OpenLinkProfiler online; signup needed; limits not published | https://www.openlinkprofiler.org/ | Free backlink sources | Confirmed | 2026-12-22 content |
+| Ahrefs free for verified sites; 1,000 backlinks and keywords visible | https://ahrefs.com/webmaster-tools | Free backlink sources | Confirmed | 2026-12-22 content |
+| Common Crawl web graph ranks, several GiB per file | https://commoncrawl.org/web-graphs | Free backlink sources | Confirmed | 2026-12-22 content |
+| ABS material generally CC BY 4.0 with exclusions | https://www.abs.gov.au/website-privacy-copyright-and-disclaimer | Data stories | Confirmed | 2026-12-22 content |
+| Site moves: redirects at least 1 year; up to 10 hops, keep chains short; one change at a time | https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes | Migration reference and runbook | Confirmed | 2026-12-22 content |
+| Change of Address: domain and subdomain moves only; every variant; 180 days | https://support.google.com/webmasters/answer/9370220 | Migration reference and runbook | Confirmed | 2026-12-22 content |
+| auDA licensing rules: eligibility and change of registrant (clauses 2.4, 2.13) | https://files.auda.org.au/documents/au-Licensing-Rules-July-2026.pdf | Registrant check | Confirmed | 2026-12-22 content |
+| auDA WHOIS | https://whois.auda.org.au/ | Registrant lookup | Confirmed | 2026-12-22 link |
+| Security Issues report: types and review process | https://support.google.com/webmasters/answer/9044101 | Hacked-site procedure | Confirmed | 2026-12-22 content |
+| Manual action types and reconsideration | https://support.google.com/webmasters/answer/9044175 | Manual action lookup | Confirmed | 2026-12-22 content |
+| Removing owners requires removing verification tokens | https://support.google.com/webmasters/answer/7687615 | Hacked-site step 2 | Confirmed | 2026-12-22 content |
+| web.dev hacked sites | https://web.dev/articles/hacked | Hacked-site procedure | Confirmed | 2026-12-22 content |
+| web.dev: how to tell if a site was hacked (cloaking checks) | https://web.dev/articles/how-do-i-know-if-my-site-was-hacked | Cloaking detection | Confirmed | 2026-12-22 content |
+| Debugging traffic drops | https://developers.google.com/search/docs/monitor-debug/debugging-search-traffic-drops | Traffic-drop triage | Confirmed | 2026-12-22 content |
+| Core updates: wait a week after rollout, compare with week before | https://developers.google.com/search/updates/core-updates | Traffic-drop triage | Confirmed | 2026-12-22 content |
+| Search Status Dashboard | https://status.search.google.com/ | Traffic-drop triage | Confirmed | 2026-12-22 content |
+| WordPress hardening (GPL-2.0, paraphrased) | https://developer.wordpress.org/advanced-administration/security/hardening/ | Hardening list | Confirmed | 2026-12-22 content |
+| WPScan API free tier 25 calls a day, non-commercial; CLI free | https://wpscan.com/pricing/ | Tool caveat | Confirmed | 2026-12-22 content |
+| Jetpack Protect free scanner plugin | https://jetpack.com/protect/ | Tool caveat | Confirmed | 2026-12-22 content |
+| SSL Labs API: no commercial use without permission | https://www.ssllabs.com/downloads/Qualys_SSL_Labs_Terms_of_Use.pdf | Tool caveat | Confirmed | 2026-12-22 content |
+| testssl.sh | https://testssl.sh/ | TLS test alternative | Confirmed | 2026-12-22 link |
+| Internet.nl | https://internet.nl/ | TLS test alternative | Confirmed | 2026-12-22 link |
+| NVD CVE lookup | https://nvd.nist.gov/ | Re-check CVEs before telling a client | Confirmed | 2026-12-22 link |
+| Internet Archive availability API | https://archive.org/help/wayback_api.php | Broken-link checks | Confirmed | 2026-12-22 link |
+| lychee link checker | https://github.com/lycheeverse/lychee | Broken-link checks | Confirmed | 2026-12-22 link |
+
+| Google crawler verification: reverse DNS to googlebot.com, google.com or googleusercontent.com, then forward-confirm | https://developers.google.com/crawling/docs/crawlers-fetchers/verify-google-requests | bot_log_check | Confirmed | 2026-12-22 content |
+| Google-Agent user agent token (user-triggered fetcher) | https://developers.google.com/crawling/docs/crawlers-fetchers/google-user-triggered-fetchers | bot_log_check bot list | Confirmed | 2026-12-22 content |
+| Bingbot verification: reverse DNS to search.msn.com, then forward-confirm | https://blogs.bing.com/webmaster/2012/08/31/how-to-verify-that-bingbot-is-bingbot | bot_log_check | Consensus (seen through search summary, page not fetched) | 2026-12-22 content |
+| Wayback CDX: 150,000 row default cap per query, showResumeKey and resumeKey paging, collapse, fl, filter | https://github.com/internetarchive/wayback/tree/master/wayback-cdx-server | wayback_urls.py | Confirmed | 2026-12-22 content |
+| Flesch-Kincaid constants 0.39, 11.8, 15.59 | https://github.com/textstat/textstat | check_copy --readability | Confirmed | 2026-12-22 content |
+
+| IndexNow: 10,000 URLs per POST, response codes, key file | https://www.indexnow.org/documentation | indexnow.py (D4) | Confirmed | 2026-12-22 content |
+| Bing Webmaster API key, JSON endpoint, response shape, SOAP and POX retirement | https://learn.microsoft.com/en-us/bingwebmaster/api-protocols ; https://learn.microsoft.com/en-us/bingwebmaster/getting-access ; https://learn.microsoft.com/en-us/dotnet/api/microsoft.bing.webmaster.api.interfaces.iwebmasterapi.geturllinks | bing_wmt.py (D4) | Confirmed in docs; not tested live | 2026-12-22 content |
+| GA4 Measurement Protocol: web parameters, 72 hour backdating, debug endpoint, 204 on bad payloads | https://developers.google.com/analytics/devguides/collection/protocol/ga4/sending-events?client_type=gtag ; https://developers.google.com/analytics/devguides/collection/protocol/ga4/validating-events?client_type=gtag | lead_to_ga4.py (C13) | Confirmed | 2026-12-22 content |
+| Clarity Data Export limits: 10 requests a project a day, 1 to 3 days, 3 dimensions, 1,000 rows | https://learn.microsoft.com/en-us/clarity/setup-and-installation/clarity-data-export-api | clarity_snapshot.py (C13) | Confirmed | 2026-12-22 content |
+| Business Profile Performance API: 300 QPM, access application, metric names | https://developers.google.com/my-business/content/limits ; https://developers.google.com/my-business/reference/performance/rest/v1/DailyMetric | gbp_report.py (C13) | Confirmed | 2026-12-22 content |
+| Disavow file limits | https://support.google.com/webmasters/answer/2648487 | disavow_build.py (C11) | Confirmed | 2026-12-22 content |
+
+| CrUX API | https://developer.chrome.com/docs/crux/api | POST records:queryRecord, key required, 150 queries a minute, LCP image subparts and TTFB metric names; 404 means no data (crux guides) | High | 2026-12-22 content |
+| CrUX History API | https://developer.chrome.com/docs/crux/history-api | up to 40 weekly 28 day periods, null for missing p75 | High | 2026-12-22 content |
+| CrUX BigQuery | https://developer.chrome.com/docs/crux/bigquery and https://cloud.google.com/bigquery/pricing | materialized.device_summary; first 1 TiB of queries a month free | High (p75_inp, p75_cls, device value unverified) | 2026-12-22 content |
+| Structured data required properties | https://developers.google.com/search/docs/appearance/structured-data/local-business (and job-posting, event, product-snippet, review-snippet) | required property map in schema_validate.py; self-serving reviews not eligible | High | 2026-12-22 content |
+| Claude Code hooks | https://code.claude.com/docs/en/hooks | PostToolUse stdin JSON, exit 2, additionalContext, exec form args | High | 2026-12-22 content |
+
 ## Related projects and what was actually used
 See THIRD_PARTY_NOTICES.md for licences and credit. Read in full for v2.1: coreyhaines31/marketingskills (CRO, form, conversion tracking snippets), EshaRana17/claude-seo-skill (keywords, brief), SiteOne Crawler and Lighthouse CI (README and configuration docs). AgriciDaniel/claude-seo was only seen in a summary; nothing taken. Keep one set of instructions in this skill to avoid contradictory guidance from overlapping skills.

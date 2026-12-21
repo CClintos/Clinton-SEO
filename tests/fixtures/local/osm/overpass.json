@@ -1,0 +1,5 @@
+{"elements":[
+{"type":"node","lat":-33.8100,"lon":151.1700,"tags":{"name":"Example Far Plumbing","craft":"plumber","phone":"+61 2 9000 0000"}},
+{"type":"way","center":{"lat":-33.8149,"lon":151.1668},"tags":{"name":"=Example Near Plumbing","craft":"plumber","website":"https://example.com.au"}},
+{"type":"node","lat":-33.8149,"lon":151.1668,"tags":{"craft":"plumber"}}
+]}

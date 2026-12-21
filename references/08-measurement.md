@@ -25,3 +25,13 @@ Compare year on year for seasonal businesses. Pick the next action from the bigg
 Lead with the result. Table of before and now. Say what is measured, what is inferred, what is unknown. Name next three actions. Template: templates/weekly-routine.md.
 
 GA4 check: templates/ga4-audit-checklist.md. Dashboard: templates/looker-studio-spec.md. Archive Search Console monthly (scripts/gsc_snapshot.py) so year-on-year reports survive the history limit.
+
+## Bing Webmaster Tools and IndexNow
+The Bing index feeds Copilot. Set up Bing Webmaster Tools (it can import from Search Console), then:
+- Weekly: crawl issues and query data (`scripts/bing_wmt.py crawl SITE`, `queries SITE`). The API key comes from BING_WEBMASTER_API_KEY, one key per user, verified sites only.
+- Monthly: inbound links (`bing_wmt.py links SITE`, then `--url PAGE`; merge exports with `scripts/links_merge.py`). Check AI Performance citations in the web screen.
+- Backlinks compare: the web screen lets you view backlinks to other sites and compare against up to 2 other sites (per research; this single wording is used everywhere in the skill). Confirm the limit in the live screen. It is a manual export: the API covers verified sites only.
+- After publishing: `scripts/indexnow.py HOST KEY --diff before.json after.json` (or `--sitemap URL --since DATE`). Send only changed, canonical, 200 pages. It does not notify Google. Up to 10,000 URLs a POST. 200 accepted, 202 key check pending, 403 key file wrong or missing, 422 URL not on the host or key mismatch, 429 too many requests.
+- Key file: 8 to 128 letters, digits or dashes, saved as KEY.txt in the site root, holding only the key.
+- URL Submission API limits vary by site: read the live figure with `bing_wmt.py quota SITE`.
+- Microsoft's notice retires the legacy SOAP and XML (POX) APIs on 31 August 2026. The script uses the JSON endpoint.

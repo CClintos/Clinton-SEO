@@ -28,6 +28,10 @@ Load only what the current task needs (SKILL.md router). Size budget: each file 
 | 23-au-compliance.md | Australian privacy, spam, consumer law, health, finance, migration, NDIS, trade licence and legal advertising rules (risk awareness, not legal advice) | Regulated or YMYL clients; tracking and email; pricing pages |
 | 22-au-local-market.md | Australian directories and registers, lead marketplaces, review and spam law, address and phone formats | Any Australian client; local mode; citations |
 | 24-reputation-and-reviews.md | Asking, replying, reporting reviews; platforms; legal notes | local, reputation |
+| 34-google-free-surfaces.md | Jobs, events, menus, bookings, GBP products, site name, favicon, title and snippet rewrites | hiring, venue events, booking or title rewrite questions |
+| 25-links-and-digital-pr.md | Link risk, disavow, free backlink sources, outreach, journalist requests | link building, digital PR, buying-links questions |
+| 26-site-migration.md | Redesigns, domain moves, redirects, registrant check | any migration or new domain |
+| 27-security-and-recovery.md | Hacked sites, manual actions, traffic drops, WordPress hardening | hacked, penalised or falling site |
 | 30-agency-ops.md | Access levels, onboarding, auDA domain check, offboarding | onboard; offboarding |
 | 31-paid-tools-and-trials.md | Paid tool prices, verdicts, buy triggers and trial rules | Any paid tool or trial question |
 | 32-free-keyword-research.md | Free keyword ladder with limits, volume tiers | keywords mode before any trial |

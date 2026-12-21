@@ -1,0 +1,6 @@
+source,name,address,phone,website,matches_canonical,mismatch_severity,fix_owner,date_checked
+canonical (ABN Lookup and ASIC),Example Plumbing Pty Ltd,"Unit 2, 10 Smith St, Lane Cove NSW 2066",02 9000 0000,https://example.com.au,,,,
+Google,Example Plumbing,"2/10 Smith Street, Lane Cove, New South Wales 2066, Australia",+61 2 9000 0000,,,,,
+Bing Places,Example Plumbing Sydney,"2/10 Smith St Lane Cove NSW 2066",0290000000,,,,,
+Apple Business,Example Plumbing,"12 Smith St Lane Cove NSW 2066",02 9000 0001,,,,,
+OSM,Example Plumbing,hidden,(02) 9000 0000,,,,,

@@ -61,3 +61,4 @@ Free first; decide with templates/call-tracking-decision.md. Never change the pr
 ## Privacy-first analytics
 Where a client will not use GA4: Umami (MIT; Cloud Hobby 100,000 events a month, 1 website, 6 months retention, seen 2026-12-22) before AGPL or GPL options.
 
+To send later stages to GA4 (`scripts/lead_to_ga4.py`), the register also needs `lead_id` and `ga4_client_id` (random ids, never a name, email or phone).

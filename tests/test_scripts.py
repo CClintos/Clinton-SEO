@@ -284,6 +284,738 @@ def ledger_refuses_over_cap():
 
 
 @test
+def title_rewrite_check_flags_rewrite():
+    fx = FIXTURES / "docs2"
+    out_file = tempdir() / "rewrites.csv"
+    run_script("title_rewrite_check.py", fx / "crawl.csv", fx / "serp.csv", "--out", out_file,
+               expect=["title rewritten 1, brand only 1, truncated 1, same 1", "REWRITTEN https://www.example.com.au/hot-water",
+                       "SERP URLs not in the crawl (not checked): 1", "meta description used 1"],
+               expect_not=["REWRITTEN https://www.example.com.au/gas", "REWRITTEN https://example.com.au/drains"])
+    rows = list(csv.DictReader(out_file.open(encoding="utf-8")))
+    assert [r["title_status"] for r in rows] == ["brand", "rewritten", "same", "truncated"], rows
+
+
+@test
+def title_rewrite_check_bad_input():
+    d = tempdir()
+    (d / "x.csv").write_text("a,b\n1,2\n", encoding="utf-8")
+    run_script("title_rewrite_check.py", d / "x.csv", d / "x.csv", rc=2, expect=["lacks columns"])
+    run_script("title_rewrite_check.py", d / "none.csv", d / "x.csv", rc=2, expect=["error:"])
+
+
+@test
+def jsonld_job_and_event_snippets():
+    text = (ROOT / "templates" / "jsonld-snippets.html").read_text(encoding="utf-8")
+    blocks = [json.loads(m) for m in re.findall(r'<script type="application/ld\+json">(.*?)</script>', text, re.S)]
+    by_type = {b["@type"]: b for b in blocks}
+    for t, req in (("JobPosting", ["title", "description", "datePosted", "hiringOrganization", "jobLocation", "validThrough"]),
+                   ("Event", ["name", "startDate", "location"]), ("WebSite", ["name", "url"])):
+        assert not [k for k in req if k not in by_type[t]], (t, by_type[t])
+    page = tempdir() / "p.html"
+    page.write_text("".join(f'<script type="application/ld+json">{json.dumps(by_type[t])}</script>' for t in ("JobPosting", "Event", "WebSite")), encoding="utf-8")
+    run_script("schema_validate.py", page, expect=[": OK"], expect_not=["missing", "does not parse"])
+
+
+@test
+def web_vitals_snippet_sends_to_gtag():
+    if not have("node"):
+        skip("node not installed")
+    js = r"""
+const fs = require('fs'), vm = require('vm');
+const code = fs.readFileSync(process.argv[1], 'utf8');
+const lib = {};
+for (const [fn, name] of [['onLCP','LCP'], ['onINP','INP'], ['onCLS','CLS']])
+  lib[fn] = cb => cb({name, value: 5, delta: 2, id: 'v5-' + name, rating: 'good', attribution: {interactionTarget: 'button#go'}});
+for (const preloaded of [true, false]) {
+  const sent = [], win = {gtag: (...a) => sent.push(a)};
+  if (preloaded) win.webVitals = lib;
+  const document = {createElement: () => ({}), head: {appendChild: s => {
+    if (!/web-vitals@5\/dist\/web-vitals\.attribution\.iife\.js$/.test(s.src)) throw new Error('src ' + s.src);
+    win.webVitals = lib; s.onload(); }}};
+  vm.runInNewContext(code, {window: win, document});
+  const names = sent.map(a => a[1]).join();
+  if (names !== 'LCP,INP,CLS') throw new Error('events ' + names);
+  const p = sent[1][2];
+  if (sent[1][0] !== 'event' || p.value !== 2 || p.metric_value !== 5 || p.metric_id !== 'v5-INP' || p.debug_target !== 'button#go') throw new Error(JSON.stringify(p));
+}
+console.log('OK');
+"""
+    r = subprocess.run(["node", "-e", js, str(ROOT / "tracking" / "snippets" / "web-vitals.js")], capture_output=True, text=True, timeout=60)
+    assert r.returncode == 0 and "OK" in r.stdout, r.stdout + r.stderr
+
+
+@test
+def local_geo_grid_points_and_urls():
+    d = tempdir()
+    run_script("geo_grid.py", "generate", "--lat", "-33.815", "--lng", "151.1668", "--radius", "5", "--size", "3", "--keyword", "blocked drain", "--out", d / "g.csv", expect=["9 points", "A sample, not a full rank tracker"])
+    rows = list(csv.DictReader((d / "g.csv").open(encoding="utf-8")))
+    at = {(r["row"], r["col"]): (float(r["lat"]), float(r["lng"])) for r in rows}
+    assert len(rows) == 9 and at[("1", "1")] == (-33.815, 151.1668)
+    # 5 km north is 5/111.32 degrees; 5 km east at this latitude is 0.05406 degrees
+    assert abs(at[("0", "1")][0] - -33.770084) < 2e-6 and abs(at[("1", "2")][1] - 151.220861) < 2e-5, at
+    assert rows[0]["url"].startswith("https://www.google.com/maps/search/blocked%20drain/@-33.7700")
+    header = (ROOT / "templates" / "geo-grid-log.csv").read_text(encoding="utf-8").strip()
+    assert header == (d / "g.csv").read_text(encoding="utf-8").splitlines()[0]
+    run_script("geo_grid.py", "generate", "--lat", "0", "--lng", "0", "--size", "15", "--keyword", "x", rc=2, expect=["3 to 13"])
+    run_script("geo_grid.py", "score", d / "g.csv", rc=2, expect=["no positions filled in"])
+
+
+@test
+def local_geo_grid_metrics():
+    fx = FIXTURES / "local" / "grid.csv"
+    out = run_script("geo_grid.py", "score", fx, expect=["SoLV: 44.4% (4 of 9", "ARP: 4.75 over 8 found", "ATRP: 6.56", "Visibility score: 15 of 27", "Worst quadrant: NE (average 21.00"])
+    assert "  1   2   -" in out, out
+    run_script("geo_grid.py", "score", "--import", fx, expect=["SoLV: 44.4%"])
+    d = tempdir()
+    (d / "other.csv").write_text("Latitude,Longitude,Rank\n-33.77,151.11,1\n-33.86,151.22,20+\n-33.77,151.22,\n", encoding="utf-8")
+    run_script("geo_grid.py", "score", "--import", d / "other.csv", expect=["INCOMPLETE: 1 of 3", "SoLV: 50.0%", "ATRP: 11.00"])
+    (d / "bad.csv").write_text("lat,lng,position\n-33.7,151.1,first\n", encoding="utf-8")
+    run_script("geo_grid.py", "score", d / "bad.csv", rc=2, expect=["line 2"])
+
+
+@test
+def local_nap_compare():
+    d = tempdir()
+    out = run_script("nap_compare.py", FIXTURES / "local" / "nap.csv", "--out", d / "out.csv",
+                     expect=["Google: matches", "OSM: matches  [not compared: address]", "Bing Places: MISMATCH (Critical)", "Apple Business: MISMATCH (High)",
+                             "Medium: phone", "Critical 1, High 1, Medium 1"])
+    rows = list(csv.DictReader((d / "out.csv").open(encoding="utf-8")))
+    assert rows[1]["matches_canonical"] == "yes" and rows[2]["mismatch_severity"] == "Critical"
+    pair = "source,name,address,phone\ncanonical,A,\"Unit 2, 10 Smith St\",1300 000 000\nx,A,2/10 Smith Street,+61 1300 000 000\ny,A,\"U2/10 Smith St.\",1300000000\n"
+    (d / "pair.csv").write_text(pair, encoding="utf-8")
+    run_script("nap_compare.py", d / "pair.csv", expect=["x: matches", "y: matches", "Critical 0, High 0, Medium 0"])
+    (d / "none.csv").write_text("source,name,address,phone\nx,A,B,1\n", encoding="utf-8")
+    run_script("nap_compare.py", d / "none.csv", rc=2, expect=["canonical"])
+
+
+@test
+def local_review_velocity():
+    fx = FIXTURES / "local" / "reviews.csv"
+    run_script("review_velocity.py", fx, "--today", "2026-12-22", expect=["client: 2 review(s), 0.33 a month, reply rate 50%", "Alpha: 6 review(s), 1.00 a month, reply rate 83%",
+               "Beta: 3 review(s), 0.50 a month, reply rate not recorded", "top 3 competitor(s): 0.50 a month. Gap: 0.17 a month behind", "Soft prompt"])
+    run_script("review_velocity.py", ROOT / "templates" / "review-tracker.csv", rc=2, expect=["no dated reviews"])
+
+
+@test
+def local_osm_refusals():
+    tag = ["--tag", "craft=plumber", "--lat", "-33.815", "--lng", "151.1668"]
+    run_script("osm_competitors.py", *tag, rc=2, expect=["--endpoint is required"])
+    run_script("osm_competitors.py", "--endpoint", "http://127.0.0.1:9/api/interpreter", "--geocoder", "https://nominatim.openstreetmap.org",
+               "--place", "Lane Cove", "--tag", "craft=plumber", "--schedule", rc=2, expect=["no scheduled or recurring use"])
+    run_script("osm_competitors.py", "--endpoint", "http://127.0.0.1:9/x", "--tag", 'a="];', "--lat", "0", "--lng", "0", rc=2, expect=["--tag"])
+
+
+@test
+def local_osm_query_and_cache():
+    d = tempdir()
+    with FixtureServer("local/osm") as s:
+        args = ["--endpoint", s.url("/api/interpreter"), "--geocoder", s.base, "--place", "Lane Cove NSW", "--tag", "craft=plumber", "--cache-dir", d / "cache", "--out", d / "c.csv"]
+        out = run_script("osm_competitors.py", *args, expect=["2 named business(es)", "OpenStreetMap contributors, ODbL", "no reviews"])
+        run_script("osm_competitors.py", *args, expect=["cached result", "2 named business(es)"])
+        assert [r["method"] for r in s.requests] == ["GET", "POST"], "the second run must come from the cache"
+        assert "ClintonSEO-osm" in s.requests[0]["headers"]["User-Agent"] and "around%3A5000" in s.requests[1]["body"]
+        run_script("osm_competitors.py", "--endpoint", s.url("/busy"), "--tag", "craft=plumber", "--lat", "0", "--lng", "0", "--cache-dir", d / "cache", rc=1, expect=["HTTP 429"])
+    rows = list(csv.DictReader((d / "c.csv").open(encoding="utf-8")))
+    assert rows[0]["name"] == "'=Example Near Plumbing" and rows[1]["phone"] == "+61 2 9000 0000", rows
+
+
+HEADS = ["GBP categories", "Schema subtype", "Page set", "Buyer question patterns", "Lead qualifier fields", "Seasonality",
+         "Directories, registers and associations", "Review platforms", "Google free surfaces", "Social platforms",
+         "Compliance", "Do not say", "Review requests"]
+SLUGS = ["accounting", "automotive", "beauty-wellness", "childcare", "cleaning", "construction", "ecommerce", "education-tutoring",
+         "engineering", "finance", "healthcare", "hospitality", "landscaping", "legal", "manufacturing", "ndis-providers",
+         "pest-control", "real-estate", "removalists", "trades", "veterinary"]
+
+
+def industry_sections():
+    out = {}
+    for f in (ROOT / "playbooks" / "industries").glob("*.md"):
+        if f.name == "README.md":
+            continue
+        parts = re.split(r"(?m)^## (.+?)\s*$", f.read_text(encoding="utf-8"))
+        out[f.stem] = dict(zip(parts[1::2], parts[2::2]))
+    return out
+
+
+@test
+def cr10_industry_playbook_headings():
+    books = industry_sections()
+    assert set(SLUGS) <= set(books), f"missing playbooks {sorted(set(SLUGS) - set(books))}"
+    readme = (ROOT / "playbooks" / "industries" / "README.md").read_text(encoding="utf-8")
+    for slug, sec in books.items():
+        missing = [h for h in HEADS if not sec.get(h, "").strip()]
+        assert not missing, f"CR-10: {slug} missing or empty {missing}"
+        assert f"({slug}.md)" in readme, f"{slug} not listed in README"
+        assert len(re.findall(r"(?m)^\d+\. ", sec["Buyer question patterns"])) == 10, f"{slug}: needs 10 buyer questions"
+
+
+@test
+def cr40_no_compliance_stub():
+    for slug, sec in industry_sections().items():
+        c = sec.get("Compliance", "")
+        assert len(re.findall(r"(?m)^- ", c)) >= 2 and "references/23" in c, f"CR-40: {slug} has a compliance stub"
+
+
+@test
+def docs1_references_and_templates():
+    for n in ("25-links-and-digital-pr", "26-site-migration", "27-security-and-recovery"):
+        lines = (ROOT / "references" / f"{n}.md").read_text(encoding="utf-8").splitlines()
+        assert len(lines) <= 400 and (len(lines) <= 100 or any(x.startswith("Contents:") for x in lines[:6])), n
+    names = ["expert-profile.md", "outreach-templates.md", "migration-runbook.md", "manual-action-lookup.md",
+             "traffic-drop-triage.md", "reconsideration-request.md", "link-prospects.csv", "journalist-response-log.csv"]
+    for n in names:
+        t = (ROOT / "templates" / n).read_text(encoding="utf-8")
+        assert chr(0x2013) not in t and chr(0x2014) not in t, n
+    head = next(csv.reader((ROOT / "templates" / "link-prospects.csv").read_text(encoding="utf-8").splitlines()))
+    assert {"status", "follow_up_due", "link_type_wanted"} <= set(head), head
+    out = (ROOT / "templates" / "outreach-templates.md").read_text(encoding="utf-8")
+    assert out.count("[sign-off block]") == 5, "each template keeps the sender and opt-out block"
+    order = (ROOT / "templates" / "traffic-drop-triage.md").read_text(encoding="utf-8")
+    at = [order.index(k) for k in ("tracking break", "Technical?", "Manual action", "Seasonality", "AI Overview change", "Core update?")]
+    assert at == sorted(at), at
+
+
+@test
+def check_copy_claims_need_a_source():
+    out = run_script("check_copy.py", "--claims", PAGES / "claims.html", rc=1,
+                     expect=["(statistic): '90%'", "(authority): 'According to'", "(superlative): 'the best'", "(dollar amount): '$2,400'"])
+    assert "'40%'" not in out and "'12%'" not in out, out
+
+
+@test
+def check_copy_unicode_fix_keeps_emoji_and_scripts():
+    d = tempdir()
+    family = "\U0001F468\u200d\U0001F469\u200d\U0001F467"
+    keep = family + " \u2764\ufe0f\u200d\U0001F525 1\ufe0f\u20e3 \U0001F3F4\U000E0067\U000E0062\U000E007F \u0645\u06cc\u200c\u062e"
+    f = d / "a.md"
+    f.write_bytes(("ze\u200bro\u00a0width\u200e a\u200d b \U000E0041x\r\n" + keep + "\r\n").encode("utf-8"))
+    run_script("check_copy.py", "--unicode", f, rc=1, expect=["zero-width space x1", "exotic space x1", "zero-width joiner x1", "unicode tag character x1"])
+    run_script("check_copy.py", "--fix", f, rc=0, expect=["1 fixed"])
+    assert f.read_bytes() == ("zero width a b x\r\n" + keep + "\r\n").encode("utf-8"), f.read_bytes()
+    (d / "bad.txt").write_bytes(b"caf\xe9\xe2\x80\x8b")
+    run_script("check_copy.py", "--fix", d / "bad.txt", rc=1, expect=["not valid UTF-8"])
+    assert (d / "bad.txt").read_bytes() == b"caf\xe9\xe2\x80\x8b"
+
+
+@test
+def check_copy_phrases_swaps_listed_only():
+    d = tempdir()
+    f = d / "a.html"
+    f.write_text('<title>t</title><h1>h</h1><p class="cutting-edge">Cutting-edge tools. We delve into drains.</p><a href="/cutting-edge/">x</a>', encoding="utf-8")
+    run_script("check_copy.py", "--phrases", "--fix", f, rc=None, expect=["'delve into' -> 'explore'"])
+    t = f.read_text(encoding="utf-8")
+    assert "Modern tools. We explore drains." in t and 'class="cutting-edge"' in t and 'href="/cutting-edge/"' in t, t
+
+
+@test
+def check_copy_readability_matches_stored_scores():
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import check_copy
+    d = PAGES / "readability"
+    expected = json.loads((d / "expected.json").read_text(encoding="utf-8"))
+    for name, want in expected.items():
+        got = check_copy.readability((d / name).read_text(encoding="utf-8"), ".txt")
+        for k, v in want.items():
+            assert round(got[k], 1) == v, (name, k, got[k], v)
+    # hand-counted syllables for three sentences
+    for text, n in (("We fix blocked drains", 4), ("Our licensed plumbers arrive the same day", 10), ("Call us before water damages your kitchen", 12)):
+        assert sum(check_copy.syllables(w) for w in text.split()) == n, text
+    run_script("check_copy.py", "--readability", "--industry", "trades", d / "legal.txt", rc=0, expect=["approximate", "above the guide"])
+
+
+@test
+def html_check_images():
+    run_script("html_check.py", PAGES / "images.html", rc=1,
+               expect=["img missing alt: /hero.jpg", "width/height (layout shift): /two.jpg", "likely LCP image is lazy-loaded: /hero.jpg",
+                       "hint:", "fetchpriority", 'without loading="lazy"', 'without decoding="async"'])
+    run_script("html_check.py", PAGES / "images-good.html", rc=0, expect_not=["hint:", "img "])
+
+
+@test
+def conversion_check_privacy_consent_and_price():
+    run_script("conversion_check.py", PAGES / "form-bad.html",
+               expect=["no privacy policy link near the form", "no collection notice", "pre-ticked", "no captcha or honeypot",
+                       "How did you hear", "no tap-to-call", "no total", "run with --rendered"])
+    run_script("conversion_check.py", PAGES / "form-good.html",
+               expect_not=["privacy policy link", "collection notice", "pre-ticked", "opt-in", "honeypot", "How did you hear", "no total", "tap-to-call", "form 2"])
+    run_script("conversion_check.py", "--rendered", "--browser", "no-such-browser", PAGES / "form-good.html", rc=0, expect=["form-good.html"])
+
+
+@test
+def bot_log_counts_and_unverified():
+    import contextlib, gzip, io, socket
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import bot_log_check as b
+    log = PAGES / "bot" / "access.log"
+
+    def reverse(ip):
+        if ip == "192.0.2.10":
+            return ("crawl-192-0-2-10.googlebot.com", [], [ip])
+        if ip == "192.0.2.20":
+            return ("msnbot-192-0-2-20.search.msn.com", [], [ip])
+        raise socket.herror("no name")
+
+    d = tempdir()
+    (d / "money.txt").write_text("https://example.com.au/services/\n/contact/\n/never/\n", encoding="utf-8")
+    (d / "a.log.gz").write_bytes(gzip.compress(log.read_bytes()))
+    old = socket.gethostbyaddr, socket.getaddrinfo
+    socket.gethostbyaddr = reverse
+    socket.getaddrinfo = lambda host, port: [(0, 0, 0, "", ("192.0.2.10" if "googlebot" in host else "192.0.2.20", 0))]
+    try:
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            assert b.main([str(d / "a.log.gz"), "--money", str(d / "money.txt")]) == 0
+    finally:
+        socket.gethostbyaddr, socket.getaddrinfo = old
+    out = out.getvalue()
+    for s in ("8 lines, 1 not in combined format",
+              "Googlebot: 2 (1 unverified, 1 verified)", "Bingbot: 1 (1 verified)", "GPTBot: 1", "ClaudeBot: 1", "Claude-SearchBot: 1",
+              "unverified Googlebot from 192.0.2.66", "403  GPTBot", "500  ClaudeBot",
+              "FLAG never crawled by any listed bot: /contact", "FLAG never crawled by any listed bot: /never"):
+        assert s in out, (s, out)
+    run_script("bot_log_check.py", log, "--no-dns", rc=0, expect=["Googlebot: 2 (2 not checked)"])
+
+
+@test
+def wayback_urls_merges_pages():
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import wayback_urls as w
+    head = ["original", "statuscode", "timestamp"]
+    pages = [[head, ["https://e.com.au/a", "200", "2020"], [], ["KEY1"]],
+             [head, ["https://e.com.au/a", "200", "2021"], ["https://e.com.au/b", "404", "2021"]]]
+    seen, waits = [], []
+
+    def fetch(url, timeout=0, limit=0):
+        seen.append(url)
+        if len(seen) == 1:
+            return 503, b""
+        return 200, json.dumps(pages[1 if "resumeKey=KEY1" in url else 0]).encode()
+
+    rows, complete = w.collect("e.com.au", fetch=fetch, sleep=waits.append)
+    assert complete and [r["original"] for r in rows] == ["https://e.com.au/a", "https://e.com.au/b"], rows
+    assert rows[0]["timestamp"] == "2020" and len(seen) == 3 and waits == [2.0, 1.5], (seen, waits)
+    assert "collapse=urlkey" in seen[0] and w.CDX.startswith("https://")
+    d = tempdir()
+    with FixtureServer(make_site({"x": "x"}, {"/cdx": {"body": json.dumps(pages[1])}})) as s:
+        run_script("wayback_urls.py", "https://e.com.au/", "--cdx", s.url("/cdx"), "--out", d / "w.csv", rc=0, expect=["2 URL(s)"])
+
+
+@test
+def redirect_map_proposes_and_passes_redirect_check():
+    d = tempdir()
+    (d / "old.csv").write_text("url,title\n/,Home\n/old-services/blocked-drains.html,Blocked drains\n/hot-water-repair,Hot water repairs | Acme\n"
+                               "/zzz-promo-2019,Winter promo\n/?p=12,Old\n/about,About\nhttps://other.example/x,Other\n", encoding="utf-8")
+    (d / "new.csv").write_text("url,title,status\nhttps://e.com.au/,Home,200\nhttps://e.com.au/blocked-drains/,Blocked drains,200\n"
+                               "https://e.com.au/hot-water-repairs/,Hot water repairs | Acme,200\nhttps://e.com.au/about/,About,200\n", encoding="utf-8")
+    run_script("redirect_map.py", "--old", d / "old.csv", "--new", d / "new.csv", "--host", "e.com.au", "--out", d / "map.csv",
+               "--htaccess", d / "h.txt", "--rules", d / "rules.csv", rc=0, expect=["REVIEW /zzz-promo-2019", "REVIEW /?p=12"])
+    with open(d / "map.csv", newline="", encoding="utf-8") as f:
+        rows = {r["old_url"]: r for r in csv.DictReader(f)}
+    assert rows["/old-services/blocked-drains.html"]["new_url"] == "/blocked-drains/", rows
+    assert rows["/hot-water-repair"]["new_url"] == "/hot-water-repairs/", rows
+    assert rows["/zzz-promo-2019"]["action"] == "review" and not rows["/zzz-promo-2019"]["new_url"] and "/x" not in rows
+    assert all(r["new_url"] != "/" for o, r in rows.items() if o != "/")
+    text = (d / "h.txt").read_text(encoding="utf-8")
+    assert "PROPOSED" in text
+    # turn the .htaccess lines into server routes, then check them like a live site
+    with open(d / "rules.csv", newline="", encoding="utf-8") as f:
+        olds = [r["old_path"] for r in csv.DictReader(f)]
+    routes = {}
+    for pat, new in re.findall(r'RedirectMatch 301 "([^"]+)" "([^"]+)"', text):
+        assert not re.match(pat, new), ("loop", pat, new)
+        for o in olds:
+            if re.match(pat, o):
+                routes[o] = {"status": 301, "location": new}
+        routes[new] = {"body": "ok"}
+    assert len(olds) == 3 and all(o in routes for o in olds), (olds, routes)
+    with FixtureServer(make_site({"x": "x"}, routes)) as s:
+        run_script("redirect_check.py", s.base, d / "rules.csv", rc=0, expect=["OK"], expect_not=["BAD"])
+    (d / "approved.csv").write_text("old_url,new_url,approved\n/hot-water-repair,/hot-water-repairs/,yes\n/about,/about/,\n", encoding="utf-8")
+    run_script("redirect_map.py", "--from-map", d / "approved.csv", "--htaccess", d / "a.txt", rc=0, expect=["1 approved"])
+    a = (d / "a.txt").read_text(encoding="utf-8")
+    assert "hot-water-repair" in a and "/about" not in a and "PROPOSED" not in a
+
+
+def _data_site(files, routes=None):
+    return make_site(files, routes)
+
+
+def _data_write(folder, name, text):
+    p = folder / name
+    p.write_text(text, encoding="utf-8")
+    return p
+
+
+@test
+def link_verify_rel_anchor_and_missing():
+    site = _data_site({
+        "a.html": '<a href="https://www.example.com.au/x" rel="sponsored nofollow">Example <b>Plumbing</b></a>',
+        "b.html": '<a href="https://notexample.com.au/">other</a>'})
+    out = tempdir() / "r.csv"
+    with FixtureServer(site) as s:
+        run_script("link_verify.py", "--target", "example.com.au", "--delay", "0", s.url("/a.html"), s.url("/b.html"), s.url("/gone"),
+                   "--out", out, rc=1, expect=["anchor='Example Plumbing'", "rel=sponsored nofollow  follow=no", "MISSING", "UNREACHABLE", "1 with a link, 2 missing"])
+    assert len(list(csv.DictReader(out.open(encoding="utf-8")))) == 3
+
+
+@test
+def mentions_check_lists_unlinked():
+    site = _data_site({
+        "linked.html": '<p>Example Plumbing</p><a href="https://example.com.au/">site</a>',
+        "unlinked.html": "<p>We used Example Plumbing last week.</p>",
+        "none.html": "<p>Nothing here.</p>"})
+    d = tempdir()
+    with FixtureServer(site) as s:
+        lst = _data_write(d, "m.txt", "\n".join(s.url(p) for p in ("/linked.html", "/unlinked.html", "/none.html")))
+        run_script("mentions_check.py", "--domain", "example.com.au", "--brand", "Example Plumbing", "--list", lst, "--delay", "0",
+                   "--out", d / "u.csv", expect=["UNLINKED: 1", "LINKED: 1", "NO MENTION FOUND: 1"])
+    text = (d / "u.csv").read_text(encoding="utf-8")
+    assert "unlinked.html" in text and "none.html" not in text
+
+
+@test
+def links_merge_normalises_and_flags():
+    d = tempdir()
+    gsc = _data_write(d, "gsc.csv", "Linking page,Anchor text\nhttps://blog.example.org.au/a,cheap plumber sydney\nhttps://example.org.au/b,Example Plumbing\n")
+    bing = _data_write(d, "bing.csv", "SourceUrl,AnchorText\nhttps://www.example.org.au/c,x\nhttps://news.example.net/d,best local tradie\n")
+    run_script("links_merge.py", f"gsc:{gsc}", f"bing:{bing}", "--money", "cheap plumber", "--brand", "Example Plumbing", "--out", d / "m.csv",
+               expect=["2 linking domain(s)", "1 with anchor flags"])
+    rows = {r["domain"]: r for r in csv.DictReader((d / "m.csv").open(encoding="utf-8"))}
+    assert rows["example.org.au"]["sources"] == "bing gsc" and rows["example.org.au"]["links"] == "3"
+    assert rows["example.org.au"]["flags"] == "money-anchor" and rows["example.net"]["flags"] == ""
+
+
+@test
+def disavow_build_preserves_and_rejects():
+    d = tempdir()
+    old = _data_write(d, "old.txt", "# earlier note\ndomain:bad.example\nhttp://spam.example/page\n")
+    ok = _data_write(d, "ok.csv", "entry,decision,reason\ndomain:worse.example,disavow,paid network\nhttp://bad.example/x,disavow,covered\ndomain:fine.example,keep,real\n")
+    run_script("disavow_build.py", ok, "--existing", old, "--out", d / "new.txt", "--date", "2026-12-22", expect=["1 new entry"])
+    text = (d / "new.txt").read_text(encoding="utf-8")
+    assert text.startswith("# earlier note\ndomain:bad.example\nhttp://spam.example/page\n"), text
+    assert "# Added 2026-12-22: paid network\ndomain:worse.example\n" in text and "fine.example" not in text and "bad.example/x" not in text
+    url = "http://long.example/" + "a" * (2049 - len("http://long.example/"))
+    assert len(url) == 2049
+    long = _data_write(d, "long.csv", f"entry,decision,reason\n{url},disavow,x\ndomain:ex.example/path,disavow,y\n")
+    run_script("disavow_build.py", long, "--existing", old, "--out", d / "no.txt", rc=2, expect=["2049 characters", "no scheme, port or path"])
+    assert not (d / "no.txt").exists()
+
+
+@test
+def indexnow_batches_25000_and_hides_key():
+    d = tempdir()
+    lst = _data_write(d, "u.txt", "".join(f"https://example.com.au/p{i}\n" for i in range(25000)) + "https://other.example/x\n")
+    with FixtureServer("site-static") as s:
+        run_script("indexnow.py", "example.com.au", "-", "--urls-file", lst, env={"INDEXNOW_ENDPOINT": s.url("/indexnow"), "INDEXNOW_KEY": "secretkey123"},
+                   expect=["POST 3/3: 5000 URL(s): HTTP 200", "not on example.com.au"], expect_not=["secretkey123"])
+        posts = [json.loads(r["body"]) for r in s.requests if r["method"] == "POST"]
+    assert [len(p["urlList"]) for p in posts] == [10000, 10000, 5000]
+    run_script("indexnow.py", "example.com.au", "secretkey123", "https://example.com.au/a", "--dry-run", expect=["DRY RUN: 1 URL(s)"], expect_not=["secretkey123"])
+
+
+@test
+def indexnow_explains_status_codes():
+    for code, words in ((202, "key check still pending"), (403, "key file was not found"), (422, "do not belong to the host")):
+        site = _data_site({"index.html": "x"}, {"/indexnow": {"status": code, "body": "secretkey123"}})
+        with FixtureServer(site) as s:
+            run_script("indexnow.py", "example.com.au", "secretkey123", "https://example.com.au/a", rc=0 if code == 202 else 1,
+                       env={"INDEXNOW_ENDPOINT": s.url("/indexnow")}, expect=[words], expect_not=["secretkey123"])
+
+
+@test
+def indexnow_sends_only_changed_indexable_urls():
+    site = _data_site({"good.html": '<link rel="canonical" href="/good.html">', "hidden.html": '<meta name="robots" content="noindex">',
+                       "other.html": '<link rel="canonical" href="/good.html">', "same.html": "x"})
+    d = tempdir()
+    with FixtureServer(site) as s:
+        host = s.base.split("//")[1]
+        names = ("/good.html", "/hidden.html", "/other.html", "/same.html", "/gone.html")
+        before = _data_write(d, "b.json", json.dumps({s.url(n): {"title": "old" if n != "/same.html" else "new"} for n in names}))
+        after = _data_write(d, "a.json", json.dumps({s.url(n): {"title": "new"} for n in names}))
+        run_script("indexnow.py", host, "secretkey123", "--diff", before, after, "--dry-run",
+                   expect=["DRY RUN: 1 URL(s)", "noindex", "canonical points elsewhere", "status 404"], expect_not=["same.html"])
+
+
+@test
+def bing_wmt_mocked_and_key_hidden():
+    link = {"d": {"__type": "x", "Details": [{"__type": "y", "AnchorText": "plumber", "Url": "https://news.example/a"}], "TotalPages": 1}}
+    site = _data_site({"index.html": "x"}, {"/api/GetUrlLinks": {"body": json.dumps(link)},
+                                            "/api/GetQueryStats": {"status": 400, "body": '{"ErrorCode":3,"Message":"InvalidApiKey bingsecret99"}'}})
+    d = tempdir()
+    with FixtureServer(site) as s:
+        env = {"BING_WEBMASTER_API_KEY": "bingsecret99", "BING_WMT_ENDPOINT": s.url("/api/"), "CLINTON_SEO_LEDGER": str(d / "l.csv")}
+        run_script("bing_wmt.py", "links", "https://example.com.au/", "--url", "https://example.com.au/a", "--out", d / "links.csv", env=env,
+                   expect=["1 row(s) written"], expect_not=["bingsecret99"])
+        run_script("bing_wmt.py", "queries", "https://example.com.au/", env=env, rc=1, expect=["InvalidApiKey"], expect_not=["bingsecret99"])
+        assert "apikey=bingsecret99" in s.requests[0]["path"]
+    assert "plumber,https://news.example/a" in (d / "links.csv").read_text(encoding="utf-8")
+    assert "bing_wmt" in (d / "l.csv").read_text(encoding="utf-8")
+
+
+@test
+def lead_report_currency_ai_spam_reconcile():
+    d = tempdir()
+    reg = _data_write(d, "r.csv", "date,channel,landing_page,type,status,qualified,won,value,how_heard,lost_reason\n"
+                      "2026-12-01,organic,/a,form,won,,,500,ChatGPT,\n2026-12-02,ai assistant,/a,call,new,,,,,\n2026-12-03,organic,/a,form,spam,,,,,\n")
+    run_script("lead_report.py", reg, "--currency", "NZD", "--ga4-leads", "4", "--gbp-calls", "7",
+               expect=["Enquiries           : 2", "NZD 500", "Spam excluded       : 1", "AI ASSISTANT SEGMENT", "enq 2", "register minus GA4: -2", "call clicks       : 7  (calls in register: 1"])
+
+
+@test
+def lead_to_ga4_dry_run_and_mocked_send():
+    d = tempdir()
+    reg = _data_write(d, "r.csv", "lead_id,ga4_client_id,status,value,quote_value_aud,notes\n"
+                      "L1,GA1.1.123456789.1700000000,won,900,,Pat Citizen 0400 000 000 pat@example.com\n"
+                      "L2,123456780.1700000001,qualified,,300,\nL3,pat@example.com,qualified,,,\nL4,123456781.1700000002,new,,,\n")
+    run_script("lead_to_ga4.py", reg, "--measurement-id", "G-TEST", expect=["DRY RUN: 2 event(s)", "close_convert_lead", "qualify_lead", "no usable ga4_client_id"],
+               expect_not=["pat@example.com", "Citizen", "0400 000 000"])
+    with FixtureServer("site-static") as s:
+        env = {"GA4_API_SECRET": "ga4secret99", "GA4_MP_ENDPOINT": s.base}
+        args = ["lead_to_ga4.py", reg, "--measurement-id", "G-TEST", "--send", "--log", d / "sent.csv"]
+        run_script(*args, env=env, expect=["L1 close_convert_lead: HTTP 200"], expect_not=["ga4secret99"])
+        run_script(*args, env=env)
+        posts = [r for r in s.requests if r["method"] == "POST"]
+    assert len(posts) == 2, "the log must stop a second send"
+    body = json.loads(posts[0]["body"])
+    assert body["client_id"] == "123456789.1700000000" and body["events"][0]["params"] == {"value": 900.0, "currency": "AUD"}
+
+
+@test
+def clarity_snapshot_mocked_and_capped():
+    data = [{"metricName": "Traffic", "information": [{"totalSessionCount": "5", "URL": "/a"}]}]
+    site = _data_site({"index.html": "x"}, {"/clarity": {"body": json.dumps(data)}})
+    d = tempdir()
+    with FixtureServer(site) as s:
+        env = {"CLARITY_API_TOKEN": "claritysecret", "CLARITY_ENDPOINT": s.url("/clarity"), "CLINTON_SEO_LEDGER": str(d / "l.csv")}
+        args = ["clarity_snapshot.py", "--project", "p1", "--out", d / "c.csv"]
+        run_script(*args, env=env, expect=["8 value(s) appended"], expect_not=["claritysecret"])
+        run_script(*args, env=env, expect=["already saved today"])
+        run_script(*args, "--days", "2", env=env)
+        run_script(*args, "--days", "3", env=env, rc=2, expect=["would exceed the shared cap"])
+        assert len(s.requests) == 8 and s.requests[0]["headers"]["Authorization"] == "Bearer claritysecret"
+    run_script(*args, "--dims", "URL", "OS", "Device", "Source", "Medium", env=env, rc=2, expect=["at most 4"])
+
+
+@test
+def gbp_report_csv():
+    d = tempdir()
+    f = _data_write(d, "g.csv", "Date,Calls,Direction requests,Website clicks\n2026-11-30,1,2,3\n2026-12-01,4,5,6\n2026-12-02,1,1,1\n")
+    run_script("gbp_report.py", f, "--out", d / "m.csv", expect=["2026-12", "call-button clicks"])
+    rows = {r["month"]: r for r in csv.DictReader((d / "m.csv").open(encoding="utf-8"))}
+    assert rows["2026-12"]["calls"] == "5" and rows["2026-12"]["directions"] == "6" and rows["2026-12"]["views"] == ""
+
+
+@test
+def monthly_report_year_on_year():
+    d = tempdir()
+    for i in range(18):
+        n = 2025 * 12 + 6 + i    # 2025-07 to 2026-12
+        folder = d / "arch" / "ex" / f"{n // 12}-{n % 12 + 1:02d}"
+        folder.mkdir(parents=True)
+        _data_write(folder, "device.csv", f"device,clicks,impressions,ctr,position\nMOBILE,{100 + i},1000,0.1,8\n")
+    reg = _data_write(d, "r.csv", "date,channel,landing_page,status,qualified,won,value\n2025-12-05,organic,/a,new,,,\n2026-11-02,organic,/a,new,,,\n2026-12-01,organic,/a,won,yes,yes,100\n")
+    run_script("monthly_report.py", "--business", "Example Plumbing", "--month", "2026-12", "--register", reg, "--gsc-archive", d / "arch", "--site", "ex",
+               "--out", d / "report.md", expect=["Wrote"])
+    text = (d / "report.md").read_text(encoding="utf-8")
+    assert "{{" not in text and not re.search(r"\[[A-Za-z][^\]]*\](?!\()", text), text
+    assert "Year on year:" in text and "117 in 2026-12 against 105 in 2025-12 (+11%)" in text, text
+    assert text.index("## 2. Leads") < text.index("## 3. Traffic") < text.index("## 4. Rankings")
+    assert (d / "report.svg").read_text(encoding="utf-8").startswith("<svg")
+
+
+# ---------------- C5 drift and change impact ----------------
+TECH = FIXTURES / "tech"
+
+
+def _tech_drift(name):
+    d = tempdir()
+    page = d / "p.html"
+    for stem, out in (("before", "a.json"), (name, "b.json")):
+        page.write_text((TECH / f"{stem}.html").read_text(encoding="utf-8"), encoding="utf-8")
+        run_script("seo_diff.py", "snap", page, "--out", d / out)
+    return run_script("seo_diff.py", "diff", d / "a.json", d / "b.json")
+
+
+@test
+def tech_seo_diff_critical_rules():
+    out = _tech_drift("after")
+    for rule in (1, 2, 4, 5, 7):
+        assert f"CRITICAL rule {rule}:" in out, out
+    assert "WARNING rule 10" in out and "WARNING rule 13" in out
+    out = _tech_drift("rewritten")
+    for rule in (3, 6):
+        assert f"CRITICAL rule {rule}:" in out, out
+    assert "WARNING rule 14" in out
+
+
+@test
+def tech_seo_diff_status_speed_and_history():
+    d = tempdir()
+    with FixtureServer("tech") as s:
+        ok = s.url("/before.html")
+        run_script("seo_diff.py", "snap", ok, "--history", d / "h")
+        s.httpd.routes["/before.html"] = {"status": 500, "body": "down"}
+        run_script("seo_diff.py", "snap", ok, "--history", d / "h")
+    run_script("seo_diff.py", "diff", "--history", d / "h", expect=["CRITICAL rule 8:"], expect_not=["rule 7"])
+    base = {"status": 200, "perf": {"performance": 90, "field_lcp_ms": 2000, "field_inp_ms": 100, "cls": 0.0}}
+    new = {"status": 200, "perf": {"performance": 79, "field_lcp_ms": 2500, "field_inp_ms": 110, "cls": 0.005}}
+    (d / "a.json").write_text(json.dumps({"u": base}), encoding="utf-8")
+    (d / "b.json").write_text(json.dumps({"u": new}), encoding="utf-8")
+    run_script("seo_diff.py", "diff", d / "a.json", d / "b.json", expect=["rule 11", "LCP over 20% worse (field", "rule 12"], expect_not=["INP over", "CLS over"])
+
+
+@test
+def tech_seo_diff_refuses_truncated():
+    d = tempdir()
+    with FixtureServer("tech") as s:
+        run_script("seo_diff.py", "snap", s.url("/cut"), "--out", d / "s.json", rc=2, expect=["REFUSED", "truncated", "No baseline written"])
+        run_script("seo_diff.py", "snap", s.url("/unclosed.html"), "--out", d / "s.json", rc=2, expect=["cut off"])
+        run_script("seo_diff.py", "snap", s.url("/gone"), "--out", d / "g.json")
+    run_script("seo_diff.py", "snap", "http://127.0.0.1:9/x", "--out", d / "s.json", rc=2, expect=["REFUSED"])
+    assert not (d / "s.json").exists()
+
+
+@test
+def tech_change_impact_known_effect():
+    args = ("change_impact.py", TECH / "gsc-daily.csv", "--change-date", "2026-09-01", "--treated", "/treated", "--exclude", "/tiny")
+    got = json.loads(run_script(*args, "--json"))
+    again = json.loads(run_script(*args, "--json"))
+    assert got == again, "same seed, same result"
+    c = got["metrics"]["clicks"]
+    assert c["ci_low"] <= 6 <= c["ci_high"], c          # the effect built into the data
+    for key, want in (("effect", 5.8429), ("ci_low", 4.8357), ("ci_high", 6.8714)):
+        assert round(c[key], 3) == round(want, 3), (key, c)
+    assert c["verdict"] == "up" and got["metrics"]["position"]["verdict"] == "inconclusive"
+    assert "/tiny" not in got["controls"]
+    run_script(*args, expect=["only 5 control page(s)", "inconclusive"])
+    run_script("change_impact.py", TECH / "gsc-daily.csv", "--change-date", "2026-09-30", "--treated", "/treated", rc=2, expect=["must cover"])
+
+
+# ---------------- C6 field data ----------------
+def _tech_google(scenario):
+    """A tiny stand-in for the PageSpeed and CrUX APIs. Returns (server, list of request bodies)."""
+    import http.server, threading
+    seen = []
+
+    class H(http.server.BaseHTTPRequestHandler):
+        def log_message(self, *a):
+            pass
+
+        def send(self, status, obj, headers=()):
+            body = json.dumps(obj).encode()
+            self.send_response(status)
+            for k, v in headers:
+                self.send_header(k, v)
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+
+        def do_GET(self):
+            seen.append("psi")
+            lcp = [3000, 1800, 2000][(seen.count("psi") - 1) % 3]
+            self.send(200, {"lighthouseResult": {"categories": {k: {"score": 0.9} for k in ("performance", "seo", "accessibility")},
+                                                 "audits": {"largest-contentful-paint": {"numericValue": lcp}, "cumulative-layout-shift": {"numericValue": 0.01},
+                                                            "total-blocking-time": {"numericValue": 100}}}})
+
+        def do_POST(self):
+            q = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+            seen.append(q)
+            if scenario == "429" and len([x for x in seen if x != "psi"]) == 1:
+                return self.send(429, {}, [("Retry-After", "0")])
+            if scenario == "none" or (scenario == "origin" and "url" in q):
+                return self.send(404, {"error": {"code": 404, "message": "chrome ux report data not found"}})
+            if "queryHistoryRecord" in self.path:
+                return self.send(200, {"record": {"metrics": {
+                    "largest_contentful_paint": {"percentilesTimeseries": {"p75s": [4000, 3900, 3800, None, 3000, 2900, 2500, 2400, 2300, 2200]}},
+                    "interaction_to_next_paint": {"percentilesTimeseries": {"p75s": [150] * 10}},
+                    "cumulative_layout_shift": {"percentilesTimeseries": {"p75s": ["0.05"] * 5 + ["0.30"] * 5}}}}})
+            p = lambda v: {"percentiles": {"p75": v}}
+            self.send(200, {"record": {"metrics": {"largest_contentful_paint": p(2300), "interaction_to_next_paint": p(250),
+                                                  "cumulative_layout_shift": p("0.30"), "experimental_time_to_first_byte": p(700),
+                                                  "largest_contentful_paint_image_resource_load_delay": p(400)},
+                                      "collectionPeriod": {"lastDate": {"year": 2026, "month": 12, "day": 19}}}})
+
+    httpd = http.server.ThreadingHTTPServer(("127.0.0.1", 0), H)
+    threading.Thread(target=httpd.serve_forever, daemon=True).start()
+    return httpd, seen
+
+
+def _tech_perf(scenario, *args):
+    httpd, seen = _tech_google(scenario)
+    base = f"http://127.0.0.1:{httpd.server_address[1]}"
+    d = tempdir()
+    try:
+        out = run_script("performance_check.py", "https://example.com.au/p", "--save", d / "p.json", "--backoff", "0", *args,
+                         env={"PSI_ENDPOINT": base + "/psi", "CRUX_ENDPOINT": base + "/records", "PSI_API_KEY": "", "CRUX_API_KEY": ""})
+    finally:
+        httpd.shutdown(); httpd.server_close()
+    return out, json.loads((d / "p.json").read_text(encoding="utf-8")).get("https://example.com.au/p", {}), seen
+
+
+@test
+def tech_performance_url_field_and_history():
+    out, saved, seen = _tech_perf("url", "--history")
+    assert saved["lcp_ms"] == 2000 and seen.count("psi") == 3, "median of 3 lab runs"
+    assert saved["field_lcp_ms"] == 2300 and saved["field_cls"] == 0.3 and saved["lcp_image_resource_load_delay_ms"] == 400
+    assert saved["field_source"].startswith("CrUX this URL, PHONE")
+    assert saved["trend"] == {"field_lcp_ms": "improving", "field_inp_ms": "stable", "field_cls": "degrading"}, saved
+    assert "needs improvement" in out and "poor" in out and "lab (PageSpeed, median of 3" in out
+    bodies = [x for x in seen if x != "psi"]
+    assert bodies[0]["formFactor"] == "PHONE" and bodies[-1]["collectionPeriodCount"] == 40
+
+
+@test
+def tech_performance_fallback_no_data_and_429():
+    out, saved, seen = _tech_perf("origin")
+    assert "whole origin" in saved["field_source"] and [list(x)[0] for x in seen if x != "psi"] == ["url", "origin"], out
+    out, saved, _ = _tech_perf("none")
+    assert "insufficient field data, lab only" in out and not any(k.startswith("field_") for k in saved), out
+    out, saved, _ = _tech_perf("429")
+    assert "429 rate limit" in out and saved["field_lcp_ms"] == 2300
+
+
+@test
+def tech_performance_picks_templates():
+    out, _, _ = _tech_perf("url", "--crawl", TECH / "crawl.csv", "--runs", "1")
+    assert "template home: https://d.test/" in out and "template /services/*: https://d.test/services/a" in out
+    assert "services/b" not in out and "blog" not in out and "template contact" in out
+
+
+# ---------------- C7 schema and hook ----------------
+@test
+def tech_schema_nested_and_required():
+    out = run_script("schema_validate.py", TECH / "schema-types.html", expect=[
+        "Product Offer missing 'price'", "JobPosting missing 'datePosted'", "[INFO] FAQPage has no Google rich result",
+        "Event location missing 'address'", "no timezone"], expect_not=["CafeOrCoffeeShop missing", "Store missing", "Organization missing"])
+    assert "Service missing" not in out, out
+    run_script("schema_validate.py", TECH / "warn-only.html", expect=["self-serving", "NAP: telephone"])
+    run_script("schema_validate.py", TECH / "placeholder.html", expect=["placeholder text left in markup: NAME", "[Address]"])
+    run_script("schema_validate.py", TECH / "placeholder.html", "--strict", rc=2)
+    run_script("schema_validate.py", TECH / "schema-types.html", TECH / "warn-only.html", expect=["@id https://demo.test/#b has different name values"])
+    d = tempdir()
+    (d / "x.jsonld").write_text('{"@type":"LocalBusiness","name":"A","sameAs":["http://127.0.0.1:9/x"]}', encoding="utf-8")
+    run_script("schema_validate.py", d / "x.jsonld", "--check-sameas", expect=["missing 'address'", "sameAs did not return 200"])
+
+
+@test
+def tech_schema_hook_exit_codes():
+    hook = ROOT / "integrations" / "schema_hook.py"
+
+    def fire(path):
+        event = json.dumps({"hook_event_name": "PostToolUse", "tool_name": "Write", "tool_input": {"file_path": str(path)}})
+        return subprocess.run([sys.executable, "-I", str(hook)], input=event, capture_output=True, text=True, encoding="utf-8", timeout=60)
+
+    bad = fire(TECH / "placeholder.html")
+    assert bad.returncode == 2 and "placeholder" in bad.stderr, bad
+    warn = fire(TECH / "warn-only.html")
+    assert warn.returncode == 0 and "additionalContext" in warn.stdout, warn
+    for quiet in (TECH / "before.html.missing", TECH / "unclosed.html", ROOT / "scripts" / "_common.py"):
+        r = fire(quiet)
+        assert r.returncode == 0 and not r.stdout and not r.stderr, (quiet, r)
+    json.loads((ROOT / "integrations" / "claude-hooks.example.json").read_text(encoding="utf-8"))
+
+
+@test
 def internal_links_resolve_redirects():
     site = make_site({"index.html": mini_page("Home page about boats", "Boats " * 60, '<a href="/old/">old</a>'), "new/index.html": mini_page("New page about boats", "Boats " * 60)},
                      routes={"/old/": {"status": 301, "location": "/new/"}})

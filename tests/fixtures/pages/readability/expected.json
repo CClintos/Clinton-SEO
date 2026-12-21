@@ -1,0 +1,18 @@
+{
+ "legal.txt": {
+  "words": 33,
+  "sentences": 2,
+  "syllables": 97,
+  "words_per_sentence": 16.5,
+  "reading_ease": -58.6,
+  "grade": 25.5
+ },
+ "trades.txt": {
+  "words": 18,
+  "sentences": 3,
+  "syllables": 26,
+  "words_per_sentence": 6.0,
+  "reading_ease": 78.5,
+  "grade": 3.8
+ }
+}

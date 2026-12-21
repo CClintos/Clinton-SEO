@@ -1,0 +1,6 @@
+url,status,redirect_hops,noindex,depth
+https://d.test/,200,0,,0
+https://d.test/services/a,200,0,,1
+https://d.test/services/b,200,0,,1
+https://d.test/contact,200,0,,1
+https://d.test/blog/x,404,0,,2

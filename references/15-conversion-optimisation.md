@@ -50,3 +50,15 @@ For each issue deliver the actual proposed headline, button text, form field lis
 
 ## A/B test gate
 Before an A/B test, run a sample-size calculation for the change you hope to see. Most small business sites do not have the traffic, so make one change at a time and compare periods with `seo_diff.py` and `lead_report.py`, noting season and other changes. Use PostHog's free tier or GrowthBook's starter plan only when the numbers justify it. Clarity routine: templates/clarity-monthly-sop.md. Spam control: tracking/snippets/turnstile-honeypot.md.
+
+## WordPress INP fix SOP
+INP (Interaction to Next Paint) measures how fast the page responds to taps, clicks and keys. web.dev thresholds at the 75th percentile, mobile and desktop separately: good is 200 ms or less, poor is over 500 ms (checked 2026-12-22).
+1. **Start with field data.** Read INP in the Search Console Core Web Vitals report, PageSpeed Insights (CrUX) or your own events (`tracking/snippets/web-vitals.js`, which also names the slow element). A Lighthouse lab run does not measure INP. If field INP is good, stop. If there is no field data, say so and collect it first.
+2. **Name the interaction.** Which page, which element (menu, form, filter, popup, slider), during load or after.
+3. **Reproduce** on a phone or with CPU throttling in DevTools (integrations/chrome-devtools-mcp.md). Find the long task and the script file behind it.
+4. **Back up, then change one thing** on staging (references/06). Usual suspects: chat widgets, popup and slider plugins, several analytics or ad tags, page builder effects, duplicate jQuery add-ons.
+   - Remove what nobody uses. Load the rest only on the pages that need it.
+   - Delay third-party tags until needed, then check that forms, phone taps and GA4 events still fire.
+   - Simplify large page builder layouts (very large DOMs slow the next paint).
+5. **Retest** the interaction, submit the form for real (owner approved) and record before and after.
+6. **Recheck field data** after about 28 days (the CrUX window). Report a lab improvement as lab only.

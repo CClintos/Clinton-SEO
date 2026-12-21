@@ -1,0 +1,17 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python",
+            "args": ["/ABSOLUTE/PATH/TO/clinton-seo/integrations/schema_hook.py"],
+            "timeout": 30
+          }
+        ]
+      }
+    ]
+  }
+}

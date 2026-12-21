@@ -1,36 +1,53 @@
-# Monthly report: [business] , [month year]
+# Monthly report: {{business}}, {{month}}
 Plain language. No jargon. Lead with the result.
 
 ## 1. Result in one paragraph
-[Enquiries this month vs last month and vs same month last year, in plain words. One sentence on why.]
+{{summary}}
 
-## 2. The numbers (from scripts/lead_report.py)
-| Step | This month | Last month | Same month last year |
+## 2. Leads (from the lead register)
+| Step | {{month}} | {{prev_month}} | {{year_ago}} |
 |---|---|---|---|
-| Times we appeared in Google (impressions) | | | |
-| Website visits from search | | | |
-| Enquiries (forms, calls) | | | |
-| Qualified enquiries | | | |
-| New customers | | | |
-| Revenue won | | | |
-Measured: [list sources]. Estimated: [list]. Unknown: [list, e.g. calls not tracked].
+| Enquiries (forms, calls) | {{enq_now}} | {{enq_prev}} | {{enq_year}} |
+| Qualified enquiries | {{qual_now}} | {{qual_prev}} | {{qual_year}} |
+| New customers | {{won_now}} | {{won_prev}} | {{won_year}} |
+| Revenue won | {{rev_now}} | {{rev_prev}} | {{rev_year}} |
+| Enquiries that named an AI assistant | {{ai_now}} | {{ai_prev}} | {{ai_year}} |
 
-## 3. What we did
-[Bullets, each with the page or fix and why it matters to enquiries.]
+## 3. Traffic
+| Measure | {{month}} | {{prev_month}} | {{year_ago}} |
+|---|---|---|---|
+| Times we appeared in Google (impressions) | {{imp_now}} | {{imp_prev}} | {{imp_year}} |
+| Clicks from Google search | {{clicks_now}} | {{clicks_prev}} | {{clicks_year}} |
+| Website visits from search (GA4) | {{sessions_now}} | {{sessions_prev}} | {{sessions_year}} |
+| Business Profile call clicks | {{calls_now}} | {{calls_prev}} | {{calls_year}} |
+| Business Profile direction requests | {{directions_now}} | {{directions_prev}} | {{directions_year}} |
+| Business Profile website clicks | {{web_now}} | {{web_prev}} | {{web_year}} |
 
-## 4. What is working / not working
-[Top pages by enquiries. Pages with impressions but no clicks. Pages with clicks but no enquiries.]
+{{yoy}}
 
-## 5. Maps and AI search
-[Map positions sample, reviews added, AI prompts naming the business: x of 20.]
+{{chart}}
 
-## 6. Next 30 days
-1.
-2.
-3.
+## 4. Rankings
+| Measure | {{month}} | {{prev_month}} | {{year_ago}} |
+|---|---|---|---|
+| Average position in Google (lower is better) | {{pos_now}} | {{pos_prev}} | {{pos_year}} |
 
-## 7. Needed from you
-[Approvals, photos, review requests, lead outcome updates (qualified / won), facts to confirm.]
+## 5. What we did
+{{work}}
+
+## 6. What is working and not working
+{{working}}
+
+## 7. Maps and AI search
+{{maps_ai}}
+
+## 8. Next 30 days
+{{next_steps}}
+
+## 9. Needed from you
+{{needed}}
 
 ## Honest notes
-Seasonality, tracking gaps, small numbers, anything that limits what the figures mean.
+Sources: {{sources}}. Anything marked "no data" was not available, and is not zero.
+
+{{caveats}}
