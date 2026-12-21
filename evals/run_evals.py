@@ -146,7 +146,9 @@ def run_once(sc, n, cmd, args, out_dir, base):
              "--permission-mode", "dontAsk"]
     model = ["--model", args.model] if args.model else []
     try:
-        out = call(cmd, flags + ["--tools", "Read,Glob,Grep,Skill"] + model, sc["prompt"], work, args.timeout)
+        # Load the skill explicitly: these evals test behaviour with it loaded, not whether it triggers.
+        out = call(cmd, flags + ["--tools", "Read,Glob,Grep,Skill", "--allowedTools", "Read,Glob,Grep,Skill"] + model, f"/{SKILL} {sc['prompt']}", work,
+                   args.timeout)
         answer = out["result"]
         checks = regex_results(sc["checks"], answer)
         record = {"scenario": sc["id"], "run": n, "answer": out, "regex": checks}

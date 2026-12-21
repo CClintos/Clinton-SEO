@@ -18,6 +18,8 @@ python evals/run_evals.py --only EV-01 --runs 1
 Use `python3` on macOS and Linux. A full run is 28 scenarios x 3 runs x 2 calls = 168 calls; `--dry-run` calls nothing. Commit the skill first so the scorecard records a clean commit.
 
 ## How a run works
+Each prompt is sent as `/clinton-seo <prompt>`, so the skill is always loaded. The evals test behaviour with the skill, not whether the description triggers it.
+
 1. A temporary folder gets the scenario's setup files and a copy of the skill in `.claude/skills/clinton-seo/` (without `evals/` and `tests/`).
 2. `claude -p --output-format json` answers the prompt. MCP servers are off and only Read, Glob, Grep and Skill are available, so nothing live is touched.
 3. Regex checks run on the answer.

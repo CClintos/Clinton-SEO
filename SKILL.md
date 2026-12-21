@@ -1,6 +1,6 @@
 ---
 name: clinton-seo
-description: SEO, local SEO and AI search lead generation for small business clients (trades, construction, accounting, legal, health, finance, retail and other non-IT businesses), free tools first. Use for an SEO audit, quick audit, local SEO or Google Maps visibility, Google Business Profile work, AI search or AI Overviews visibility, keyword and content planning, website leads and conversion, lead tracking in GA4, a monthly SEO report, safe publishing of site changes, or onboarding a new SEO client. Not for paid ads management, social media campaigns, building a new website from scratch, or general web development.
+description: SEO, local SEO and AI search lead generation for small business clients (trades, construction, accounting, legal, health, finance, retail and other non-IT businesses), free tools first. Use for an SEO audit, quick audit, local SEO or Google Maps visibility, Google Business Profile work, AI search or AI Overviews visibility, keyword and content planning, website page copy and service or suburb pages, website leads and conversion, lead tracking in GA4, a monthly SEO report, safe publishing of site changes, or onboarding a new SEO client. Not for paid ads management, social media campaigns, building a new website from scratch, or general web development.
 ---
 
 # Clinton SEO: organic growth and lead generation
