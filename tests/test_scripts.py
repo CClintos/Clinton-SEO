@@ -252,6 +252,17 @@ def gsc_snapshot_idempotent_and_envelope():
 
 
 @test
+def lead_register_maps_to_six_ga4_events():
+    ref = (ROOT / "references" / "16-lead-tracking-and-attribution.md").read_text(encoding="utf-8")
+    table = ref.split("## Lead register status to GA4 events")[1].split("## Limits")[0]
+    rows = re.findall(r"^\| (\w+) \| (\w+_lead) \|", table, re.M)
+    assert [e for _, e in rows] == ["generate_lead", "working_lead", "qualify_lead", "disqualify_lead", "close_convert_lead", "close_unconvert_lead"], rows
+    header = (ROOT / "templates" / "lead-register.csv").read_text(encoding="utf-8").splitlines()[0].split(",")
+    for col in ("status", "qualified", "won", "value", "quote_value_aud", "lost_reason", "how_heard"):
+        assert col in header, col
+
+
+@test
 def internal_links_resolve_redirects():
     site = make_site({"index.html": mini_page("Home page about boats", "Boats " * 60, '<a href="/old/">old</a>'), "new/index.html": mini_page("New page about boats", "Boats " * 60)},
                      routes={"/old/": {"status": 301, "location": "/new/"}})

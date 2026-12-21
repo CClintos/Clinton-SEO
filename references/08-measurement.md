@@ -23,3 +23,5 @@ Compare year on year for seasonal businesses. Pick the next action from the bigg
 
 ## Reports
 Lead with the result. Table of before and now. Say what is measured, what is inferred, what is unknown. Name next three actions. Template: templates/weekly-routine.md.
+
+GA4 check: templates/ga4-audit-checklist.md. Dashboard: templates/looker-studio-spec.md. Archive Search Console monthly (scripts/gsc_snapshot.py) so year-on-year reports survive the history limit.

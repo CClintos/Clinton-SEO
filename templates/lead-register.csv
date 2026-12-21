@@ -1,2 +1,2 @@
-date,channel,landing_page,type,qualified,won,value,notes
-2026-01-01,organic,/example-page/,form,yes,no,,"example row: delete. No names, phone numbers or emails in this file"
+date,channel,landing_page,type,status,qualified,won,value,quote_value_aud,lost_reason,how_heard,notes
+2026-01-01,organic,/example-page/,form,qualified,yes,no,,,,search,"example row: delete. No names, phone numbers or emails in this file"

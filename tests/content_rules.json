@@ -252,6 +252,24 @@
   "note": "AI scope rows are never added to default totals"
  },
  {
+  "id": "CR-42",
+  "wp": "B20",
+  "glob": "references/16-lead-tracking-and-attribution.md",
+  "mode": "present",
+  "flags": "i",
+  "pattern": "30 key events per standard property",
+  "note": "GA4 limits stated"
+ },
+ {
+  "id": "CR-42b",
+  "wp": "B20",
+  "glob": "references/15-conversion-optimisation.md",
+  "mode": "present",
+  "flags": "i",
+  "pattern": "sample-size calculation",
+  "note": "A/B gate"
+ },
+ {
   "id": "CR-50",
   "wp": "D6",
   "glob": "references/31-paid-tools-and-trials.md",

@@ -47,3 +47,6 @@ For each issue deliver the actual proposed headline, button text, form field lis
 - Phone width first screen test: before scrolling, the promise, one proof point and the phone number or primary action must all be visible.
 - Three answers test for a busy screen: what is this, who is it for, what do I do next. If the page cannot answer all three at a glance, cut or reorder.
 - Measure form success and phone taps with the tested snippets in tracking/ (references/16). Experiment ideas by page type: see the upstream project's cro/references/experiments.md. Test one change at a time; with small traffic judge by qualified enquiries over weeks.
+
+## A/B test gate
+Before an A/B test, run a sample-size calculation for the change you hope to see. Most small business sites do not have the traffic, so make one change at a time and compare periods with `seo_diff.py` and `lead_report.py`, noting season and other changes. Use PostHog's free tier or GrowthBook's starter plan only when the numbers justify it. Clarity routine: templates/clarity-monthly-sop.md. Spam control: tracking/snippets/turnstile-honeypot.md.
