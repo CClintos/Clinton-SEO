@@ -131,6 +131,15 @@
   "note": "gate lists the unique data point options and the launch batch field"
  },
  {
+  "id": "CR-12",
+  "wp": "B5",
+  "glob": "templates/review-request-templates.md",
+  "mode": "absent",
+  "flags": "i",
+  "pattern": "\\b(discount|voucher|prize|gift card|in exchange|entry into a draw)\\b",
+  "note": "CR-12"
+ },
+ {
   "id": "CR-14",
   "wp": "B10",
   "glob": "templates/page-brief.md",
@@ -243,6 +252,25 @@
   "note": "existing location pages are left alone"
  },
  {
+  "id": "CR-27",
+  "wp": "B5",
+  "glob": "templates/review-reply-library.md",
+  "mode": "absent",
+  "flags": "i",
+  "pattern": "\\b(diagnosis|treatment plan|prescription|surgery|symptoms)\\b",
+  "note": "CR-27"
+ },
+ {
+  "id": "CR-28",
+  "wp": "B5",
+  "glob": "references/24-reputation-and-reviews.md",
+  "mode": "only_with",
+  "flags": "i",
+  "pattern": "48 hours",
+  "note": "CR-28",
+  "with": "internal SOP"
+ },
+ {
   "id": "CR-29",
   "wp": "B6",
   "glob": "references/23-au-compliance.md",
@@ -331,6 +359,15 @@
   "flags": "i",
   "pattern": "sample-size calculation",
   "note": "A/B gate"
+ },
+ {
+  "id": "CR-43",
+  "wp": "B21",
+  "glob": "references/17-advanced-local-seo.md",
+  "mode": "present",
+  "flags": "i",
+  "pattern": "(?s)owner approval first.*Business Redressal Complaint Form",
+  "note": "CR-43"
  },
  {
   "id": "CR-50",

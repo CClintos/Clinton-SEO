@@ -106,5 +106,11 @@ Authoritative sources behind the rule corrections in references/20. Re-check a p
 | Free keyword tool limits: Keyword Planner access, Ahrefs Free 1,000 rows, Semrush free 10 reports a day, SerpApi 250 a month, AlsoAsked and Keywords Everywhere prices | https://support.google.com/google-ads/answer/7337243 , https://ahrefs.com/webmaster-tools , https://www.semrush.com/prices/ , https://serpapi.com/pricing | Keyword ladder (B8) | Partly confirmed | 2026-12-22 content |
 | Google treats automated queries as machine-generated traffic | https://developers.google.com/search/docs/essentials/spam-policies | No scraping rule (B8) | Confirmed | 2026-12-22 content |
 
+| Google review contribution policy, review links, removals and one appeal (up to 10 reviews) | https://support.google.com/contributionpolicy/answer/7400114 , https://support.google.com/business/answer/16816815 , https://support.google.com/business/answer/4596773 | Reviews (B5) | Confirmed | 2026-12-22 content |
+| Profile name, virtual office, PO box, one profile rules; redressal form | https://support.google.com/business/answer/3038177 and https://support.google.com/business/contact/business_redressal_form | Eligibility and spam (B21) | Confirmed | 2026-12-22 content |
+| Business name registration with ASIC | https://asic.gov.au/for-business-and-companies/business-names/register-a-business-name | Name rule (B3) | Confirmed | 2026-12-22 content |
+| Defamation: corporations, serious harm, concerns notice; NT adopted, WA bill | https://www.legislation.qld.gov.au/view/whole/html/inforce/current/act-2005-055 | Review legal notes (B5) | Partly confirmed (WA, NT secondary) | 2026-12-22 content |
+| ProductReview plans and trial eligibility | https://www.productreview.com.au/for-businesses/brand-management/plans-and-features | Review platforms (B5) | Confirmed | 2026-12-22 content |
+
 ## Related projects and what was actually used
 See THIRD_PARTY_NOTICES.md for licences and credit. Read in full for v2.1: coreyhaines31/marketingskills (CRO, form, conversion tracking snippets), EshaRana17/claude-seo-skill (keywords, brief), SiteOne Crawler and Lighthouse CI (README and configuration docs). AgriciDaniel/claude-seo was only seen in a summary; nothing taken. Keep one set of instructions in this skill to avoid contradictory guidance from overlapping skills.

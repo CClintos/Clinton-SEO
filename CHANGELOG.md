@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased (v2.4.0)
+- B5: reputation and reviews reference, request and reply templates, tracker, Australian platform list. CR-12, CR-27, CR-28.
+- B21: Business Profile eligibility rules and competitor spam process with owner approval, report log. CR-43.
 - D2: connected data-source detection, shared usage ledger with caps (scripts/_common.py ledger_check and ledger_append), data-source checklist.
 - B3: Australian citation tracker and NAP matrix, business-name rule (Google rule and ASIC law kept separate). CR-24.
 - B9: why-does-this-page-not-rank tree and search experience check. CR-15.

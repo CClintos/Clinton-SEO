@@ -27,6 +27,7 @@ Load only what the current task needs (SKILL.md router). Size budget: each file 
 | 21-campaign-loop-and-modes.md | Every-session routine, adaptive loop, seasonality, regression guard | Every session; review |
 | 23-au-compliance.md | Australian privacy, spam, consumer law, health, finance, migration, NDIS, trade licence and legal advertising rules (risk awareness, not legal advice) | Regulated or YMYL clients; tracking and email; pricing pages |
 | 22-au-local-market.md | Australian directories and registers, lead marketplaces, review and spam law, address and phone formats | Any Australian client; local mode; citations |
+| 24-reputation-and-reviews.md | Asking, replying, reporting reviews; platforms; legal notes | local, reputation |
 | 30-agency-ops.md | Access levels, onboarding, auDA domain check, offboarding | onboard; offboarding |
 | 31-paid-tools-and-trials.md | Paid tool prices, verdicts, buy triggers and trial rules | Any paid tool or trial question |
 | 32-free-keyword-research.md | Free keyword ladder with limits, volume tiers | keywords mode before any trial |

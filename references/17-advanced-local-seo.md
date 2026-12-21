@@ -53,3 +53,12 @@ An emergency the owner will phone about. Work calmly and change one thing at a t
 ## Business Profile API access (for reporting or managing many locations)
 Only needed for scripted access; the profile itself is managed in the app. Per Google's prerequisites page (checked 2026-12-20): a Google Cloud project, an Organization account, and an "Application for Basic API Access" request through the GBP API contact form, using an email that is an owner or manager of the profile. In the Cloud console, a quota of 0 QPM means not yet approved and 300 QPM means approved. Older guidance also asked for a verified profile active for 60 days or more with a website; that was not on the page when checked, so confirm on the page. Approval times quoted by agencies (such as about 14 days) are anecdotal. Notifications API users must re-verify Pub/Sub topic ownership before 31 Jan 2027. A new Reviews API is in alpha (v1alpha); do not build on alpha features for a client.
 
+## Business Profile eligibility and competitor spam
+**Client rules (never break these for a client):** no keywords, suburbs or taglines added to the name (references/07); no virtual office or rented mailing address where you do not operate; no PO boxes or remote mailboxes; a co-working address only with clear signage, staffed by your own people and receiving customers in business hours; one profile per business; service-area businesses use a service area and hide the address if customers are not served there (Google help 3038177, checked 2026-12-22). A request to add "Plumber Sydney" to a name is refused and explained: it risks suspension.
+
+**Competitor spam (owner approval first, every time):**
+1. Gather evidence: listing screenshot, Street View, ABN Lookup and ASIC name search, the competitor's own website and signage.
+2. Use "Suggest an edit" in Google Maps for single fixes (name, address, closed).
+3. Escalate serious or repeated fraud on name, phone or website with Google's Business Redressal Complaint Form (https://support.google.com/business/contact/business_redressal_form). Google does not guarantee action or send updates.
+4. Log each report in templates/gbp-spam-report-log.csv and recheck after 2 to 4 weeks.
+5. Never mass-report, never report on suspicion alone, and never report a competitor's genuine reviews.
