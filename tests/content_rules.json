@@ -252,6 +252,24 @@
   "note": "AI scope rows are never added to default totals"
  },
  {
+  "id": "CR-50",
+  "wp": "D6",
+  "glob": "references/31-paid-tools-and-trials.md",
+  "mode": "present",
+  "flags": "i",
+  "pattern": "never create new accounts, email addresses or payment cards",
+  "note": "re-trial rule"
+ },
+ {
+  "id": "CR-50b",
+  "wp": "D6",
+  "glob": "references/31-paid-tools-and-trials.md",
+  "mode": "present",
+  "flags": "i",
+  "pattern": "2 consecutive monthly reports",
+  "note": "cancel if unused"
+ },
+ {
   "id": "CR-52-01",
   "wp": "E1",
   "glob": "templates/access-request-checklist.md",

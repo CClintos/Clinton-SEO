@@ -1,7 +1,9 @@
 # Trial capture plan
 Trial start / end / cancel by (owner cancels):
 Units at start / reserve:
-Domain, competitors (from real results), seed topics, country database:
+Plan trialled (SEO, Starter, Pro+ or Advanced; no AI Visibility Toolkit trial):
+Domain, competitors (from real results), seed topics, country database (au):
+Client consent logged:
 Day | Report | Units used | File saved | Done
 1 Domain overview, organic keywords, top pages
 1 Site audit started

@@ -2,6 +2,8 @@
 
 A trial is a one off burst of paid data. Plan it before you start it. Everything must be exported to files, because it disappears when you cancel.
 
+Plan names in 2026 are SEO, Starter, Pro+ and Advanced, and the AI Visibility Toolkit has no trial: if AI data is needed, trial Starter (SEO + AI Search) and confirm the AI reports inside the app (prices and verdicts: references/31, seen 2026-12-20). Use database `au` for Australian clients.
+
 ## Before starting (day 0)
 - Write the cancel date (trial end minus 1 day) in the decisions list and tell the owner. Owner cancels in their own account; never handle their card.
 - Capture the free baseline first: GSC 28 days, GA4 leads, pages indexed.

@@ -28,4 +28,5 @@ Load only what the current task needs (SKILL.md router). Size budget: each file 
 | 23-au-compliance.md | Australian privacy, spam, consumer law, health, finance, migration, NDIS, trade licence and legal advertising rules (risk awareness, not legal advice) | Regulated or YMYL clients; tracking and email; pricing pages |
 | 22-au-local-market.md | Australian directories and registers, lead marketplaces, review and spam law, address and phone formats | Any Australian client; local mode; citations |
 | 30-agency-ops.md | Access levels, onboarding, auDA domain check, offboarding | onboard; offboarding |
+| 31-paid-tools-and-trials.md | Paid tool prices, verdicts, buy triggers and trial rules | Any paid tool or trial question |
 | 36-msp-data-handling.md | Disclosure, consent, redaction, retention, privacy obligations | onboard; before any third-party tool |
