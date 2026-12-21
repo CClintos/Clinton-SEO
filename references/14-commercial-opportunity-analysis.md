@@ -49,6 +49,8 @@ Also never invent keyword difficulty, CPC, competitor traffic, ranking positions
 ## Expanding a seed topic (modifier families)
 Definition and how to; problem or pain; comparison (vs, best, alternatives); audience; attribute; price and cost; location (only for local businesses); format (checklist, calculator, template); questions (who, what, when, why, how, can, should). Real phrasing sources, most reliable first: the site's own Search Console queries, site search, customer emails and sales calls, a keyword tool, live results (autocomplete, related searches, People Also Ask), forums.
 
+Free sources in order: references/32-free-keyword-research.md.
+
 ## Map keywords to URLs
 One primary cluster per URL. Status per row: `existing - optimise`, `existing - expand`, `new`, `merge into X`, `retire and redirect`. Map to existing pages first. Two queries share a cluster when one page could fully satisfy both; split them when the intent or the answer changes. If you cannot see the results page, say the clustering is unvalidated (scripts/keyword_cluster.py is wording based).
 

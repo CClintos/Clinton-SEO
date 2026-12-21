@@ -261,6 +261,15 @@
   "note": "AI scope rows are never added to default totals"
  },
  {
+  "id": "CR-31b",
+  "wp": "B8",
+  "glob": "references/32-free-keyword-research.md",
+  "mode": "present",
+  "flags": "i",
+  "pattern": "Never scrape Google",
+  "note": "no scraping rule"
+ },
+ {
   "id": "CR-42",
   "wp": "B20",
   "glob": "references/16-lead-tracking-and-attribution.md",

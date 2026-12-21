@@ -103,5 +103,8 @@ Authoritative sources behind the rule corrections in references/20. Re-check a p
 | Google AI features guide: what is not needed | https://developers.google.com/search/docs/appearance/ai-features | Myths list (B7) | Confirmed | 2026-12-22 content |
 | Knowledge Graph Search API still live, migrating to Cloud Enterprise Knowledge Graph | https://developers.google.com/knowledge-graph | Entity check (B7) | Confirmed | 2026-12-22 content |
 
+| Free keyword tool limits: Keyword Planner access, Ahrefs Free 1,000 rows, Semrush free 10 reports a day, SerpApi 250 a month, AlsoAsked and Keywords Everywhere prices | https://support.google.com/google-ads/answer/7337243 , https://ahrefs.com/webmaster-tools , https://www.semrush.com/prices/ , https://serpapi.com/pricing | Keyword ladder (B8) | Partly confirmed | 2026-12-22 content |
+| Google treats automated queries as machine-generated traffic | https://developers.google.com/search/docs/essentials/spam-policies | No scraping rule (B8) | Confirmed | 2026-12-22 content |
+
 ## Related projects and what was actually used
 See THIRD_PARTY_NOTICES.md for licences and credit. Read in full for v2.1: coreyhaines31/marketingskills (CRO, form, conversion tracking snippets), EshaRana17/claude-seo-skill (keywords, brief), SiteOne Crawler and Lighthouse CI (README and configuration docs). AgriciDaniel/claude-seo was only seen in a summary; nothing taken. Keep one set of instructions in this skill to avoid contradictory guidance from overlapping skills.

@@ -23,7 +23,7 @@ Full index of references with "load when" notes: references/README.md.
 | full-audit | 03, 11, 15, 17, 18 | crawl_audit, internal_links, schema_validate, sitemap_check, performance_check | every finding labelled and prioritised | audit-findings.md |
 | strategy | 14, 18, 04 | keyword_cluster, topical_map | 90-day plan tied to commercial value | opportunity register, plan |
 | local | 17, 22, 07, 23 | | profile, listings and reviews plan agreed | listings register, local actions |
-| keywords | 14 | keyword_cluster, gsc_opportunities | clusters mapped to pages, volumes as ranges | opportunity register |
+| keywords | 32, 14 | keyword_cluster, gsc_opportunities | clusters mapped to pages, volumes as ranges | opportunity register |
 | content | 19, 04, 05, 13 | check_copy --style, html_check | brief approved or page passes QA | page-brief.md, block QA |
 | cro | 15 | conversion_check | changes proposed with expected effect | cro-review.md |
 | tracking | 16 | lead_report | test lead seen in GA4, spam reject not counted | tracking notes, lead register |

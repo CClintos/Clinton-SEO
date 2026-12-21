@@ -29,4 +29,5 @@ Load only what the current task needs (SKILL.md router). Size budget: each file 
 | 22-au-local-market.md | Australian directories and registers, lead marketplaces, review and spam law, address and phone formats | Any Australian client; local mode; citations |
 | 30-agency-ops.md | Access levels, onboarding, auDA domain check, offboarding | onboard; offboarding |
 | 31-paid-tools-and-trials.md | Paid tool prices, verdicts, buy triggers and trial rules | Any paid tool or trial question |
+| 32-free-keyword-research.md | Free keyword ladder with limits, volume tiers | keywords mode before any trial |
 | 36-msp-data-handling.md | Disclosure, consent, redaction, retention, privacy obligations | onboard; before any third-party tool |
