@@ -178,6 +178,7 @@ def check_skill(root):
     text = read(root / "SKILL.md")
     if text is None:
         return ["skill: SKILL.md is missing"]
+    text = text.replace("\r\n", "\n")  # Windows checkouts
     fails = []
     front = re.match(r"---\r?\n(.*?)\r?\n---", text, re.S)
     fields = dict(re.findall(r"(?m)^([a-z-]+):[ \t]*(.*?)[ \t]*$", front.group(1))) if front else {}

@@ -1431,13 +1431,13 @@ def final_fictional_plumber_report_rebuilds_without_placeholders():
     for name in ("audit-report.md", "monthly-report.md"):
         assert not re.search(r"\{\{?\w+\}\}?", (d / name).read_text(encoding="utf-8")), name
     i = d / "report-inputs"
-    with tempdir() as t:
-        out = pathlib.Path(t) / "monthly-report.md"
-        run_script("monthly_report.py", "--business", "Exampleton Pipeworks (fictional)", "--month", "2026-11",
-                   "--register", str(i / "leads.csv"), "--gsc-archive", str(i / "gsc"), "--site", "example",
-                   "--gbp", str(i / "gbp.csv"), "--ga4", str(i / "ga4.csv"), "--notes", str(i / "notes.json"),
-                   "--out", str(out), rc=0)
-        assert out.read_text(encoding="utf-8") == (d / "monthly-report.md").read_text(encoding="utf-8")
+    t = tempdir()
+    out = pathlib.Path(t) / "monthly-report.md"
+    run_script("monthly_report.py", "--business", "Exampleton Pipeworks (fictional)", "--month", "2026-11",
+               "--register", str(i / "leads.csv"), "--gsc-archive", str(i / "gsc"), "--site", "example",
+               "--gbp", str(i / "gbp.csv"), "--ga4", str(i / "ga4.csv"), "--notes", str(i / "notes.json"),
+               "--out", str(out), rc=0)
+    assert out.read_text(encoding="utf-8") == (d / "monthly-report.md").read_text(encoding="utf-8")
 
 
 @test
