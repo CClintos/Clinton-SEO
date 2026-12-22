@@ -423,7 +423,7 @@ HEADS = ["GBP categories", "Schema subtype", "Page set", "Buyer question pattern
          "Directories, registers and associations", "Review platforms", "Google free surfaces", "Social platforms",
          "Compliance", "Do not say", "Review requests"]
 SLUGS = ["accounting", "automotive", "beauty-wellness", "childcare", "cleaning", "construction", "ecommerce", "education-tutoring",
-         "engineering", "finance", "healthcare", "hospitality", "landscaping", "legal", "manufacturing", "ndis-providers",
+         "engineering", "finance", "healthcare", "hospitality", "landscaping", "legal", "manufacturing", "msp-it-services", "ndis-providers",
          "pest-control", "real-estate", "removalists", "trades", "veterinary"]
 
 

@@ -1,5 +1,12 @@
 # Changelog
 
+## v3.3.0 (unreleased)
+
+MSP and Australian market fit.
+
+- M1: added an MSP and IT services playbook (support-now and change-provider searches kept apart, proof, lead fields and "do not say" lines), so IT providers, including one running the skill on its own site, are in scope.
+- M1: EV-13 routing now includes a fictional managed IT provider and expects the msp-it-services playbook.
+<!--3.3.0-->
 ## v3.2.0 (unreleased)
 
 Ready for the January 2027 core update. Built from ROADMAP-NEXT.md.

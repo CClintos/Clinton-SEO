@@ -27,5 +27,6 @@ Every playbook has the same headings: GBP categories, Schema subtype, Page set, 
 | [removalists](removalists.md) | Quote requests and calls. |
 | [landscaping](landscaping.md) | Quote requests with project photos. |
 | [pest-control](pest-control.md) | Urgent calls and inspection bookings. |
+| [msp-it-services](msp-it-services.md) | Change-of-provider and project enquiries; urgent support calls. |
 
 Not listed? Use the closest match and fill gaps with references/14 and 18; add a new playbook after the project.

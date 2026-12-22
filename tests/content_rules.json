@@ -1621,5 +1621,59 @@
   "flags": "i",
   "pattern": "Do not make a page per query",
   "note": "J4 no page per query"
+ },
+ {
+  "id": "CR-M1-01",
+  "wp": "M1",
+  "glob": "playbooks/industries/msp-it-services.md",
+  "mode": "present",
+  "flags": "m",
+  "pattern": "^- \"Partner\" status .*confirmed in writing",
+  "note": "MSP playbook keeps the partner status 'do not say' line"
+ },
+ {
+  "id": "CR-M1-02",
+  "wp": "M1",
+  "glob": "playbooks/industries/msp-it-services.md",
+  "mode": "present",
+  "flags": "m",
+  "pattern": "^- \"Certified\" .*current certificate",
+  "note": "MSP playbook keeps the certification 'do not say' line"
+ },
+ {
+  "id": "CR-M1-03",
+  "wp": "M1",
+  "glob": "playbooks/industries/msp-it-services.md",
+  "mode": "present",
+  "flags": "m",
+  "pattern": "^- \"24/7\" unless .*confirmed in writing",
+  "note": "MSP playbook keeps the 24/7 'do not say' line"
+ },
+ {
+  "id": "CR-M1-04",
+  "wp": "M1",
+  "glob": "playbooks/industries/msp-it-services.md",
+  "mode": "present",
+  "flags": "m",
+  "pattern": "^- Response-time or uptime guarantees .*written service agreement",
+  "note": "MSP playbook keeps the guarantee 'do not say' line"
+ },
+ {
+  "id": "CR-M1-05",
+  "wp": "M1",
+  "glob": "playbooks/industries/msp-it-services.md",
+  "mode": "present",
+  "flags": "m",
+  "pattern": "^- \"Fully secure\"",
+  "note": "MSP playbook keeps the 'fully secure' 'do not say' line"
+ },
+ {
+  "id": "CR-M1-06",
+  "wp": "M1",
+  "glob": "playbooks/industries/msp-it-services.md",
+  "mode": "present",
+  "flags": "m",
+  "pattern": "^- Client names, logos, systems or incidents without written consent",
+  "note": "MSP playbook keeps the client consent 'do not say' line"
  }
 ]
