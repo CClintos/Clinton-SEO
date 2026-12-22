@@ -28,7 +28,7 @@ Export the same length of time before and after (page, query, device or country)
 
 ### December and January traps
 A late December drop is often the holidays. Before naming Google:
-- Run `python scripts/drop_triage.py BEFORE AFTER --before-start DATE --before-end DATE --after-start DATE --after-end DATE --year-ago FILE`, where FILE is the after weeks one year earlier. It warns when a window touches 20 December to 31 January, or the windows differ in length or weekday mix. Clicks within 10% of last year print as "similar to last year" (a rule of thumb, not a test).
+- Run `python scripts/drop_triage.py BEFORE AFTER --before-start DATE --before-end DATE --after-start DATE --after-end DATE --year-ago FILE`, where FILE is the after weeks one year earlier. It warns when a window touches 20 December to 31 January, only one window holds Black Friday to Cyber Monday, or the windows differ in length or weekday mix. With --year-ago and the after dates it also says when a rollout was running in the same weeks last year. Clicks within 10% of last year print as "similar to last year" (a rule of thumb, not a test).
 - Check public holidays, office closure, paused ad spend, stock or booking limits, and which surface fell (web, images, Discover, AI features, Maps).
 - From 5 December 2026 Search Console classifies branded queries more precisely, so brand filter clicks and impressions may fall. Search itself did not change (https://support.google.com/webmasters/answer/6211453).
 - If the after window overlaps a rollout, or ends within 7 days after one, the script says to wait.

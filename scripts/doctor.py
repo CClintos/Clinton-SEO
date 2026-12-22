@@ -2,13 +2,14 @@
 """Check this computer is ready to run the scripts. Read only, apart from a temporary file it deletes. No network calls.
 Usage: doctor.py
 Reports: Python version, console encoding, time zone data, optional tools (node, git), write access to the
-current folder, and which API keys and settings are set. Key names are printed as "set" or "not set".
+current folder, how old the Google update log is, and which API keys and settings are set. Key names are printed as "set" or "not set".
 Values are never printed, not even in part.
 Exit 0 when the core scripts can run, 1 when they cannot (Python older than 3.10, or the current folder is
 not writable), 2 on bad arguments. Missing keys and optional tools never fail the check."""
-import argparse, os, shutil, sys
+import argparse, datetime, json, os, shutil, sys
 
 MIN_PYTHON = (3, 10)
+LOG_DAYS = 14   # our own limit for calling the update log old
 # Environment variables the scripts read, with the script that uses each one. Test hosts are left out.
 KEYS = (
     ("BING_WEBMASTER_API_KEY", "bing_wmt.py"),
@@ -60,6 +61,18 @@ def timezone_data():
         return False
 
 
+def update_log(path=None, today=None):
+    """One line on when the Google update log was last checked."""
+    path = path or os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "google-updates.json")
+    try:
+        with open(path, encoding="utf-8") as f:
+            checked = datetime.date.fromisoformat(json.load(f)["last_verified"])
+    except (OSError, ValueError, KeyError, TypeError):
+        return "could not be read (data/google-updates.json)"
+    age = ((today or datetime.date.today()) - checked).days
+    return f"last checked {checked.day} {checked:%B %Y}" + (f", {age} days ago. Run updates_fetch.py to look for newer updates" if age > LOG_DAYS else "")
+
+
 def is_set(name):
     return "set" if os.environ.get(name) else "not set"
 
@@ -74,6 +87,7 @@ def main(argv=None):
     print(f"  Console encoding: {encoding}" + ("" if encoding.lower().replace("-", "").startswith("utf")
                                                else " (some characters may show as ?; setting PYTHONUTF8=1 helps)"))
     print("  Time zone data: " + ("found" if timezone_data() else "not found (not required; on Windows it comes from the tzdata package)"))
+    print("  Google update log: " + update_log())
     print("\nOptional tools")
     for name, use in TOOLS:
         print(f"  {name}: {'found' if shutil.which(name) else 'not found'} ({use})")
