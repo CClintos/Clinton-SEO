@@ -1,5 +1,11 @@
 # Changelog
 
+## v3.2.0 (unreleased)
+
+Ready for the January 2027 core update. Built from ROADMAP-NEXT.md.
+
+- J1: the Google update log records when an update was preannounced, started, posted by Google and completed. `updates_check.py` no longer treats a preannouncement as a rollout, warns when rollouts overlap, shows Australian local time (`--tz`, default sydney), prints a pre-update checklist (`--baseline`) and rejects damaged data files or a bad `--days` with a clear error.
+<!--3.2.0-->
 ## v3.1.0 (2026-12-22)
 
 Google's recent changes, checked against Google pages. No new tone, length, heading or structure rule was found, so writing style is unchanged.

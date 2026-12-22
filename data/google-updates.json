@@ -11,12 +11,18 @@
  "policy": "Every entry must cite a Google-owned URL. Third-party-only claims belong in unverified[]. Bump last_verified each time an entry is added or revised. Never state an industry-specific traffic loss for an update: Google has not published per-industry drop figures.",
  "_schema_doc": {
   "updates[]": {
-   "date": "ISO date YYYY-MM-DD (Google's announcement date; for a rollout, the date it began).",
+   "date": "ISO date YYYY-MM-DD (Google's announcement date; for a rollout, the date it began; for a preannounced update, the date it was preannounced).",
    "name": "Short human-readable title.",
    "kind": "One of: core | spam | core+spam | policy | qrg | product | schema | cwv | discover | documentation.",
    "source": "Required. Must use HTTPS and an approved Google-owned hostname listed by the tests.",
    "notes": "Optional. One-line summary of practitioner impact.",
-   "end_date": "Optional ISO date the rollout was marked complete, or announcement date plus the stated rollout length for older entries."
+   "end_date": "Optional ISO date the rollout was marked complete, or announcement date plus the stated rollout length for older entries.",
+   "status": "Optional: preannounced | rolling_out | complete, as of last_verified. A preannounced entry has not started and is never counted as an overlap.",
+   "preannounced_at": "Optional. When Google said an update was coming. ISO 8601 UTC time, or a date only if Google gave no time.",
+   "started_at": "Optional. When the rollout began, taken from Google's update text or the dashboard. ISO 8601 UTC time, or a date only if Google gave a date only. The dashboard feed's begin time can be the preannouncement, so check the text.",
+   "completed_at": "Optional. When the dashboard marks the rollout finished. ISO 8601 UTC time, or a date only.",
+   "disclosed_at": "Optional. When Google posted that the rollout had started (ISO 8601 UTC). Can be well after started_at.",
+   "overlaps": "Optional list of the names of other updates[] entries whose rollout ran at the same time, so their effects cannot be separated."
   },
   "unverified[]": {
    "date": "ISO date or YYYY-MM-xx if exact date unconfirmed.",
@@ -497,7 +503,11 @@
    "kind": "core",
    "source": "https://status.search.google.com/incidents/WLxcJyC6jMWMfryxsKMc",
    "notes": "Global rollout in all languages; started 10 Nov, complete as of 24 Nov 2026.",
-   "end_date": "2026-11-24"
+   "end_date": "2026-11-24",
+   "status": "complete",
+   "started_at": "2026-11-10T18:06:00+00:00",
+   "disclosed_at": "2026-11-10T18:07:10+00:00",
+   "completed_at": "2026-11-24T14:03:00+00:00"
   },
   {
    "date": "2026-11-12",
@@ -589,7 +599,13 @@
    "kind": "core",
    "source": "https://status.search.google.com/incidents/AXrqxXXdtSjj3672ux7X",
    "notes": "Preannounced 24 Nov. Released 2 Dec (Google posted this 16 Dec, rollout up to 3 weeks); complete 18 Dec, about 16 days. The dashboard's 23 days counts from the preannouncement. Stated focus: relevance, including longer and complex questions, and better personalised results. Overlaps the 8-9 Dec spam update, so changes then cannot be cleanly attributed (our inference).",
-   "end_date": "2026-12-18"
+   "end_date": "2026-12-18",
+   "status": "complete",
+   "preannounced_at": "2026-11-24T15:03:11+00:00",
+   "started_at": "2026-12-02",
+   "disclosed_at": "2026-12-16T16:35:47+00:00",
+   "completed_at": "2026-12-18T10:10:00+00:00",
+   "overlaps": ["December 2026 spam update"]
   },
   {
    "date": "2026-12-03",
@@ -625,7 +641,12 @@
    "kind": "spam",
    "source": "https://status.search.google.com/incidents/heo3hA3QQ3rnMjqxFW5z",
    "notes": "Global, all languages; started 8 Dec, complete as of 9 Dec 2026 (about 28 hours). Overlaps the December core update.",
-   "end_date": "2026-12-09"
+   "end_date": "2026-12-09",
+   "status": "complete",
+   "started_at": "2026-12-08T08:29:00+00:00",
+   "disclosed_at": "2026-12-08T08:29:34+00:00",
+   "completed_at": "2026-12-09T12:45:00+00:00",
+   "overlaps": ["December 2026 core update"]
   },
   {
    "date": "2026-12-09",
@@ -644,9 +665,11 @@
   {
    "date": "2026-12-16",
    "name": "January 2027 core update preannounced",
-   "kind": "documentation",
+   "kind": "core",
    "source": "https://status.search.google.com/incidents/fU879N8NogSGvAqh2dqp",
-   "notes": "Preannounced on the dashboard, not yet rolled out; focuses on how systems evaluate content, including freshness, especially for longer, more complex questions."
+   "notes": "Preannounced on the dashboard, not yet rolled out; focuses on how systems evaluate content, including freshness, especially for longer, more complex questions.",
+   "status": "preannounced",
+   "preannounced_at": "2026-12-16T22:51:05+00:00"
   },
   {"date": "2026-10-05", "name": "Helpful content page adds Main content section and fabricated-author warning", "kind": "documentation", "source": "https://developers.google.com/search/docs/fundamentals/creating-helpful-content", "notes": "Page stamp; no changelog entry."},
   {"date": "2026-10-15", "name": "More links in AI answers and Preferred Sources carousels", "kind": "product", "source": "https://blog.google/products-and-platforms/products/search/updates-ai-mode-overviews-explore-web/", "notes": "More inline and end-of-answer links; official-site and creator-link tests."},

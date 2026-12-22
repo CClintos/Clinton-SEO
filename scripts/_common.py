@@ -200,3 +200,50 @@ def ledger_append(tool, client, calls=1, cost=0.0, month=None, path=None):
         if new:
             w.writerow(["month", "tool", "client_code", "calls", "cost_aud"])
         w.writerow([month or datetime.date.today().strftime("%Y-%m"), tool, client, calls, f"{cost:.2f}"])
+
+# ---- Australian time (J1) ----
+# Windows often has no tz database without the tzdata package, so there is a small built-in rule as well (valid from 2008):
+# NSW and SA are on daylight saving from the first Sunday in October to the first Sunday in April; QLD and WA never are.
+TZ_ZONES = {"sydney": "Australia/Sydney", "brisbane": "Australia/Brisbane", "perth": "Australia/Perth",
+            "adelaide": "Australia/Adelaide", "utc": "UTC"}
+# name: (standard offset in minutes, standard abbreviation, daylight abbreviation or None)
+_TZ_RULES = {"sydney": (600, "AEST", "AEDT"), "brisbane": (600, "AEST", None), "perth": (480, "AWST", None),
+             "adelaide": (570, "ACST", "ACDT"), "utc": (0, "UTC", None)}
+
+
+def parse_when(s):
+    """ISO 8601 date or time. A date only stays a datetime.date; a time becomes an aware UTC datetime
+    (no offset means UTC). Raises ValueError or TypeError."""
+    if len(s) == 10:
+        return datetime.date.fromisoformat(s)
+    d = datetime.datetime.fromisoformat(s[:-1] + "+00:00" if s.endswith("Z") else s)
+    return d.replace(tzinfo=datetime.timezone.utc) if d.tzinfo is None else d.astimezone(datetime.timezone.utc)
+
+
+def _first_sunday(year, month):
+    d = datetime.date(year, month, 1)
+    return d + datetime.timedelta(days=(6 - d.weekday()) % 7)
+
+
+def au_fallback(when, tz):
+    """Convert an aware datetime to local time using the built-in rule (no zoneinfo)."""
+    offset, std_name, dst_name = _TZ_RULES[tz]
+    if dst_name:
+        # Both changes happen at 2 am standard time, so compare in standard time.
+        std = when.astimezone(datetime.timezone.utc).replace(tzinfo=None) + datetime.timedelta(minutes=offset)
+        two = datetime.time(2)
+        if std >= datetime.datetime.combine(_first_sunday(std.year, 10), two) or std < datetime.datetime.combine(_first_sunday(std.year, 4), two):
+            offset, std_name = offset + 60, dst_name
+    return when.astimezone(datetime.timezone(datetime.timedelta(minutes=offset), std_name))
+
+
+def to_local(when, tz="sydney"):
+    """Convert an aware datetime to sydney, brisbane, perth, adelaide or utc."""
+    if tz != "utc":
+        try:
+            from zoneinfo import ZoneInfo
+            return when.astimezone(ZoneInfo(TZ_ZONES[tz]))
+        except (ImportError, OSError, KeyError):   # ZoneInfoNotFoundError is a KeyError
+            if tz not in _TZ_RULES:
+                raise
+    return au_fallback(when, tz)
