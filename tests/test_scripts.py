@@ -1015,7 +1015,9 @@ def tech_schema_hook_exit_codes():
     json.loads((ROOT / "integrations" / "claude-hooks.example.json").read_text(encoding="utf-8"))
 
 
-BIZ_SALES = ['prospect-snapshot.md', 'audit-report.md', '90-day-plan.md', 'qbr.md', 'proposal.md', 'packages.md', 'sow.md', 'how-we-work.md', 'sla.md', 'owner-one-pagers/job-photos.md', 'owner-one-pagers/ask-for-reviews.md', 'owner-one-pagers/post-on-gbp.md']
+BIZ_SALES = ['prospect-snapshot.md', 'audit-report.md', '90-day-plan.md', 'qbr.md', 'proposal.md', 'packages.md', 'sow.md', 'how-we-work.md', 'sla.md', 'owner-one-pagers/job-photos.md', 'owner-one-pagers/ask-for-reviews.md', 'owner-one-pagers/post-on-gbp.md',
+             'owner-one-pagers/holiday-hours-and-contact-sync.md', 'owner-one-pagers/annual-service-and-pricing-check.md',
+             'owner-one-pagers/why-we-dont-fake-dates.md', 'owner-one-pagers/spot-seo-scams.md']
 
 
 @test
