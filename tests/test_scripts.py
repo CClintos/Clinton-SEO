@@ -1989,7 +1989,8 @@ def updates_check_overlap():
     run_script("updates_check.py", "--around", "2025-03-20", "--days", "10", expect=["March 2025 Core Update"])
     run_script("updates_check.py", "2026-01-02", "2025-01-01", rc=2, expect=["END is before START"])
     run_script("updates_check.py", "not-a-date", "2025-01-01", rc=2, expect=["not a YYYY-MM-DD date"])
-    run_script("updates_check.py", "2099-01-01", "2099-02-01", expect=["0 confirmed update(s)", "past the log's last check"])
+    # frozen log: in the live one, an update still rolling out has no end date and matches every later window
+    run_script("updates_check.py", "2099-01-01", "2099-02-01", "--data", FIXTURES / "j1" / "log-2026-12-22.json", expect=["0 confirmed update(s)", "past the log's last check"])
 
 
 # ---------------- repo hygiene (E2; gathered into test_repo_lint.py by F2) ----------------
