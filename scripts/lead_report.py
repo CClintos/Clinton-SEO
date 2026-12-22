@@ -20,6 +20,8 @@ PII_COL = re.compile(r"(^|_)(name|first|last|surname|email|e-mail|phone|mobile|t
 FREE_COL = re.compile(r"^(notes?|message|comments?|enquiry_text|details|description)$", re.I)
 EMAIL = re.compile(r"[\w.+-]+@[\w-]+(\.[\w-]+)+")
 PHONE = re.compile(r"(?<!\d)(\+?\d[\d ()-]{7,}\d)(?!\d)")
+# dates look like phone numbers to PHONE, so match them first and keep them: 2026-11-03, 03-11-2026
+DATE_OR_PHONE = re.compile(r"(?<![\d-])(?P<date>20\d\d-[01]?\d-[0-3]?\d|[0-3]?\d-[01]?\d-20\d\d)(?![\d-])|" + PHONE.pattern)
 AI = re.compile(r"\b(ai|chat ?gpt|copilot|perplexity|gemini|claude)\b", re.I)
 
 
@@ -38,7 +40,7 @@ def redact(src, out):
                 if v and PII_COL.search(c.strip()):
                     v = "id-" + hashlib.sha256(v.lower().encode("utf-8")).hexdigest()[:8]
                 else:
-                    v = PHONE.sub("[phone]", EMAIL.sub("[email]", v))
+                    v = DATE_OR_PHONE.sub(lambda m: m.group() if m.group("date") else "[phone]", EMAIL.sub("[email]", v))
                 clean[c] = v
             w.writerow(clean)
     print(f"redacted {len(rows)} rows -> {out}; hashed: {', '.join(c for c in cols if PII_COL.search(c)) or 'none'}; dropped free text: {', '.join(dropped) or 'none'}")
