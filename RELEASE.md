@@ -17,7 +17,7 @@ Work top to bottom. Stop at the first failure.
    - **Call counts now:** the five v3.2 scenarios (EV-29 to EV-33) are 30 calls. The full set of 35 is 210 calls. Change these numbers when a scenario is added or removed.
 6. Record the scorecard: commit `evals/scorecard.csv`. Do not commit `evals/runs/`.
 7. Update `CHANGELOG.md` and `THIRD_PARTY_NOTICES.md`.
-8. Confirm the release heading and version in `CHANGELOG.md`.
+8. Confirm the release heading and version in `CHANGELOG.md`, and set the same version in `pyproject.toml`.
 9. Commit, tag the release and push the tag.
 
 ## Scenario map for minor releases
