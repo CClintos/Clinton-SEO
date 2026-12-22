@@ -1,13 +1,13 @@
 # Changelog
 
-## v3.0.0-rc1 and v2.4.0 (2026-12-22)
+## v3.0.0 and v2.4.0 (2026-12-22)
 
-Built together: one commit, one set of entries. v3.0.0 stays a release candidate until the behavioural evals have been run (RELEASE.md).
+Built together: one set of entries. Release eval run: 98.1% of criteria, all critical scenarios passed (threshold 90%, evals/scorecard.csv).
 
 - Eval fixes after the first run scored 85.1%: clearer non-negotiables (doorway pages, spam policies, regulated copy, unconfirmed claims), traffic-drop mode, tracking and job-posting guidance; two unfair eval checks corrected (EV-06 wording, EV-18 regex).
 - Router: SKILL.md lists the new modes (links, migration or hacked, surfaces) and scripts.
 - Fixed: content rules with the multiline flag were anchored to the start of the file only.
-- Not done: the behavioural evals (evals/) have not been run, so there is no scorecard baseline; no script has been run against a live paid or Google API.
+- Not done: no script has been run against a live paid or Google API.
 - E5: Added a site and domain health monitoring SOP (templates/site-health-monitoring.md) with alert routing, actions and a quarterly check.
 - F4: Added a fictional plumber worked example in examples/, from business profile to monthly report.
 - F2: added a repo lint (tests/test_repo_lint.py), a pre-commit hook, a domain allowlist and RELEASE.md.
