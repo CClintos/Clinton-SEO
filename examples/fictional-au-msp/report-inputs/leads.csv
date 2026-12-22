@@ -1,0 +1,38 @@
+lead_id,date,channel,landing_page,type,status,qualified,won,value,lost_reason,how_heard,contact_name,staff_count,urgency
+MSP001,2025-11-02,organic,/,form,won,yes,yes,600,,search,id-492b4c44,6,this month
+MSP002,2025-11-04,referral,/,call,qualified,yes,no,,,referral,id-77730a6b,14,this quarter
+MSP003,2025-11-06,organic,/microsoft-365-support/,form,disqualified,no,no,,home user,search,id-4cea7664,1,today
+MSP004,2026-06-02,organic,/managed-it-support/,form,qualified,yes,no,,,search,id-d2e332ef,18,this quarter
+MSP005,2026-06-04,gbp,/,call,won,yes,yes,700,,search,id-73af3510,8,today
+MSP006,2026-06-06,organic,/microsoft-365-support/,call,disqualified,no,no,,home user,search,id-cec94527,1,today
+MSP007,2026-06-08,referral,/,form,won,yes,yes,1500,,referral,id-7600d5d0,22,this month
+MSP008,2026-07-02,organic,/managed-it-support/,form,won,yes,yes,1900,,search,id-9e57b92f,20,this quarter
+MSP009,2026-07-04,organic,/microsoft-365-support/,form,qualified,yes,no,,,search,id-8ae5a654,9,this month
+MSP010,2026-07-06,gbp,/,call,qualified,yes,no,,,search,id-907c341f,5,today
+MSP011,2026-07-08,organic,/backup-recovery/,form,disqualified,no,no,,out of area,search,id-6b56b905,3,later
+MSP012,2026-07-10,referral,/,call,won,yes,yes,900,,referral,id-4310487c,11,this month
+MSP013,2026-08-02,organic,/managed-it-support/,call,qualified,yes,no,,,search,id-28b76323,25,this quarter
+MSP014,2026-08-04,gbp,/microsoft-365-support/,call,won,yes,yes,650,,search,id-85d40def,7,today
+MSP015,2026-08-06,organic,/backup-recovery/,form,won,yes,yes,1200,,search,id-4c1b9b30,12,this month
+MSP016,2026-08-08,organic,/,form,disqualified,no,no,,job seeker,search,id-75ef0036,1,later
+MSP017,2026-09-02,organic,/managed-it-support/,form,won,yes,yes,2100,,search,id-c4f5ad91,24,this quarter
+MSP018,2026-09-04,organic,/microsoft-365-support/,call,qualified,yes,no,,,search,id-74b6cb18,10,this month
+MSP019,2026-09-06,gbp,/,call,won,yes,yes,400,,search,id-782d1ed6,4,today
+MSP020,2026-09-08,referral,/,form,qualified,yes,no,,,referral,id-8f82a7f6,16,this quarter
+MSP021,2026-09-10,organic,/backup-recovery/,form,disqualified,no,no,,home user,search,id-61cc4f3b,2,later
+MSP022,2026-10-02,organic,/managed-it-support/,form,won,yes,yes,1800,,search,id-ad29bdb7,19,this quarter
+MSP023,2026-10-04,organic,/managed-it-support/,call,qualified,yes,no,,,search,id-e51c9969,30,this quarter
+MSP024,2026-10-06,organic,/microsoft-365-support/,form,won,yes,yes,750,,search,id-9dc5a0ee,9,this month
+MSP025,2026-10-08,gbp,/,call,qualified,yes,no,,,search,id-98476c8b,6,today
+MSP026,2026-10-10,organic,/backup-recovery/,form,qualified,yes,no,,,search,id-7a9c83a2,13,this month
+MSP027,2026-10-12,organic,/,form,disqualified,no,no,,home user,search,id-e64229ed,1,later
+MSP028,2026-11-02,organic,/managed-it-support/,form,won,yes,yes,2200,,search,id-8dd4f188,26,this quarter
+MSP029,2026-11-04,organic,/managed-it-support/,call,won,yes,yes,1600,,search,id-a69168d0,17,this month
+MSP030,2026-11-06,organic,/managed-it-support/,form,qualified,yes,no,,,search,id-102b34b0,35,this quarter
+MSP031,2026-11-08,organic,/microsoft-365-support/,call,won,yes,yes,800,,search,id-fffe7091,9,today
+MSP032,2026-11-10,organic,/microsoft-365-support/,form,qualified,yes,no,,,search,id-5151347e,12,this month
+MSP033,2026-11-12,organic,/backup-recovery/,form,qualified,yes,no,,,search,id-ba2211af,15,this month
+MSP034,2026-11-14,gbp,/,call,won,yes,yes,350,,search,id-7ea918d1,4,today
+MSP035,2026-11-16,referral,/,call,qualified,yes,no,,,referral,id-75b26bba,21,this quarter
+MSP036,2026-11-18,ai,/managed-it-support/,form,qualified,yes,no,,,ChatGPT,id-39edec1f,11,this quarter
+MSP037,2026-11-20,organic,/microsoft-365-support/,form,disqualified,no,no,,home user,search,id-8e6c7a39,1,today

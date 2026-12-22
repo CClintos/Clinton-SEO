@@ -1,0 +1,42 @@
+# Business profile: Quillfern Office IT (fictional)
+- Legal name / trading name: Quillfern Office IT (invented)
+- ABN or company number: not given (fictional)
+- Founded (confirmed?): 2021, owner stated
+- Address / phone / public email (used everywhere, identical): address hidden (service-area business) / (02) 5550 4100 / hello@example.com.au
+- Account email (for signups, not shown publicly): accounts@example.com.au
+- Service area and priority hubs: Exampleton and Sampleford, NSW (both invented); visits on site and supports remotely
+- Services offered: managed IT support, Microsoft 365, backup and recovery, ad hoc support
+- Services NOT offered (never claim): software development, phone systems, home users
+- Customer types: offices with 4 to 40 staff
+- Hours (opening / after hours / emergency): business days 8.30 am to 5.30 pm; no after hours cover
+- Proof allowed: onboarding steps and contract terms from the written agreement; no client names or logos
+- Do NOT claim: partner status, certifications, round the clock cover, response time or uptime guarantees, "fully secure"
+- Named expert or author (consented): Robin Example, owner (invented), consent recorded
+- Copy rules (punctuation, tone, spelling): Australian English, no dashes, plain words
+- Price rule: no prices; explain what affects cost
+- Free offer (exact wording approved): none
+- Site stack, host, deploy method, CSP or cache notes: static HTML, shared hosting, SFTP
+- Past incidents: none known
+- Industry playbook and platform playbook chosen (playbooks/): msp-it-services; static site
+- Most profitable services / services to grow / enquiries not wanted: managed support / managed support / home users
+- Average job or customer value / enquiry to sale rate (labelled guess if unknown) / spare capacity: see the value column in the lead register (first month's fee or project price, invented) / about 40% (from the register) / two new managed clients a month
+- Best customer types and areas worth serving: offices with 15 or more staff
+- Primary conversion action (call, booking, quote, consultation): form for a change of provider, call for urgent help
+- Lead outcome updates: who records qualified and won, how often: owner, every Friday
+- Lead qualifier fields: staff count, urgency (the other playbook fields are asked by phone)
+- Regulated advertising rules (health, legal, finance, building licences): none specific; Australian Consumer Law applies to security and response claims
+- Business type: service-area (SAB)
+- Single location or several (list them; one Business Profile each): single
+- Industry: managed IT services
+- YMYL / regulated (health, legal, finance)? yes or no: no
+- Seasonality (peak and quiet months): not known; check after 12 months of records
+- Goal and date: 12 qualified enquiries a month by June 2027 (a goal, not a promise)
+- Baseline: October 2026, Search Console 97 clicks and 5,400 impressions, 6 enquiries, 11 Business Profile call clicks
+
+## Style
+- Style file path: none
+- Heading case: sentence case
+- Dashes and hyphens allowed? no dashes; hyphens allowed
+- Banned words or phrases: seamless, hassle free
+- Spelling and voice notes: Australian English, "we"
+- Publishing pace the owner is comfortable with: one page a month
