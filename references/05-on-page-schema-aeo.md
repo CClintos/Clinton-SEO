@@ -10,6 +10,7 @@
 - Headings phrased as questions where natural.
 - FAQ only where it genuinely helps buyers (real questions, answers 2 to 4 sentences). If FAQPage schema is used it must match the visible text. Google stopped showing FAQ rich results for all sites from 7 May 2026, so the markup is optional and never a selling point (references/20).
 - Named author and visible dates where they add trust (expert, health, finance, legal, technical, dated content). Update the reviewed date only when you really reviewed.
+- Change a page date only when the content has substantially changed. Check facts and update them when information changes. An old page kept as a record needs enough context that it is not read as current; fake dates are rated Low or Lowest (https://static.googleusercontent.com/media/guidelines.raterhub.com/en//searchqualityevaluatorguidelines.pdf; https://developers.google.com/search/docs/fundamentals/gen-ai-attribution-factuality).
 - Tables for criteria and comparisons; checklists; "what to ask" and "red flags" lists.
 - Facts consistent site wide (templates/faq-answer-bank.md keeps one approved answer per question).
 - Cite official sources for regulations and dates and recheck them on publishing day.

@@ -1,5 +1,13 @@
 # Changelog
 
+## v3.1.0 (2026-12-22)
+
+Google's recent changes, checked against Google pages. No new tone, length, heading or structure rule was found, so writing style is unchanged.
+- Reviews: ask every customer the same way; selecting who is asked is banned.
+- Search Console AI reporting, AI optimisation guide link, Google-Extended plans, messaging and Business Profile facts updated.
+- Content: main content, AI fact-checking, authors, claims and page dates (guidance, not ranking rules).
+- Update log: December 2026 core update corrected, January 2027 preannouncement reclassified, seven entries added.
+
 ## v3.0.0 and v2.4.0 (2026-12-22)
 
 Built together: one set of entries. Release eval run: 98.1% of criteria, all critical scenarios passed (threshold 90%, evals/scorecard.csv).

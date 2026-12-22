@@ -17,7 +17,7 @@ Link risk, disavow, free backlink sources, outreach, journalist requests and the
 - Never fabricate quotes. Use only quotes the reviewer has published or approved.
 
 ## Business Profile and social
-- GBP: correct categories, services, hours, photos, weekly or fortnightly posts, Q and A, tagged website link. Owner approves each edit.
+- GBP: correct categories, services, hours, photos, weekly or fortnightly posts, tagged website link. Owner approves each edit.
 - GBP and LinkedIn posts: draft in batches (templates/social-post-plan.md), owner approves and posts. Plain, useful, one idea each, link to a page. No client stories without consent.
 - Use tagged links so GA4 shows the source.
 

@@ -36,7 +36,7 @@ Contents: Ethics rules; Image SEO; Image speed; Licence metadata; Video on the s
 - Google wants a **watch page**: an indexed page whose main purpose is that one video, with its own title and description. A video in a corner of a service page may not be indexed as a video.
 - Embed the video where it can be seen. Do not hide it behind other elements or require a click or swipe to load it.
 - Give it a thumbnail at a stable, crawlable URL (at least 60x30 pixels; larger is better).
-- `VideoObject` needs `name`, `thumbnailUrl` and `uploadDate`. Add `description`, `duration`, `contentUrl` or `embedUrl`. Snippet: templates/jsonld-snippets.html.
+- `VideoObject` needs `name`, `thumbnailUrl` and `uploadDate`. Add `description`, `duration`, `contentUrl` or `embedUrl`, and `creator`. Snippet: templates/jsonld-snippets.html.
 - Key moments: `Clip` (you list each segment) or `SeekToAction` (you give the timestamp URL pattern). The video must be at least 30 seconds and support links into the middle.
 
 ## YouTube

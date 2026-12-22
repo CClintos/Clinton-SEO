@@ -31,7 +31,16 @@ A few high intent, high proof pages beat volume. Publishing pace follows readine
 ## E-E-A-T and regulated topics
 Experience, expertise, authoritativeness and trust are how Google's guidance describes quality, not a score or a ranking factor to report. Show them with real work, named people, credentials that can be checked, sources and dates. For YMYL topics follow the regulator: Ahpra and TGA (health), ASIC (finance), TPB (tax), legal conduct rules and building licence display (references/23). Ask Who, How and Why of every page (Google helpful content guidance, paraphrased, CC BY 4.0). Domains to ignore when scoring competitors: data/excluded-domains.txt. (Framework adapted from claude-seo, MIT.)
 
+## Main content, AI drafts and authors
+From Google's helpful content and AI content guidance and the quality rater guidelines (Dec 2026). Guidance, not a new ranking or style rule.
+- Main content is any part of the page that directly helps it achieve its purpose, including interactive features, user contributions, tabbed sections, titles and headings (https://developers.google.com/search/docs/fundamentals/creating-helpful-content).
+- Raters assess effort, originality, talent or skill, and accuracy. Unreviewed mass AI or feed pages show little to no effort, and attribution does not replace original work (https://static.googleusercontent.com/media/guidelines.raterhub.com/en//searchqualityevaluatorguidelines.pdf).
+- Fact-check all AI output before publishing, including titles, meta descriptions, structured data and alt text.
+- Never fabricate author profiles (AI headshots, invented names, false credentials).
+- Exaggerated experience or expertise claims can be rated Low; exaggerated product claims may be.
+
 ## Refresh, merge or prune (our rule, not Google's)
+Google also says to avoid quick fixes and to delete content only as a last resort (https://developers.google.com/search/docs/appearance/core-updates).
 Prefer in this order: improve, then merge with a 301, then noindex, then 410 (gone). Never delete a page only for age; check traffic, links, leads and whether it answers a real question first.
 
 ## Never fabricate

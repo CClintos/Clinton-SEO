@@ -87,7 +87,7 @@ def main():
     else:
         print("No competitor rows, so there is no gap figure.")
     if mine["days_since"] is None or mine["days_since"] > CADENCE_DAYS:
-        print(f"Soft prompt: no client review in the last {CADENCE_DAYS} days. Keep asking happy customers, without incentives or filtering "
+        print(f"Soft prompt: no client review in the last {CADENCE_DAYS} days. Keep asking every customer the same way, without incentives or selecting who is asked "
               "(one agency's observation, not a rule or a target).")
     print("Counts are only as complete as the CSV.")
     return 0

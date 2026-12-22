@@ -7,7 +7,7 @@
   "https://developers.google.com/search/updates",
   "https://blog.google/products/search/"
  ],
- "last_verified": "2026-12-20",
+ "last_verified": "2026-12-22",
  "policy": "Every entry must cite a Google-owned URL. Third-party-only claims belong in unverified[]. Bump last_verified each time an entry is added or revised. Never state an industry-specific traffic loss for an update: Google has not published per-industry drop figures.",
  "_schema_doc": {
   "updates[]": {
@@ -95,7 +95,7 @@
    "name": "QRG update (Jan 2025)",
    "kind": "qrg",
    "source": "https://static.googleusercontent.com/media/guidelines.raterhub.com/en//searchqualityevaluatorguidelines.pdf",
-   "notes": "Adds formal definition of generative AI (§2.1). Defines scaled content abuse, expired-domain abuse, filler content under §4.6 Spammy Webpages. Lowest rating triggered when all/almost all MC is copied, paraphrased, or AI-generated. The live PDF is now the September 11, 2025 edition, so the January 2025 wording can no longer be checked against it."
+   "notes": "Adds formal definition of generative AI (§2.1). Defines scaled content abuse, expired-domain abuse, filler content under §4.6 Spammy Webpages. Lowest rating triggered when all/almost all MC is copied, paraphrased, or AI-generated. The live PDF is now the December 10, 2026 edition, so the January 2025 wording can no longer be checked against it."
   },
   {
    "date": "2025-03-05",
@@ -588,7 +588,7 @@
    "name": "December 2026 core update",
    "kind": "core",
    "source": "https://status.search.google.com/incidents/AXrqxXXdtSjj3672ux7X",
-   "notes": "Preannounced 24 Nov. Reported released 2 Dec (the exact start time is uncertain: Google first said the rollout was under way on 16 Dec); complete as of 18 Dec 2026. Targets understanding of longer, more complex queries. Overlaps the December spam update.",
+   "notes": "Preannounced 24 Nov. Released 2 Dec (Google posted this 16 Dec, rollout up to 3 weeks); complete 18 Dec, about 16 days. The dashboard's 23 days counts from the preannouncement. Stated focus: relevance, including longer and complex questions, and better personalised results. Overlaps the 8-9 Dec spam update, so changes then cannot be cleanly attributed (our inference).",
    "end_date": "2026-12-18"
   },
   {
@@ -644,10 +644,17 @@
   {
    "date": "2026-12-16",
    "name": "January 2027 core update preannounced",
-   "kind": "core",
+   "kind": "documentation",
    "source": "https://status.search.google.com/incidents/fU879N8NogSGvAqh2dqp",
-   "notes": "Preannounced on the dashboard with no end date; focuses on content freshness for longer, more complex questions; scheduled for release in January 2027, not yet rolled out."
-  }
+   "notes": "Preannounced on the dashboard, not yet rolled out; focuses on how systems evaluate content, including freshness, especially for longer, more complex questions."
+  },
+  {"date": "2026-10-05", "name": "Helpful content page adds Main content section and fabricated-author warning", "kind": "documentation", "source": "https://developers.google.com/search/docs/fundamentals/creating-helpful-content", "notes": "Page stamp; no changelog entry."},
+  {"date": "2026-10-15", "name": "More links in AI answers and Preferred Sources carousels", "kind": "product", "source": "https://blog.google/products-and-platforms/products/search/updates-ai-mode-overviews-explore-web/", "notes": "More inline and end-of-answer links; official-site and creator-link tests."},
+  {"date": "2026-10-30", "name": "Shared AI-training robots.txt token planned", "kind": "documentation", "source": "https://developers.google.com/search/blog/2026/10/ai-training-control", "notes": "Planned for 2027, not live."},
+  {"date": "2026-11-16", "name": "Search Analytics API branded-query and multimodal filtering", "kind": "product", "source": "https://developers.google.com/search/blog/feed.xml", "notes": "API filtering added."},
+  {"date": "2026-12-01", "name": "Search Console AI clicks and CTR", "kind": "product", "source": "https://developers.google.com/search/blog/2026/12/search-generative-ai-insights", "notes": "AI query groups rolling out gradually."},
+  {"date": "2026-12-09", "name": "Search Analytics API generative AI scope", "kind": "product", "source": "https://developers.google.com/search/blog/2026/12/search-console-api-ai-platforms", "notes": "scope=generativeAi; platform properties in API and BigQuery export."},
+  {"date": "2026-12-10", "name": "QRG update (Dec 2026)", "kind": "qrg", "source": "https://static.googleusercontent.com/media/guidelines.raterhub.com/en//searchqualityevaluatorguidelines.pdf", "notes": "Query interpretation, multi-part queries, outdated and mildly misleading content; plus minor changes throughout."}
  ],
  "unverified": [
   {

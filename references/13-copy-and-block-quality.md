@@ -11,6 +11,7 @@ The owner's bar: copy must read as if an agency copywriter wrote it by hand. If 
 - No prices, staff counts, size ranges or client details the owner has not approved. Remove them everywhere when told.
 - Guides: informative pieces people will read to the end, written by a named person with consent. Do not publish "checklist" or "template" guides unless there is real search demand and real substance. Reframe weak topics to another angle.
 - Brochure phrases (Ready to Get Started?, Partner With Us) become plain ones (Talk to us). Keep a before and after file for approval.
+- No exaggerated product claims, and no claims of experience or expertise added just to impress: every such claim must be checkable (rater guidance, https://static.googleusercontent.com/media/guidelines.raterhub.com/en//searchqualityevaluatorguidelines.pdf; not a new style rule).
 
 ## Inserted blocks (answer boxes, at a glance lists, FAQs, cards)
 1. Reuse the site's existing components, classes and spacing. Never invent a new layout. If new CSS is truly needed, add one small stylesheet and bust the cache.

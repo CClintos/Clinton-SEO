@@ -29,10 +29,12 @@ OpenAI says OAI-SearchBot and GPTBot are independent, so a client can allow sear
 | GPTBot, ClaudeBot, CCBot | model training | business choice |
 | Google-Extended | training and grounding opt-out token | not a Search control |
 | Applebot-Extended | training opt-out label only | does not crawl |
+
+Google plans to support a shared AI-training robots.txt token in 2027. If it opts out and Google-Extended is not named, Google plans to treat Google-Extended as disallowed. Not live (https://developers.google.com/search/blog/2026/10/ai-training-control).
 Default for lead-generation clients: allow search, allow AI input (answers), decide training per client with the owner. From 30 Oct 2026 Anthropic says it recognises a machine-readable "no AI training" signal based on an IETF draft; a robots.txt rule naming ClaudeBot overrides the general signal (Anthropic support page). Cloudflare's managed robots.txt can add `Content-Signal: search=yes, ai-train=no, use=reference` and Disallow training bots including Google-Extended and Applebot-Extended when its bot preference setting is on; check what a client's site actually serves. Content Signals are a preference, not a block.
 
 ## Google Search Console generative AI report
-Google's Search Console report covers AI Overviews and AI Mode together: they cannot be separated, it excludes the Gemini app and Search Labs, and Discover has its own separate generative AI report. Dimensions are page, country, date and device (no query). It shows clicks, impressions and CTR (support page), and reached all properties on 31 Aug 2026. The API's `scope=generativeAi` returns this data without position; AI rows are a subset and are never added to default totals (references/21).
+Google's Search Console report covers AI Overviews and AI Mode together: they cannot be separated, it excludes the Gemini app and Search Labs, and Discover has its own separate generative AI report. Dimensions are page, country, date and device. AI query groups with impression share are rolling out gradually; the API has no query or position breakdown. It shows clicks, impressions and CTR (support page), and reached all properties on 31 Aug 2026. The API's `scope=generativeAi` returns this data without position; AI rows are a subset and are never added to default totals (references/21).
 
 ## Other free reports
 - **Bing Webmaster Tools, AI Performance** (public preview since 10 Feb 2026): total citations, average cited pages, sampled grounding queries, page-level citations, trends; June 2026 added Intents, Topics, Citation Share and Compare (preview). Citations are not clicks; Citation Share is not a ranking. Export by hand.
@@ -52,7 +54,7 @@ Count a mention only when the name, an alias or the domain clearly matches. Reco
 ## Off-site is where answers come from
 Cited third-party domains become listings, press, associations, social profiles, honest Reddit participation or video answers. Check each client's own cited sources monthly; never hard-code a list of "most cited" sites. Studies suggest a lean toward earned media (arXiv 2509.08919) and a correlation between brand mentions and AI visibility (Ahrefs research): correlation only, treat as experimental.
 
-## Myths we do not sell (Google's AI features guide)
+## Myths we do not sell (Google's AI optimisation guide)
 Google Search does not use llms.txt or other AI-only files; no special markup or AI schema is needed; no chunking and no ideal page length; no special phrasing or extra long-tail wording; seeking artificial mentions does not help; structured data is not required. To be eligible a page must be indexed, snippet-eligible and crawlable, and the site not excluded from generative AI features. llms.txt is optional, lowest priority (templates/llms.txt).
 
 ## Opt-out for regulated clients
