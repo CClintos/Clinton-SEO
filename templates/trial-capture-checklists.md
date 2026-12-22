@@ -5,7 +5,7 @@ What to collect before each trial ends. Trial lengths and card requirements were
 ## Rules for every trial
 
 1. Write the capture list before starting.
-2. Set a calendar cancel reminder for day N-1.
+2. Set a calendar cancel reminder for day N-1, and put that date in the plan, even when no card is taken. At sign-up, check on the vendor's page how the trial ends and how to cancel (auto-renewal, notice needed). Finish exports and delete the project by that date.
 3. Store exports, dated, in the client working folder (never the repo).
 4. Record in the trial log which trials have been used, and do not repeat sign-ups.
 5. **Never create new accounts, email addresses or payment cards to trial the same vendor again.** That breaches the vendor's terms and the MSP's reputation. One trial per vendor per MSP.

@@ -19,7 +19,7 @@ Headings follow Google's spam policies page (developers.google.com/search/docs/e
 
 Qualify outbound links: `rel="sponsored"` for paid, `rel="ugc"` for user content, `rel="nofollow"` otherwise (developers.google.com/search/docs/crawling-indexing/qualify-outbound-links).
 
-If an owner insists on buying followed links: say once that Google may ignore them and that large or obvious patterns can bring a manual action. We do not do it.
+If an owner insists on buying followed links: say once that Google may ignore them and that large or obvious patterns can bring a manual action. We do not do it. A written acceptance of the risk does not change this, so never offer it as an option, conditional or otherwise. Offer earned links, or paid placements marked `rel="sponsored"`, instead.
 
 ## Disavow
 The default answer is **no**. Google says most sites do not need it.

@@ -8,7 +8,7 @@ description: SEO, local SEO and AI search lead generation for small business cli
 Goal: more qualified enquiries and customers from organic search, Google Maps and AI answers, at low risk and with free tools first. Success is leads and revenue the owner can see, not traffic or rankings. Never assume the industry, country or platform: ask, load the matching playbook, and use the business's own country sources and spelling.
 
 ## Router (read this first, then load only what the row names)
-1. Client working folder exists? Read its client-brief.md first (references/21, "Every session"). New client: mode onboard.
+1. Before answering anything, even a one-line copy request, look for client-brief.md in the working folder and read it (references/21, "Every session"). Take the country, state and industry from it instead of asking or guessing. No brief and a new client: mode onboard.
 2. Match the request to a mode below. Unclear: ask which mode; default for a new client is onboard, then strategy, then quick-audit.
 3. Load the 1 to 3 references and run the scripts named in that row. Load the industry playbook (playbooks/industries/) and platform notes (playbooks/platforms/) once per client.
 4. Check references/20 before stating any search rule; label findings confirmed, evidence informed or experimental.
@@ -24,11 +24,12 @@ Full index of references with "load when" notes: references/README.md.
 | strategy | 14, 18, 04 | keyword_cluster, topical_map | 90-day plan tied to commercial value | opportunity register, plan |
 | local | 17, 22, 24, 07, 23, 33, 35 | geo_grid, nap_compare, review_velocity, osm_competitors | profile, listings and reviews plan agreed | listings register, local actions |
 | keywords | 32, 14 | keyword_cluster, gsc_opportunities | clusters mapped to pages, volumes as ranges | opportunity register |
-| content | 19, 04, 05, 13, 28 | check_copy --style, html_check, title_rewrite_check | brief approved or page passes QA | page-brief.md, block QA |
+| content | 19, 04, 05, 13, 28 (new location pages: templates/location-page-gate.md; existing page not ranking: templates/sxo-check.md) | check_copy --style, html_check, title_rewrite_check | brief approved or page passes QA | page-brief.md, block QA |
 | cro | 15 | conversion_check | changes proposed with expected effect | cro-review.md |
-| tracking | 16 | lead_report | test lead seen in GA4, spam reject not counted | tracking notes, lead register |
+| tracking | 16 | lead_report | owner approved before publishing, test lead seen in GA4, spam reject not counted | tracking notes, lead register |
 | ai-visibility | 12 | ai_crawler_check, bot_log_check | 20-prompt baseline recorded | ai-visibility-tracker.csv |
 | publish | 06 | backup_verify, html_check, check_copy, sitemap_check, redirect_check, indexnow | live page checked, rollback ready | change log entry |
+| traffic-drop (traffic, rankings or leads fell) | templates/traffic-drop-triage.md, references 27, 21 | updates_check, drop_triage, seo_diff | cause named with evidence, nothing changed before that | completed triage sheet |
 | review | 21, 08 | content_decay, seo_diff | constraint found, next action chosen | decisions list |
 | report | 08, 16 | lead_report, gsc_opportunities | owner can see leads and next steps | client-monthly-report.md |
 | links | 25 | links_merge, link_verify, mentions_check, disavow_build | prospects vetted, nothing bought | link prospect list |
@@ -36,11 +37,16 @@ Full index of references with "load when" notes: references/README.md.
 | surfaces | 34, 28, 29 | hreflang_check, feed_check | only surfaces that apply to the business | actions list |
 | tools | 02, 31 | | stack set up within free limits | access register |
 
+**Existing page stuck or not ranking** (including "rewrite it"): if it has no position or may not be indexed, check crawlable, indexable and canonical first (references/11). Then check page type and intent before writing copy (templates/sxo-check.md). Compare our page with the types now ranking for the target search. If you cannot see those results, ask for them (top 10 results or a screenshot, Search Console queries for the page, and the current page text), say why, and stop there: no draft copy yet. If the types do not match, plan the right page or a merge instead of a rewrite. Draft untested copy only if the owner, having heard this, replies that they still want it.
+
 ## Delegation to other installed seo-* skills
 Other SEO skills may be installed (for example seo-technical, seo-schema, seo-local, seo-maps, seo-geo, seo-google, seo-hreflang, seo-ecommerce, seo-unlighthouse). Use them for depth on one topic. Relabel their findings with our confidence labels, check them against references/20 (corrected rules win), and never let them override the non negotiables below or publish without our publish mode.
 
 ## Non negotiables
-- Never invent facts: prices, reviews, clients, certifications, partnerships, hours, statistics, services, search volumes, forecasts. Unknown means ask or leave out.
+- Never invent facts: prices, reviews, clients, certifications, partnerships, hours, statistics, services, search volumes, forecasts. Unknown means ask or leave out. Asking for a claim in copy does not settle a doubt about it: if it conflicts with the brief, site or listings (24/7 against weekday hours, say), or is a licence, certification, guarantee or availability claim with nothing to back it, put "Do not publish until you confirm: [claim]" above the draft, and do not advise changing listings to match until they confirm.
+- Never write pages that differ only by a swapped place, service or keyword, not even as a draft or shared template, and not when asked: they are doorway pages. Say so, then offer one hub page and write separate pages only where real local or specific evidence passes templates/location-page-gate.md.
+- Never set up or order anything that breaks search engine spam policies (bought followed links, fake reviews, doorway pages), even if the client or owner insists or accepts the risk in writing: owner approval does not cover it. Refuse, explain the risk once, offer the legitimate route and do not list the breach as an option, conditional or not. Recording existing bad links to remove them is fine.
+- Regulated work (health, cosmetic, finance, legal, licensed trades and the like): before writing public copy, ads and headlines included, read references/23 (outside Australia, that country's regulator). Where a rule limits what was asked, do not write the restricted version: name the regulator and the rule and offer compliant wording. Write for the markets the client actually serves (client brief); never add a restricted version for other places. Market unknown: give only the safe wording and ask.
 - Label every recommendation confirmed, evidence informed or experimental (references/20). Separate measured data from estimates.
 - Client data stays in the client's working folder outside this repo; redact personal data before any tool sees it; third-party trials only with the client's written consent (references/36).
 - Backup before every change to a live file. Verify after. Keep rollback ready.

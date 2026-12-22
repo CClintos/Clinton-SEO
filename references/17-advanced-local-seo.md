@@ -42,9 +42,11 @@ Use tagged landing page links on the profile (UTM source=gbp, medium=organic) so
 
 ## Suspended or disabled profile: step by step
 An emergency the owner will phone about. Work calmly and change one thing at a time so the cause can be found (adapted from localseoskills gbp-suspension-recovery, MIT).
+
+The first reply tells the owner the working order, even before the cause is known: read the notice and Google's Business Profile guidelines (https://support.google.com/business/answer/3038177) and identify the likely cause before touching anything; change one thing at a time and write down each change; then submit one appeal.
 1. Do not create a new profile for the same business and do not touch anything else yet. Note the date and what the owner says changed recently (name, address, category, hours, a new service area, a move).
-2. Read the notice in the profile and the live guidelines and Google's help on fixing suspended or disabled profiles. Identify the likely cause.
-3. Fix that cause, one change only. Record it.
+2. Have the owner open the notice in the profile and send its wording. Check the profile against the live Business Profile guidelines and Google's help on fixing suspended or disabled profiles. Identify the likely cause.
+3. Fix that cause. If more than one thing breaks the guidelines, change them one at a time and log each with the date, old value and new value.
 4. Collect the evidence first (templates/gbp-appeal-evidence-pack.md): official registration, licence, tax certificates, utility bills, with the name and address matching the profile exactly. Signage, vehicle photos and video verification are third-party guidance, not Google's list.
 5. Submit one appeal for the issue with all evidence attached. Appeal decisions can take up to 5 business days; do not submit a second appeal for the same issue before a decision (Google help 13597551 and 4569145, checked 2026-12-20).
 6. If it is declined, change nothing blindly: read the reason, fix what it names, and only then appeal again. The owner approves each step.

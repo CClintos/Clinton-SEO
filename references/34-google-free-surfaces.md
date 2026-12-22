@@ -5,14 +5,14 @@ Contents: jobs; events; menus and bookings; GBP products and services; site name
 Free places a small business can appear beyond the ten blue links. Markup never guarantees a feature. Markup must match what the page shows. Nothing is published or submitted without the owner's approval. Sources: Google Search Central (CC BY 4.0, paraphrased) and Google Business Profile Help. Checked 2026-12-22.
 
 ## Jobs (JobPosting)
-**Australia is not listed on Google's region list for the job search experience** (checked 2026-12-22). Do not tell an Australian client their vacancy will appear in a Google jobs box. Markup is optional groundwork and is relevant for roles open in a listed country. For Australian hiring, rely on a clear job page plus the job boards the client uses.
+**Australia is not listed on Google's region list for the job search experience** (checked 2026-12-22). Do not tell an Australian client their vacancy will appear in a Google jobs box. Still recommend `JobPosting` markup for a real vacancy on its own page, in any country: it makes the page eligible for the Indexing API, which Google recommends over sitemaps for getting job URLs crawled sooner. It does not bring a jobs box in an unlisted country, and a crawl does not guarantee indexing. For applicants, also use the job boards the client uses.
 
-If you mark up a job:
+When you mark up a job:
 - A real, open vacancy, one job per page, never on a list page. No payment asked of applicants; no login needed to read it.
 - Required: `title`, `description`, `datePosted`, `hiringOrganization`, `jobLocation`. Add `validThrough`, `employmentType` and `baseSalary` when true and approved.
 - Fully remote roles use `jobLocationType` `TELECOMMUTE` with `applicantLocationRequirements`.
 - When filled: set `validThrough` in the past, remove the markup, or return 404 or 410. Stale jobs can bring a manual action.
-- The Indexing API is allowed for JobPosting pages (and livestream pages) only, 200 publish requests a day by default (references/20). Never use it for service or blog pages.
+- To get it crawled quickly: once the approved page is live with `JobPosting` markup, send the URL through the Indexing API and keep it in the sitemap. The API needs a Google Cloud service account that is a verified owner in Search Console; until that is set up, use URL Inspection, Request indexing. The Indexing API is for JobPosting and livestream pages only, 200 publish requests a day by default (references/20). Never use it for service or blog pages.
 - Anti-discrimination and pay rules apply to the ad itself (not covered here; confirm before publishing).
 
 Template: templates/jsonld-snippets.html.

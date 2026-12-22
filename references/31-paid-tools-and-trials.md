@@ -12,6 +12,7 @@ Contents: Buying rules; Price and verdict table; Minimum paid stack.
 - **Never create new accounts, email addresses or payment cards to re-trial a vendor already trialled.** It breaches vendor terms. One trial per vendor per MSP.
 - Record client consent before a client's domain or data goes into any tool (references/36, templates/third-party-consent-log.csv).
 - Confirm a trial's project, keyword and site limits on day 1 before promising coverage.
+- Every trial plan names a cancel-by date (day N-1) and a check of the cancellation terms, even for a no-card trial: terms change and may differ from what was recorded.
 
 ## Price and verdict table (seen 2026-12-20)
 | Tool | Price seen | Verdict | Buy trigger |

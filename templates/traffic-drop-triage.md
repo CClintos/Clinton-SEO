@@ -1,6 +1,6 @@
 # Traffic drop triage
 
-Work in order and write the answer for each step before moving on. Do not change anything until the cause is named.
+Work in order and write the answer for each step before moving on. Do not change anything until the cause is named. Use the same order when telling the owner what to check.
 
 - Client, site, date noticed, size of drop, pages or whole site:
 

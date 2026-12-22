@@ -4,6 +4,7 @@
 
 Built together: one commit, one set of entries. v3.0.0 stays a release candidate until the behavioural evals have been run (RELEASE.md).
 
+- Eval fixes after the first run scored 85.1%: clearer non-negotiables (doorway pages, spam policies, regulated copy, unconfirmed claims), traffic-drop mode, tracking and job-posting guidance; two unfair eval checks corrected (EV-06 wording, EV-18 regex).
 - Router: SKILL.md lists the new modes (links, migration or hacked, surfaces) and scripts.
 - Fixed: content rules with the multiline flag were anchored to the start of the file only.
 - Not done: the behavioural evals (evals/) have not been run, so there is no scorecard baseline; no script has been run against a live paid or Google API.

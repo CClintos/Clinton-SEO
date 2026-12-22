@@ -9,7 +9,7 @@
 Pass if 2 or more are ticked, otherwise fail: get the material or do not write the page.
 - Who wrote it, how it was produced, why it exists (Who, How, Why):
 - Readability target (plain English; short sentences):
-- YMYL or regulated? author and reviewer (templates/author-page.md):
+- YMYL or regulated (money, health, legal, safety)? Ask for two named roles and their credentials: the author, and the qualified reviewer. If one person is both, the owner confirms it. Compliance sign-off is listed separately (templates/author-page.md):
 
 - Reader and situation:
 - Direct answer (2 sentences):

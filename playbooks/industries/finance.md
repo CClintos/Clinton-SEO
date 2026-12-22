@@ -14,7 +14,7 @@ Check every fact with the owner. Lines marked (unverified) were not checked: con
 ## Page set
 - Money: one page per loan or service type, stating what the first meeting covers.
 - Proof: licence or representative numbers, memberships, who the adviser is.
-- Guides: calculators, process guides, what to prepare, clearly general information.
+- Guides: calculators, process guides, what to prepare, clearly general information, with a named author and a qualified reviewer (ask who each is).
 - Lead quality tracking matters more than volume (references/16).
 
 ## Buyer question patterns

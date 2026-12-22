@@ -19,7 +19,7 @@ Tick at least three that are true for this place and add the actual detail. No i
 - [ ] A photo taken in that area
 - [ ] Other (local housing stock, common local problem, a supplier nearby), with the source:
 
-Fewer than three: do not publish a page. List the place on the locations hub with one real line instead.
+Fewer than three: do not write or publish a page, and do not hand over a swap-the-name layout for it. List the place on the locations hub instead (with one real line where there is one), and ask the owner for the missing evidence.
 
 ## 3. Uniqueness check
 Run `python scripts/content_overlap.py DRAFTS_FOLDER --all-pairs` on the draft and the sibling location pages (save drafts as HTML, or check the live pages). It prints a uniqueness figure for each pair: the share of each page's 5-word phrases that are not on the other page. A rough proxy only; the real test is whether a reader learns something place-specific.

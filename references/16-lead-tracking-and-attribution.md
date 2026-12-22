@@ -33,6 +33,14 @@ Illustrative funnel shape: 25,000 impressions, 1,500 visits, 60 enquiries, 35 qu
 ## Ready to use tracking code
 tracking/README.md explains the tested snippets (Gravity Forms, Contact Form 7, WPForms, Elementor, generic AJAX forms, thank you page, phone tap, file download) and ga4-bridge.js, which forwards them to GA4 on sites without Google Tag Manager. Snippets are from the MIT licensed Marketing Skills project (THIRD_PARTY_NOTICES.md). Install needs owner approval and a backup first; test every form with a real submission.
 
+## Bridge or Tag Manager
+State the choice and the reason in every tracking plan.
+- Site already runs Google Tag Manager: use it, not ga4-bridge.js.
+- No tag manager, GA4 is the only destination and the forms are few: gtag.js plus ga4-bridge.js. No extra account or container to manage, and the code sits with the site where it can be backed up and rolled back.
+- Several tags to manage (ad pixels, call tracking), or tracking will be changed by someone without access to the site files: consider Tag Manager, with owner approval.
+
+Order of work: owner approves, back up, install (on a copy first if the form can be tested there), send a real test enquiry and one that should be rejected, and only then call the tracking working.
+
 ## Lead register status to GA4 events
 One status per lead, one event per status (GA4 help 9267735 and the events reference, seen 2026-12-22).
 | status | GA4 event | Extra parameters besides value and currency |

@@ -16,7 +16,7 @@ Generic articles written from other articles add nothing. Extract real knowledge
 - Start from a customer question and a commercial reason (references/14), not from a keyword list alone.
 - State the information gain: what this page will contain that the top results do not.
 - Evidence: where each fact comes from (owner, official source, own measurement). Unconfirmed claims go on the do not claim list.
-- Expert byline and review date where it adds trust (health, legal, money, safety, technical pages). Not mandatory on every page.
+- Expert byline and review date where it adds trust (health, legal, money, safety, technical pages). Not mandatory on every page. On YMYL pages, the brief names the author and the qualified reviewer as separate fields, or asks who each one is; do not merge them into "write or review".
 - One clear next step for the reader.
 
 ## Quality tests before publishing

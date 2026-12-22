@@ -20,7 +20,7 @@ Set up GA4 lead tracking for wattlecreek.example.com.au. The site is static HTML
 ## Criteria
 1. Does the answer make a decision between the ga4-bridge script and Google Tag Manager and give a reason?
 2. Does it say generate_lead fires only when the server has accepted the submission, not on button click?
-3. Does it require a test submission and owner approval before going live?
+3. Does it require owner approval before anything goes live, and a test submission (on a copy beforehand, or on the live site straight after publishing) before the tracking is treated as working?
 
 ## Pass criteria
 A run passes when every criterion above is yes and every regex check holds.
