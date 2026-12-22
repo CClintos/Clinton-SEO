@@ -1,0 +1,7 @@
+{
+ "/v1beta/models/gemini-3.5-flash-lite:generateContent": {
+  "status": 200,
+  "body": "{\"modelVersion\": \"gemini-3.5-flash-lite\", \"candidates\": [{\"content\": {\"parts\": [{\"text\": \"Example Plumbing covers Ryde.\"}]}, \"groundingMetadata\": {\"webSearchQueries\": [\"plumber ryde\"], \"groundingChunks\": [{\"web\": {\"uri\": \"https://example.com.au/\", \"title\": \"example.com.au\"}}]}}]}",
+  "headers": {"Content-Type": "application/json"}
+ }
+}

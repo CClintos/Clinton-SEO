@@ -7,6 +7,7 @@ Repo health and automation.
 - R1: added SECURITY.md (private vulnerability reporting, no client data in reports), CONTRIBUTING.md (test commands, licence gate, credit and evidence rules) and pyproject.toml (metadata, Python 3.10 minimum), with tests in tests/cases_r1.py. No licence chosen yet, so no LICENSE file.
 ["- R3: added `scripts/doctor.py`, a read-only setup check (Python, console encoding, time zone data, optional tools, write access, API keys and settings as set or not set, never values; no network calls).", "- R3: README now has a CI badge, quick starts for an MSP, a business owner and a contributor, and a free versus paid table; the v2.2 rename note moved to the bottom."]
 - R4: added a weekly Google update check (scripts/updates_fetch.py and a google-updates workflow) that compares the Search Status Dashboard with the update log and opens one pull request of proposed entries for a person to check. Not yet run on GitHub.
+- R5: ai_prompt_runner.py can label a saved run with --region, and --diff refuses to compare different regions or models without --force. The AI prompt panel has five optional multi-part prompts, run only with --multi-part and counted apart from the baseline totals.
 <!--3.4.0-->
 ## v3.3.0 (unreleased)
 

@@ -1747,5 +1747,23 @@
   "pattern": "publish(ing)? with no content change moves",
   "with": "unverified",
   "note": "Webflow republish behaviour is not in vendor docs"
+ },
+ {
+  "id": "CR-R5-01",
+  "wp": "R5",
+  "glob": "templates/ai-prompt-panel.md",
+  "mode": "present",
+  "flags": "i",
+  "pattern": "Not part of the 20-prompt baseline",
+  "note": "multi-part prompts are optional and kept out of the baseline"
+ },
+ {
+  "id": "CR-R5-02",
+  "wp": "R5",
+  "glob": "scripts/ai_prompt_runner.py",
+  "mode": "present",
+  "flags": "",
+  "pattern": "add --force to compare anyway",
+  "note": "diff refuses different regions or models without --force"
  }
 ]
