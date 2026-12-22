@@ -1,5 +1,4 @@
 # Monthly report: Exampleton Pipeworks (fictional), 2026-11
-Plain language. No jargon. Lead with the result.
 
 ## 1. Result in one paragraph
 Enquiries: 17 in 2026-11 against 14 in 2026-10 (+21%). Enquiries: 17 in 2026-11 against 9 in 2025-11 (+89%). More calls followed the new blocked drains page, but one month cannot show that the page caused it.

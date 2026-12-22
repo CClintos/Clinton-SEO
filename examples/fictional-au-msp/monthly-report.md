@@ -1,5 +1,4 @@
 # Monthly report: Quillfern Office IT (fictional), 2026-11
-Plain language. No jargon. Lead with the result.
 
 ## 1. Result in one paragraph
 Enquiries: 10 in 2026-11 against 6 in 2026-10 (+67%). Enquiries: 10 in 2026-11 against 3 in 2025-11 (+233%). Enquiries rose after the managed support page was rewritten in October, but two months cannot show that the rewrite caused it.

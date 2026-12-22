@@ -1,0 +1,251 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "credit": "Seeded from AgriciDaniel/claude-seo data/google-updates.json (MIT, copyright 2026 AgriciDaniel, https://github.com/AgriciDaniel/claude-seo). Licence text: licenses/claude-seo-MIT.txt. Entries from 2026-10-23 were added for Clinton-SEO from Google's own pages (checked 2026-12-20) and cross-checked with Search Engine Roundtable for the rollout dates.",
+ "source_of_truth": "https://status.search.google.com/products/rGHU1u87FJnkP6W2GwMi/history",
+ "secondary_sources": [
+  "https://developers.google.com/search/blog",
+  "https://developers.google.com/search/updates",
+  "https://blog.google/products/search/"
+ ],
+ "last_verified": "2026-12-22",
+ "policy": "Every entry must cite a Google-owned URL. Third-party-only claims belong in unverified[]. Bump last_verified each time an entry is added or revised. Never state an industry-specific traffic loss for an update: Google has not published per-industry drop figures.",
+ "_schema_doc": {
+  "updates[]": {
+   "date": "ISO date YYYY-MM-DD (Google's announcement date; for a rollout, the date it began; for a preannounced update, the date it was preannounced).",
+   "name": "Short human-readable title.",
+   "kind": "One of: core | spam | core+spam | policy | qrg | product | schema | cwv | discover | documentation.",
+   "source": "Required. Must use HTTPS and an approved Google-owned hostname listed by the tests.",
+   "notes": "Optional. One-line summary of practitioner impact.",
+   "end_date": "Optional ISO date the rollout was marked complete, or announcement date plus the stated rollout length for older entries.",
+   "status": "Optional: preannounced | rolling_out | complete, as of last_verified. A preannounced entry has not started and is never counted as an overlap.",
+   "preannounced_at": "Optional. When Google said an update was coming. ISO 8601 UTC time, or a date only if Google gave no time.",
+   "started_at": "Optional. When the rollout began, taken from Google's update text or the dashboard. ISO 8601 UTC time, or a date only if Google gave a date only. The dashboard feed's begin time can be the preannouncement, so check the text.",
+   "completed_at": "Optional. When the dashboard marks the rollout finished. ISO 8601 UTC time, or a date only.",
+   "disclosed_at": "Optional. When Google posted that the rollout had started (ISO 8601 UTC). Can be well after started_at.",
+   "overlaps": "Optional list of the names of other updates[] entries whose rollout ran at the same time, so their effects cannot be separated."
+  },
+  "unverified[]": {
+   "date": "ISO date or YYYY-MM-xx if exact date unconfirmed.",
+   "claim": "What third-party trackers reported.",
+   "third_party_sources": "Array of source URLs that originated the claim.",
+   "primary_source_check": "URL of the Google-owned page that would confirm or refute.",
+   "status": "Explicit recommendation. Audit scripts MUST NOT encode unverified claims until promoted to updates[]."
+  }
+ },
+ "updates": [
+  {
+   "date": "2026-11-09",
+   "name": "'Things to do' queries added to aggregator and supplier units",
+   "kind": "product",
+   "source": "https://developers.google.com/search/updates",
+   "notes": "Both units now support 'things to do' queries."
+  },
+  {
+   "date": "2026-11-10",
+   "name": "November 2026 core update",
+   "kind": "core",
+   "source": "https://status.search.google.com/incidents/WLxcJyC6jMWMfryxsKMc",
+   "notes": "Global rollout in all languages; started 10 Nov, complete as of 24 Nov 2026.",
+   "end_date": "2026-11-24",
+   "status": "complete",
+   "started_at": "2026-11-10T18:06:00+00:00",
+   "disclosed_at": "2026-11-10T18:07:10+00:00",
+   "completed_at": "2026-11-24T14:03:00+00:00"
+  },
+  {
+   "date": "2026-11-12",
+   "name": "Documentation on identifying traffic from Google Search",
+   "kind": "documentation",
+   "source": "https://developers.google.com/search/updates",
+   "notes": "New page on identifying Google Search traffic using HTTP Referer headers."
+  },
+  {
+   "date": "2026-11-18",
+   "name": "Data Feed validation tool removed from book actions docs",
+   "kind": "documentation",
+   "source": "https://developers.google.com/search/updates",
+   "notes": "Tool turned down; section replaced with 'Check your feed for common errors'."
+  },
+  {
+   "date": "2026-11-23",
+   "name": "FAQ added to back button hijacking spam policy",
+   "kind": "policy",
+   "source": "https://developers.google.com/search/updates",
+   "notes": "New FAQ answers common questions about the existing back button hijacking policy."
+  },
+  {
+   "date": "2026-11-24",
+   "name": "Generative AI controls and attribution documentation",
+   "kind": "documentation",
+   "source": "https://developers.google.com/search/updates",
+   "notes": "Two new pages on controls for generative AI use of content and how AI features select and link sources."
+  },
+  {
+   "date": "2026-11-24",
+   "name": "Ranking section added to Search Central documentation",
+   "kind": "documentation",
+   "source": "https://developers.google.com/search/updates",
+   "notes": "Covers how Search ranks results, how ranking changes are announced, and how to submit feedback."
+  },
+  {
+   "date": "2026-11-27",
+   "name": "Expanded guidance on handling 404 errors",
+   "kind": "documentation",
+   "source": "https://developers.google.com/search/updates",
+   "notes": "Adds advice on when to ignore 404s, crawl budget impact and sitemap updates."
+  },
+  {
+   "date": "2026-11-27",
+   "name": "Sitemap guidance ported from 2005 blog posts",
+   "kind": "documentation",
+   "source": "https://developers.google.com/search/updates",
+   "notes": "Adds points such as nested sitemap index files being unsupported and HTML sitemaps not being submittable in Search Console."
+  },
+  {
+   "date": "2026-12-01",
+   "name": "Preferred sources / favorites documentation update",
+   "kind": "product",
+   "source": "https://developers.google.com/search/updates",
+   "notes": "Documents unified favorites branding across Search and Discover."
+  },
+  {
+   "date": "2026-12-01",
+   "name": "Tips for generative AI reporting in Search Console",
+   "kind": "documentation",
+   "source": "https://developers.google.com/search/updates",
+   "notes": "Adds analysis tips for the generative AI performance reports, AI query groups and property groups."
+  },
+  {
+   "date": "2026-12-01",
+   "name": "googsrc=ai-uk URL parameter documented",
+   "kind": "documentation",
+   "source": "https://developers.google.com/search/updates",
+   "notes": "Explains identifying UK users who clicked through from generative AI features."
+  },
+  {
+   "date": "2026-12-02",
+   "name": "AI features docs consolidated into AI optimization guide",
+   "kind": "documentation",
+   "source": "https://developers.google.com/search/updates",
+   "notes": "The AI features page now redirects to the guide, which gained sections on controls, attribution and analytics."
+  },
+  {
+   "date": "2026-12-02",
+   "name": "Aggregator and supplier units expanded to South Africa",
+   "kind": "product",
+   "source": "https://developers.google.com/search/updates",
+   "notes": "Both features are now available to users in South Africa."
+  },
+  {
+   "date": "2026-12-02",
+   "name": "December 2026 core update",
+   "kind": "core",
+   "source": "https://status.search.google.com/incidents/AXrqxXXdtSjj3672ux7X",
+   "notes": "Preannounced 24 Nov. Released 2 Dec (Google posted this 16 Dec, rollout up to 3 weeks); complete 18 Dec, about 16 days. The dashboard's 23 days counts from the preannouncement. Stated focus: relevance, including longer and complex questions, and better personalised results. Overlaps the 8-9 Dec spam update, so changes then cannot be cleanly attributed (our inference).",
+   "end_date": "2026-12-18",
+   "status": "complete",
+   "preannounced_at": "2026-11-24T15:03:11+00:00",
+   "started_at": "2026-12-02",
+   "disclosed_at": "2026-12-16T16:35:47+00:00",
+   "completed_at": "2026-12-18T10:10:00+00:00",
+   "overlaps": [
+    "December 2026 spam update"
+   ]
+  },
+  {
+   "date": "2026-12-03",
+   "name": "Ecosystem carousel coming to AI Mode",
+   "kind": "product",
+   "source": "https://developers.google.com/search/updates",
+   "notes": "The ecosystem carousel can now also appear in AI Mode."
+  },
+  {
+   "date": "2026-12-04",
+   "name": "Aggregator and supplier features coming to AI Mode and AI Overviews",
+   "kind": "product",
+   "source": "https://developers.google.com/search/updates",
+   "notes": "Both features can now also appear in AI Mode and AI Overviews."
+  },
+  {
+   "date": "2026-12-04",
+   "name": "Favorites button label option and new attribute documented",
+   "kind": "documentation",
+   "source": "https://developers.google.com/search/updates",
+   "notes": "Adds a data-label attribute for the 'Add to favorites' button."
+  },
+  {
+   "date": "2026-12-07",
+   "name": "Crawling guidance ported from 2006 blog posts",
+   "kind": "documentation",
+   "source": "https://developers.google.com/search/updates",
+   "notes": "Adds guidance on redirects to robots.txt-blocked URLs, lastmod time zones, curly quotes in sitemaps and accented-character matching."
+  },
+  {
+   "date": "2026-12-08",
+   "name": "December 2026 spam update",
+   "kind": "spam",
+   "source": "https://status.search.google.com/incidents/heo3hA3QQ3rnMjqxFW5z",
+   "notes": "Global, all languages; started 8 Dec, complete as of 9 Dec 2026 (about 28 hours). Overlaps the December core update.",
+   "end_date": "2026-12-09",
+   "status": "complete",
+   "started_at": "2026-12-08T08:29:00+00:00",
+   "disclosed_at": "2026-12-08T08:29:34+00:00",
+   "completed_at": "2026-12-09T12:45:00+00:00",
+   "overlaps": [
+    "December 2026 core update"
+   ]
+  },
+  {
+   "date": "2026-12-09",
+   "name": "Explicit video file fetching guidance updated",
+   "kind": "policy",
+   "source": "https://developers.google.com/search/updates",
+   "notes": "Sites hosting explicit videos Googlebot cannot fetch may see demotion across explicit pages in web and video results."
+  },
+  {
+   "date": "2026-12-11",
+   "name": "UGC Fresh Data Program eligibility updated",
+   "kind": "product",
+   "source": "https://developers.google.com/search/updates",
+   "notes": "Creator profile pages become optional for forum and Q&A platforms; peer-to-peer Q&A added under content focus."
+  },
+  {
+   "date": "2026-12-16",
+   "name": "January 2027 core update preannounced",
+   "kind": "core",
+   "source": "https://status.search.google.com/incidents/fU879N8NogSGvAqh2dqp",
+   "notes": "Preannounced on the dashboard, not yet rolled out; focuses on how systems evaluate content, including freshness, especially for longer, more complex questions.",
+   "status": "preannounced",
+   "preannounced_at": "2026-12-16T22:51:05+00:00"
+  },
+  {
+   "date": "2026-11-16",
+   "name": "Search Analytics API branded-query and multimodal filtering",
+   "kind": "product",
+   "source": "https://developers.google.com/search/blog/feed.xml",
+   "notes": "API filtering added."
+  },
+  {
+   "date": "2026-12-01",
+   "name": "Search Console AI clicks and CTR",
+   "kind": "product",
+   "source": "https://developers.google.com/search/blog/2026/12/search-generative-ai-insights",
+   "notes": "AI query groups rolling out gradually."
+  },
+  {
+   "date": "2026-12-09",
+   "name": "Search Analytics API generative AI scope",
+   "kind": "product",
+   "source": "https://developers.google.com/search/blog/2026/12/search-console-api-ai-platforms",
+   "notes": "scope=generativeAi; platform properties in API and BigQuery export."
+  },
+  {
+   "date": "2026-12-10",
+   "name": "QRG update (Dec 2026)",
+   "kind": "qrg",
+   "source": "https://static.googleusercontent.com/media/guidelines.raterhub.com/en//searchqualityevaluatorguidelines.pdf",
+   "notes": "Query interpretation, multi-part queries, outdated and mildly misleading content; plus minor changes throughout."
+  }
+ ],
+ "unverified": []
+}

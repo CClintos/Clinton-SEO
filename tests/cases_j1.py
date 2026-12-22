@@ -1,12 +1,19 @@
 """J1: update log phases, rollout overlaps and Australian time."""
 import datetime, json, sys
-from harness import FIXTURES, ROOT, SCRIPTS, run_script, skip, tempdir, test
+from harness import FIXTURES, ROOT, SCRIPTS, run_script as _run_script, skip, tempdir, test
 
 sys.path.insert(0, str(SCRIPTS))
 import _common  # noqa: E402
 
 J1 = FIXTURES / "j1"
 CLASH = "cannot be separated"
+FROZEN = J1 / "log-2026-12-22.json"   # the live log changes when Google posts, so exact results are tested on this copy
+
+
+def run_script(name, *args, **kw):
+    if name == "updates_check.py" and "--data" not in args:
+        args += ("--data", FROZEN)
+    return _run_script(name, *args, **kw)
 
 
 def j1_utc(*a):
@@ -77,13 +84,18 @@ def j1_parse_when():
 
 @test
 def j1_log_entries():
-    data = json.loads((ROOT / "data" / "google-updates.json").read_text(encoding="utf-8"))
-    by = {u["name"]: u for u in data["updates"]}
+    by = {u["name"]: u for u in json.loads(FROZEN.read_text(encoding="utf-8"))["updates"]}
     dec = by["December 2026 core update"]
     assert dec["started_at"] == "2026-12-02" and dec["disclosed_at"].startswith("2026-12-16T16:35")
     assert dec["preannounced_at"].startswith("2026-11-24") and dec["completed_at"].startswith("2026-12-18")
     jan = by["January 2027 core update preannounced"]
     assert jan["status"] == "preannounced" and jan["kind"] == "core" and "started_at" not in jan and "end_date" not in jan
+
+
+@test
+def j1_live_log_is_valid():
+    data = json.loads((ROOT / "data" / "google-updates.json").read_text(encoding="utf-8"))
+    by = {u["name"]: u for u in data["updates"]}
     fields = {"status", "preannounced_at", "started_at", "completed_at", "disclosed_at", "overlaps"}
     assert fields <= set(data["_schema_doc"]["updates[]"])
     for u in data["updates"]:

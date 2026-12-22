@@ -72,8 +72,7 @@ def r4_formatting_and_line_endings_are_kept():
         d = tempdir()
         log = r4_log(d)
         old = log.read_text(encoding="utf-8")
-        if crlf:
-            log.write_bytes(old.replace("\n", "\r\n").encode())
+        log.write_bytes((old.replace("\n", "\r\n") if crlf else old).encode())   # a Windows checkout may already have CRLF
         run_script("updates_fetch.py", "--feed", FEED, "--data", log, "--write")
         raw = log.read_bytes()
         assert raw.count(b"\r\n") == (raw.count(b"\n") if crlf else 0)

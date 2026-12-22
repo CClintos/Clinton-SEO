@@ -69,6 +69,11 @@ jobs:
           git checkout -B "$BRANCH"
           git add data/google-updates.json
           git commit -m "Propose Google update log entries from the status feed"
+          # Same proposal as last week: keep the open pull request and its test results.
+          if [ -n "$open_pr" ] && [ -n "$old" ] && git diff --quiet "$old" HEAD -- data/google-updates.json; then
+            echo "Pull request $open_pr already has these changes."
+            exit 0
+          fi
           git push --force-with-lease="refs/heads/$BRANCH:$old" origin "HEAD:refs/heads/$BRANCH"
           if [ -n "$open_pr" ]; then
             gh pr edit "$open_pr" --body-file "$RUNNER_TEMP/pr.md"

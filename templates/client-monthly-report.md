@@ -1,5 +1,4 @@
 # Monthly report: {{business}}, {{month}}
-Plain language. No jargon. Lead with the result.
 
 ## 1. Result in one paragraph
 {{summary}}
