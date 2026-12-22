@@ -1675,5 +1675,52 @@
   "flags": "m",
   "pattern": "^- Client names, logos, systems or incidents without written consent",
   "note": "MSP playbook keeps the client consent 'do not say' line"
+ },
+ {
+  "id": "CR-M4-01",
+  "wp": "M4",
+  "glob": "playbooks/industries/ndis-providers.md",
+  "mode": "present",
+  "pattern": "(?s)(?=.*Never \"NDIS approved\")(?=.*Never \"NDIS endorsed\")(?=.*Never \"covered by the NDIS\")(?=.*Never \"use up your funding\")(?=.*Never \"all inclusive\" holidays)",
+  "note": "NDIS do-not-say lines"
+ },
+ {
+  "id": "CR-M4-02",
+  "wp": "M4",
+  "glob": "playbooks/industries/ndis-providers.md",
+  "mode": "only_with",
+  "flags": "i",
+  "pattern": "NDIS approved|NDIS endorsed|NDIS funded|covered by the NDIS|use up your funding|all.inclusive",
+  "with": "Never .*Instead:",
+  "note": "risky NDIS wording only appears as a do-not-say with a safe alternative"
+ },
+ {
+  "id": "CR-M4-03",
+  "wp": "M4",
+  "glob": "playbooks/industries/ndis-providers.md",
+  "mode": "present",
+  "pattern": "depends on the person's plan and circumstances",
+  "note": "funding is never promised"
+ },
+ {
+  "id": "CR-M4-04",
+  "wp": "M4",
+  "glob": "references/23-au-compliance.md",
+  "mode": "present",
+  "flags": "i",
+  "pattern": "does not approve or endorse particular goods or services",
+  "note": "ACCC position on NDIS approval"
+ },
+ {
+  "id": "CR-M4-05",
+  "wp": "M4",
+  "glob": [
+   "playbooks/industries/ndis-providers.md",
+   "references/23-au-compliance.md"
+  ],
+  "mode": "absent",
+  "flags": "i",
+  "pattern": "ausnew|weflex|bedshed|thermomix",
+  "note": "no company names in client-facing wording"
  }
 ]
