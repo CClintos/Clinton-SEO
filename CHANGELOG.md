@@ -5,11 +5,13 @@
 Repo health and automation.
 
 - R1: added SECURITY.md (private vulnerability reporting, no client data in reports), CONTRIBUTING.md (test commands, licence gate, credit and evidence rules) and pyproject.toml (metadata, Python 3.10 minimum), with tests in tests/cases_r1.py. No licence chosen yet, so no LICENSE file.
+- R2: the two finished roadmaps moved to docs/archive/; ROADMAP.md is now a one-page status.
 - R3: added `scripts/doctor.py`, a read-only setup check (Python, console encoding, time zone data, optional tools, write access, API keys and settings as set or not set, never values; no network calls).
 - R3: README now has a CI badge, quick starts for an MSP, a business owner and a contributor, and a free versus paid table; the v2.2 rename note moved to the bottom.
 - R4: added a weekly Google update check (scripts/updates_fetch.py and a google-updates workflow) that compares the Search Status Dashboard with the update log and opens one pull request of proposed entries for a person to check. Not yet run on GitHub.
 - R5: ai_prompt_runner.py can label a saved run with --region, and --diff refuses to compare different regions or models without --force. The AI prompt panel has five optional multi-part prompts, run only with --multi-part and counted apart from the baseline totals.
 - R6: every evidence register row has a source tier, and a test stops a Google claim being "Confirmed" on trade press alone (one old row downgraded). Added lessons from the first live site audit to references/09.
+- Fixed: `lead_report.py --redact` masked dates as phone numbers, so a redacted register could not be reported by month.
 
 ## v3.3.0 (unreleased)
 
@@ -26,7 +28,7 @@ MSP and Australian market fit.
 
 ## v3.2.0 (unreleased)
 
-Ready for the January 2027 core update. Built from ROADMAP-NEXT.md.
+Ready for the January 2027 core update. Built from docs/archive/roadmap-v3.2-to-v3.4.md.
 
 - J1: the Google update log records when an update was preannounced, started, posted by Google and completed. `updates_check.py` no longer treats a preannouncement as a rollout, warns when rollouts overlap, shows Australian local time (`--tz`, default sydney), prints a pre-update checklist (`--baseline`) and rejects damaged data files or a bad `--days` with a clear error.
 - J2: drop_triage.py warns about the 20 December to 31 January season, unequal window lengths or weekday mixes, the 5 December 2026 branded filter change and unfinished or recent rollouts, and `--year-ago FILE` prints the change on last year beside the change on the period before.

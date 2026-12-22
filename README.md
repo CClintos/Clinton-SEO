@@ -93,7 +93,7 @@ Parts adapted from Marketing Skills by Corey Haines and claude-seo-skill by Esha
 
 ## Roadmap and evidence
 
-[ROADMAP.md](ROADMAP.md) is the current plan. [docs/archive/roadmap-2026.md](docs/archive/roadmap-2026.md) is the finished v3 plan. Research evidence behind the v3 plan: [sources/research-2026-12-20.csv](sources/research-2026-12-20.csv) (349 items, each marked confirmed, corrected, unverified or unverifiable).
+[ROADMAP.md](ROADMAP.md) is the current plan. [docs/archive/](docs/archive/) holds the finished plans. Research evidence behind the v3 plan: [sources/research-2026-12-20.csv](sources/research-2026-12-20.csv) (349 items, each marked confirmed, corrected, unverified or unverifiable).
 
 Contains no client names, credentials or personal lead data. Fill in the business profile per site.
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Offline tests for every script. Run: python -I tests/test_scripts.py  (Windows)  or  python3 -I tests/test_scripts.py
 Optional filter: python -I tests/test_scripts.py crawl   (runs tests whose name contains "crawl").
-Known defects are marked xfail with the work package that owns the fix (see ROADMAP.md).
+Known defects are marked xfail with the work package that owns the fix (see docs/archive/roadmap-2026.md).
 No test touches the internet: everything runs against tests/fixtures on 127.0.0.1."""
 import csv, importlib, json, os, pathlib, re, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

@@ -100,9 +100,7 @@ def r3_readme_links_resolve():
     local = [l.split("#")[0] for l in links if not l.startswith(("http://", "https://", "#"))]
     assert local, "no local links found"
     for rel in local:
-        # The lead moves the old plan into docs/archive/ and renames ROADMAP-NEXT.md in one step (R2).
-        pending = rel == "docs/archive/roadmap-2026.md" and (ROOT / "ROADMAP-NEXT.md").exists()
-        assert (ROOT / rel).exists() or pending, f"README link does not resolve: {rel}"
+        assert (ROOT / rel).exists(), f"README link does not resolve: {rel}"
     for rel in re.findall(r"`((?:scripts|tests|templates|references)/[\w./-]+\.\w+)`", _readme()):
         assert (ROOT / rel).exists(), f"README names a missing file: {rel}"
 
