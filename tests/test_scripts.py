@@ -3,7 +3,7 @@
 Optional filter: python -I tests/test_scripts.py crawl   (runs tests whose name contains "crawl").
 Known defects are marked xfail with the work package that owns the fix (see ROADMAP.md).
 No test touches the internet: everything runs against tests/fixtures on 127.0.0.1."""
-import csv, json, os, pathlib, re, subprocess, sys
+import csv, importlib, json, os, pathlib, re, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from harness import FixtureServer, bash_path, FIXTURES, ROOT, SCRIPTS, have, main, run_script, skip, tempdir, test
 
@@ -2039,10 +2039,15 @@ def skill_router_structure():
 # ---------------- coverage guard ----------------
 @test
 def every_script_has_a_test():
-    src = pathlib.Path(__file__).read_text(encoding="utf-8")
+    here = pathlib.Path(__file__).resolve()
+    src = "\n".join(f.read_text(encoding="utf-8") for f in [here, *sorted(here.parent.glob("cases_*.py"))])
     missing = [p.name for p in SCRIPTS.iterdir() if p.suffix in (".py", ".sh") and not p.name.startswith("_") and f'"{p.name}"' not in src]
     assert not missing, f"scripts with no test: {missing}"
 
+
+# Each work package after v3.1 keeps its tests in its own tests/cases_<wp>.py; importing a module registers its tests.
+for _case in sorted(pathlib.Path(__file__).resolve().parent.glob("cases_*.py")):
+    importlib.import_module(_case.stem)
 
 if __name__ == "__main__":
     main()
