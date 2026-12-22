@@ -1,0 +1,4 @@
+{
+ "/search.json": {"body": "{\"organic_results\": [{\"title\": \"One\", \"link\": \"https://one.example.com.au/\", \"snippet\": \"s\"}, {\"title\": \"Two\", \"link\": \"https://two.example.com.au/\", \"snippet\": \"t\"}, {\"title\": \"Three\", \"link\": \"https://three.example.com.au/\", \"snippet\": \"u\"}]}"},
+ "/search": {"body": "{\"organic\": [{\"title\": \"One\", \"link\": \"https://one.example.com.au/\", \"snippet\": \"s\"}, {\"title\": \"Two\", \"link\": \"https://two.example.com.au/\", \"snippet\": \"t\"}]}"}
+}

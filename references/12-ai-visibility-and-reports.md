@@ -45,6 +45,8 @@ Google's Search Console report covers AI Overviews and AI Mode together: they ca
 ## Monthly loop (free, in this order)
 1. Bing AI Performance export. 2. Search Console generative AI report. 3. Clarity citations. 4. GA4 AI referrals and "how did you hear". 5. The prompt panel. 6. Optionally an API runner later, labelled a proxy for what people see.
 
+If rank positions sit beside these figures: results past position 30 may be missing from about 16 December 2026 (trade press; references/08). Read that as "not checked", not as lost visibility.
+
 ## Prompt panel
 Use templates/ai-prompt-panel.md: 20 buyer prompts (10 service plus suburb, 5 comparison or "best near me", 5 problem questions), seeded from Bing grounding queries and Search Console query groups, with no client data. Run the same list monthly in ChatGPT, Gemini, Copilot and Perplexity, logged out, same location. Record in templates/ai-visibility-tracker.csv. Targets are goals, not promises. Paid trackers wait until day 90 and only if the manual run shows a gap (references/31). Do not run screen-scraping trackers: they are likely to breach the platforms' terms.
 
@@ -56,6 +58,8 @@ Cited third-party domains become listings, press, associations, social profiles,
 
 ## Myths we do not sell (Google's AI optimisation guide)
 Google Search does not use llms.txt or other AI-only files; no special markup or AI schema is needed; no chunking and no ideal page length; no special phrasing or extra long-tail wording; seeking artificial mentions does not help; structured data is not required. To be eligible a page must be indexed, snippet-eligible and crawlable, and the site not excluded from generative AI features. llms.txt is optional, lowest priority (templates/llms.txt).
+
+On about 20 December 2026 a Google Cloud post recommending llms.txt was reported and then removed (trade press). Google's Search documentation still says it is not needed, and that documentation is the one to follow for Search: never present llms.txt as a ranking or AI visibility lever.
 
 ## Opt-out for regulated clients
 If an owner wants out of AI features, use Search Console's generative AI setting (confirm the current steps in Google's help, not verified here) rather than nosnippet, and warn that visibility in AI answers will be lost.
