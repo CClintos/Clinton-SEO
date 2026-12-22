@@ -5,32 +5,37 @@
 Repo health and automation.
 
 - R1: added SECURITY.md (private vulnerability reporting, no client data in reports), CONTRIBUTING.md (test commands, licence gate, credit and evidence rules) and pyproject.toml (metadata, Python 3.10 minimum), with tests in tests/cases_r1.py. No licence chosen yet, so no LICENSE file.
-["- R3: added `scripts/doctor.py`, a read-only setup check (Python, console encoding, time zone data, optional tools, write access, API keys and settings as set or not set, never values; no network calls).", "- R3: README now has a CI badge, quick starts for an MSP, a business owner and a contributor, and a free versus paid table; the v2.2 rename note moved to the bottom."]
+- R3: added `scripts/doctor.py`, a read-only setup check (Python, console encoding, time zone data, optional tools, write access, API keys and settings as set or not set, never values; no network calls).
+- R3: README now has a CI badge, quick starts for an MSP, a business owner and a contributor, and a free versus paid table; the v2.2 rename note moved to the bottom.
 - R4: added a weekly Google update check (scripts/updates_fetch.py and a google-updates workflow) that compares the Search Status Dashboard with the update log and opens one pull request of proposed entries for a person to check. Not yet run on GitHub.
 - R5: ai_prompt_runner.py can label a saved run with --region, and --diff refuses to compare different regions or models without --force. The AI prompt panel has five optional multi-part prompts, run only with --multi-part and counted apart from the baseline totals.
-<!--3.4.0-->
+- R6: every evidence register row has a source tier, and a test stops a Google claim being "Confirmed" on trade press alone (one old row downgraded). Added lessons from the first live site audit to references/09.
+
 ## v3.3.0 (unreleased)
 
 MSP and Australian market fit.
 
 - M1: added an MSP and IT services playbook (support-now and change-provider searches kept apart, proof, lead fields and "do not say" lines), so IT providers, including one running the skill on its own site, are in scope.
 - M1: EV-13 routing now includes a fictional managed IT provider and expects the msp-it-services playbook.
-["- M3: four owner one-pagers (holiday hours and contact sync, yearly service and pricing check, why we don't fake dates, spotting SEO scams) in templates/owner-one-pagers/.","- M3: tests/cases_m3.py checks placeholders, channel and scam coverage, dashes, length, spelling, partner and guarantee wording, the domain-letter rule and the domain lint."]
+- M3: four owner one-pagers (holiday hours and contact sync, yearly service and pricing check, why we don't fake dates, spotting SEO scams) in templates/owner-one-pagers/.
+- M3: tests/cases_m3.py checks placeholders, channel and scam coverage, dashes, length, spelling, partner and guarantee wording, the domain-letter rule and the domain lint.
 - M4: NDIS "Do not say" list now covers "NDIS approved", "NDIS endorsed", "NDIS funded", "covered by the NDIS", spending-pressure and plan-paid holiday claims, each with a safer wording; references/23 records ACCC advertising guidance and enforcement examples (risk awareness, not legal advice).
 - M5: the WordPress, Elementor, Wix, Squarespace, Shopify, Webflow and Next.js playbooks say where the modified date comes from, what can move it without a real edit, and how to check. Unconfirmed behaviour is labelled (unverified).
 - M5: new critical evals EV-34 (case study naming a client needs written consent) and EV-35 (no "NDIS approved, fully funded" claims).
-<!--3.3.0-->
+
 ## v3.2.0 (unreleased)
 
 Ready for the January 2027 core update. Built from ROADMAP-NEXT.md.
 
 - J1: the Google update log records when an update was preannounced, started, posted by Google and completed. `updates_check.py` no longer treats a preannouncement as a rollout, warns when rollouts overlap, shows Australian local time (`--tz`, default sydney), prints a pre-update checklist (`--baseline`) and rejects damaged data files or a bad `--days` with a clear error.
-["- J2: drop_triage.py warns about the 20 December to 31 January season, unequal window lengths or weekday mixes, the 5 December 2026 branded filter change and unfinished or recent rollouts, and `--year-ago FILE` prints the change on last year beside the change on the period before.", "- J2: the traffic-drop triage sheet gains public holidays, office closure, paused ad spend, stock or booking limits and which surface fell; references/21 documents the December and January traps. An empty export or a JSON file that is not a list of rows now gives a plain error."]
-["- J3: new scripts/freshness_audit.py finds dates that mislead readers and important pages that have gone stale (F1 to F7); read-only, works offline on local files, outbound link checks only with --check-links.","- J3: seo_diff.py snapshots now keep page dates and a hashed main-text fingerprint (no page text) so date-only changes can be detected; older snapshots still load and report not enough history for F1."]
+- J2: drop_triage.py warns about the 20 December to 31 January season, unequal window lengths or weekday mixes, the 5 December 2026 branded filter change and unfinished or recent rollouts, and `--year-ago FILE` prints the change on last year beside the change on the period before.
+- J2: the traffic-drop triage sheet gains public holidays, office closure, paused ad spend, stock or booking limits and which surface fell; references/21 documents the December and January traps. An empty export or a JSON file that is not a list of rows now gives a plain error.
+- J3: new scripts/freshness_audit.py finds dates that mislead readers and important pages that have gone stale (F1 to F7); read-only, works offline on local files, outbound link checks only with --check-links.
+- J3: seo_diff.py snapshots now keep page dates and a hashed main-text fingerprint (no page text) so date-only changes can be detected; older snapshots still load and report not enough history for F1.
 - J4: `gsc_opportunities.py --mode query-length` groups queries by word count, with `--compare` for change by group and `--parts` for a word-list guess at the parts of long questions (printed as questions to check, never scored). Page brief and references/19 cover multi-part questions.
 - J5: serp_fetch.py warns before runs deeper than position 30, refuses a depth below 1, records depth_checked and prints "not checked beyond position N" for short result sets; references 08, 12 and 20 cover the reported signed-out three-page limit, the 5 December branded filter change and rater guidelines 9.4 and 12.7.6.
 - J6: Five v3.2 eval scenarios added (EV-29 page dates to 2027, EV-30 drop between 2 and 18 December, EV-31 rank tracker loses keywords past position 30, EV-32 llms.txt sold as an AI ranking fix, EV-33 twelve-word multi-part query). RELEASE.md now runs only affected scenarios for minor releases, and the full set at v3.4.0 and later major releases, after the owner agrees the call count.
-<!--3.2.0-->
+
 ## v3.1.0 (2026-12-22)
 
 Google's recent changes, checked against Google pages. No new tone, length, heading or structure rule was found, so writing style is unchanged.
