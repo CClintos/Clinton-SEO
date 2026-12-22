@@ -32,7 +32,7 @@ It reports the Python version, console encoding, time zone data, optional tools,
 
 ## Quick start: contributor
 
-Please hold pull requests until the owner has chosen a licence; you can open an issue first ([CONTRIBUTING.md](CONTRIBUTING.md)).
+Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request.
 
 1. Clone the repository and turn on the pre-commit lint: `git config core.hooksPath .githooks`.
 2. Run the tests (offline, standard library only):
@@ -85,7 +85,8 @@ The repository's .gitignore blocks clients/, exports/, *.client.*, *.env and .cl
 - tests/: offline tests in `tests/test_scripts.py` and `tests/cases_*.py`, plus content rules and a repository lint. CI ([.github/workflows/tests.yml](.github/workflows/tests.yml)) runs them on Windows and Ubuntu with Python 3.10 (oldest supported) and 3.14. Known defects show as xfail with the work package that fixes them.
 - evals/: checks of how Claude behaves with the skill loaded ([evals/README.md](evals/README.md)).
 - tracking/: tested GA4 lead event snippets (forms, phone taps, thank you page, downloads) and a GA4 bridge.
-- integrations/, sources/, examples/, licenses/, [CHANGELOG.md](CHANGELOG.md), [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+- [LICENSE](LICENSE): MIT. Third party parts keep their own licences, in licenses/.
+- integrations/, sources/, examples/, [CHANGELOG.md](CHANGELOG.md), [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 ## Credits
 

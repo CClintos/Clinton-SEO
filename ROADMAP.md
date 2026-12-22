@@ -16,7 +16,6 @@ Older plans: [v3 plan](docs/archive/roadmap-2026.md) (finished) and [v3.2 to v3.
 
 | Item | What is needed |
 |---|---|
-| Licence (rest of R1) | Choose one; MIT is suggested. Then add LICENSE, the licence field in pyproject.toml, and remove the gate in CONTRIBUTING.md and README.md. Update the two licence tests in tests/cases_r1.py |
 | Evals | Agree to the full run: 35 scenarios, 210 Claude calls. The last full score (98.1%) was before v3.1.0 |
 | Weekly update check (R4) | After merging, turn on "Allow GitHub Actions to create and approve pull requests", then start it once by hand and check the pull request. It has never run on GitHub |
 | Security reports | Turn on private vulnerability reporting in the repository settings; it was off on 2026-12-22 |

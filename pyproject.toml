@@ -1,5 +1,4 @@
 # Metadata only. This repository is a skill folder, not a package: no dependencies, no build backend.
-# The licence is not set here because the owner has not chosen one yet (see CONTRIBUTING.md).
 
 [project]
 name = "clinton-seo"
@@ -7,4 +6,5 @@ version = "3.4.0"
 description = "Organic growth and lead generation skill for small and medium business websites, with free tools first."
 readme = "README.md"
 requires-python = ">=3.10"
+license = "MIT"
 keywords = ["seo", "local-seo", "search-console", "claude-skill"]

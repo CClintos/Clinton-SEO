@@ -52,12 +52,11 @@ def r1_security_bans_client_data():
 
 
 @test
-def r1_contributing_licence_gate():
-    t = _text(CON)
-    licensed = [p.name for p in ROOT.iterdir() if p.is_file() and p.name.upper().startswith(("LICENSE", "LICENCE", "COPYING"))]
-    assert not licensed, f"{licensed} exists: remove the licence gate from CONTRIBUTING.md and update these tests"
-    assert "does not yet have a licence" in t
-    assert "Contributions wait until a licence is chosen" in t
+def r1_licence_is_mit_everywhere():
+    lic = _text(ROOT / "LICENSE")
+    assert lic.startswith("MIT License") and "Permission is hereby granted, free of charge" in lic and 'PROVIDED "AS IS"' in lic
+    assert "uses the MIT licence" in _text(CON) and "THIRD_PARTY_NOTICES.md" in _text(CON)
+    assert 'license = "MIT"' in _text(PYP)
 
 
 @test
@@ -100,10 +99,10 @@ def r1_pyproject_metadata():
 
 
 @test
-def r1_pyproject_no_dependencies_or_licence():
+def r1_pyproject_no_dependencies():
     text = "\n".join(x for x in _text(PYP).splitlines() if not x.lstrip().startswith("#"))
-    for banned in ("dependencies", "license", "licence", "build-system"):
-        assert banned not in text.lower(), f"pyproject.toml must not have {banned!r} (metadata only, licence not chosen)"
+    for banned in ("dependencies", "build-system"):
+        assert banned not in text.lower(), f"pyproject.toml must not have {banned!r} (metadata only)"
     data = _toml()
     if data is not None:
         assert set(data) == {"project"}, "metadata only: no other tables"

@@ -113,7 +113,7 @@ def r3_readme_required_content():
                  "tests/test_scripts.py", "tests/cases_*.py", "scripts/doctor.py", "docs/archive/roadmap-2026.md"):
         assert need in text, f"README lacks {need!r}"
     assert text.index("## Renamed in v2.2") > text.index("## Roadmap"), "the rename note belongs at the bottom"
-    assert "licensed under" not in text.lower() and "## Licen" not in text, "no licence has been chosen"
+    assert "[LICENSE](LICENSE): MIT" in text
 
 
 @test

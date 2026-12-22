@@ -2,11 +2,9 @@
 
 Thank you for looking at this. Before you spend time on a change, read this page.
 
-## Licence first
+## Licence
 
-This repository does not yet have a licence. The owner has not chosen one, so until a licence file is added, others have no clear right to reuse the work. Third party parts keep their own licences (see `THIRD_PARTY_NOTICES.md`).
-
-**Contributions wait until a licence is chosen.** You can open an issue to discuss an idea. Please hold pull requests until then; any opened early will not be merged before a licence is added.
+This project uses the MIT licence (see `LICENSE`). By opening a pull request you agree that your change is released under it. Third party parts keep their own licences (see `THIRD_PARTY_NOTICES.md`).
 
 ## Run the tests
 
