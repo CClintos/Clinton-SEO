@@ -101,6 +101,9 @@ def main():
         with open(a.out, "w", newline="", encoding="utf-8") as f:
             w = csv.writer(f); w.writerow(["keyword", "rank", "url", "title", "snippet", "depth_checked"]); w.writerows(rows)
         print(f"saved {len(rows)} rows to {a.out}" + (f"; {failed} keyword(s) failed" if failed else ""))
+        if rows:
+            print("note: one signed-out snapshot. Results differ by person, place and time, so repeat a check before calling a move real, "
+                  "and use Search Console for the site's own positions.")
         short = {kw: n for kw, n in reached.items() if n < a.depth}
         for kw, n in short.items():
             print(f"note: {kw}: asked for {a.depth}, not checked beyond position {n}")

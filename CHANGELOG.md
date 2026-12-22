@@ -11,6 +11,8 @@ Repo health and automation.
 - R4: added a weekly Google update check (scripts/updates_fetch.py and a google-updates workflow) that compares the Search Status Dashboard with the update log and opens one pull request of proposed entries for a person to check. Not yet run on GitHub.
 - R5: ai_prompt_runner.py can label a saved run with --region, and --diff refuses to compare different regions or models without --force. The AI prompt panel has five optional multi-part prompts, run only with --multi-part and counted apart from the baseline totals.
 - R6: every evidence register row has a source tier, and a test stops a Google claim being "Confirmed" on trade press alone (one old row downgraded). Added lessons from the first live site audit to references/09.
+- J7: gaps found by checking an outside review against the code (docs/archive/review-check-2026-12-22.md). drop_triage.py warns when only one window holds Black Friday to Cyber Monday and when a rollout ran in the same weeks last year, and points to Manual actions, Security issues and the other search surfaces; serp_fetch.py says its results are one signed-out snapshot; doctor.py shows how old the update log is.
+- Fixed: 15 finished rollouts in the Google update log had no end date, so updates_check.py and drop_triage.py saw them as one-day updates and missed drops later in the rollout (for example the September 2026 spam update, 24 September to 8 October). Dates taken from the Search Status Dashboard.
 - Fixed: `lead_report.py --redact` masked dates as phone numbers, so a redacted register could not be reported by month.
 
 ## v3.3.0 (unreleased)

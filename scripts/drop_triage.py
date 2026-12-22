@@ -5,8 +5,8 @@ Usage: drop_triage.py BEFORE AFTER [--by page|query|device|country] [--top 10] [
 BEFORE and AFTER are exports covering the same length of time (UI CSV or API/MCP JSON with the --by dimension). Shows the total
 change, the biggest losers and gainers, and how concentrated the loss is. --year-ago is an export of the same weeks as AFTER,
 one year earlier: the change on the period before and on last year are printed side by side. With the dates (YYYY-MM-DD) it warns
-about the Christmas season, unequal windows or weekday mixes, the 5 December 2026 branded filter change and unfinished or recent
-rollouts, and lists Google updates around the after period (data/google-updates.json, or --data): a lead, not proof.
+about the Christmas season, Black Friday to Cyber Monday, unequal windows or weekday mixes, the 5 December 2026 branded filter change,
+unfinished or recent rollouts and (with --year-ago) rollouts running in last year's weeks, and lists Google updates around the after period (data/google-updates.json, or --data): a lead, not proof.
 Exit 0 when a result is printed; exit 2 on unusable input."""
 import sys, os, json, argparse, subprocess, csv, datetime
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -41,6 +41,16 @@ def festive(w):
                for y in range(max(w[0].year - 1, 1), min(w[1].year, 9998) + 1))
 
 
+def black_friday(w):
+    """True when the window touches Black Friday to Cyber Monday (the day after the fourth Thursday of November, to the Monday)."""
+    for y in range(w[0].year, w[1].year + 1):
+        first = datetime.date(y, 11, 1)
+        friday = first + ((3 - first.weekday()) % 7 + 22) * DAY
+        if w[0] <= friday + 3 * DAY and w[1] >= friday:
+            return True
+    return False
+
+
 def weekdays(w):
     n = (w[1] - w[0]).days + 1
     return [n // 7 + ((i - w[0].weekday()) % 7 < n % 7) for i in range(7)]
@@ -53,6 +63,9 @@ def date_checks(before, after, year_ago):
     if any(festive(w) for w in given):
         out.append("WARNING: a window touches 20 December to 31 January, when Australian business demand is usually lower. "
                    + ("Read the last-year column above." if year_ago else "Compare with the same weeks last year (--year-ago FILE)."))
+    if before and after and black_friday(before) != black_friday(after):
+        out.append(f"WARNING: only the {'before' if black_friday(before) else 'after'} window holds Black Friday to Cyber Monday. Shops usually "
+                   "sell more then and offices may be quieter, so the two windows are not like for like.")
     if before and after:
         nb, na = ((w[1] - w[0]).days + 1 for w in (before, after))
         if nb != na:
@@ -83,6 +96,21 @@ def wait_note(after, data):
         more = f" and {len(names) - 2} more" if len(names) > 2 else ""
         return (f"WAIT: the after period overlaps, or ends within 7 days after, {', '.join(names[:2])}{more}. "
                 "Judge a week taken at least 7 days after the rollout finishes against the week before it began.")
+
+
+def year_ago_note(after, data):
+    """A line when a rollout was running in the same weeks last year (52 weeks back, so weekdays match), else None."""
+    if after[0].year < 2:
+        return None
+    lo, hi = (d - 364 * DAY for d in after)
+    names = []
+    for u in data["updates"]:
+        if u.get("kind") in updates_check.ROLLOUT_KINDS and not updates_check.not_started(u) and updates_check.google_owned(u.get("source")):
+            s, e = updates_check.span(u, "sydney")
+            if s <= hi and e >= lo:
+                names.append(u["name"])
+    if names:
+        return f"NOTE: last year's weeks ({lo} to {hi}) overlap {', '.join(names[:3])}, so last year is not a clean baseline either."
 
 
 def load(path, by):
@@ -167,9 +195,11 @@ def main():
         if d > 0:
             print(f"   {d:+6.0f} clicks  {k[:80]}")
     print("\nCheck before blaming Google:")
-    note = wait_note(after, log) if after else None
-    for line in date_checks(before, after, ya is not None) + ([note] if note else []):
+    notes = [wait_note(after, log), year_ago_note(after, log) if ya is not None else None] if after else []
+    for line in date_checks(before, after, ya is not None) + [n for n in notes if n]:
         print("   " + line)
+    print("   Not in these exports: look at Manual actions and Security issues in Search Console, and compare web, image, video, news and "
+          "Discover separately.")
     if after:
         print("\nGoogle updates around the after period:")
         r = subprocess.run([sys.executable, "-I", os.path.join(HERE, "updates_check.py"), a.after_start, a.after_end, "--data", a.data],
