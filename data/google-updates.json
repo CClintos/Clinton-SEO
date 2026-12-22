@@ -38,7 +38,8 @@
    "name": "March 2024 Core Update + spam updates",
    "kind": "core+spam",
    "source": "https://developers.google.com/search/blog/2024/03/core-update-spam-policies",
-   "notes": "Helpful Content System merged into core ranking; new spam policies for scaled content, site reputation, and expired domain abuse."
+   "notes": "Helpful Content System merged into core ranking; new spam policies for scaled content, site reputation, and expired domain abuse.",
+   "end_date": "2024-04-19"
   },
   {
    "date": "2024-03-12",
@@ -59,21 +60,24 @@
    "name": "June 2024 Spam Update",
    "kind": "spam",
    "source": "https://status.search.google.com/products/rGHU1u87FJnkP6W2GwMi/history",
-   "notes": "Targeted policy-violating sites."
+   "notes": "Targeted policy-violating sites.",
+   "end_date": "2024-06-27"
   },
   {
    "date": "2024-08-15",
    "name": "August 2024 Core Update",
    "kind": "core",
    "source": "https://developers.google.com/search/blog/2024/08/august-2024-core-update",
-   "notes": "Google described the update as designed to surface more useful content from small and independent publishers."
+   "notes": "Google described the update as designed to surface more useful content from small and independent publishers.",
+   "end_date": "2024-09-03"
   },
   {
    "date": "2024-11-11",
    "name": "November 2024 Core Update",
    "kind": "core",
    "source": "https://status.search.google.com/products/rGHU1u87FJnkP6W2GwMi/history",
-   "notes": "Rollout took 23 days, 13 hours per the ranking history."
+   "notes": "Rollout took 23 days, 13 hours per the ranking history.",
+   "end_date": "2024-12-05"
   },
   {
    "date": "2024-11-19",
@@ -87,14 +91,16 @@
    "name": "December 2024 Core Update",
    "kind": "core",
    "source": "https://status.search.google.com/products/rGHU1u87FJnkP6W2GwMi/history",
-   "notes": "Tight rollout (~7 days)."
+   "notes": "Tight rollout (~7 days).",
+   "end_date": "2024-12-18"
   },
   {
    "date": "2024-12-19",
    "name": "December 2024 Spam Update",
    "kind": "spam",
    "source": "https://status.search.google.com/incidents/UUq2WSouY7PhSm8zvtD1",
-   "notes": "Global, all-language rollout completed December 26, 2024 (7 days, 2 hours); Google named no specific target."
+   "notes": "Global, all-language rollout completed December 26, 2024 (7 days, 2 hours); Google named no specific target.",
+   "end_date": "2024-12-26"
   },
   {
    "date": "2025-01-23",
@@ -137,7 +143,8 @@
    "name": "June 2025 Core Update",
    "kind": "core",
    "source": "https://status.search.google.com/products/rGHU1u87FJnkP6W2GwMi/history",
-   "notes": "The rollout completed after 16 days."
+   "notes": "The rollout completed after 16 days.",
+   "end_date": "2025-07-17"
   },
   {
    "date": "2025-08-21",
@@ -151,7 +158,8 @@
    "name": "August 2025 Spam Update",
    "kind": "spam",
    "source": "https://status.search.google.com/incidents/a7Aainy6E9rZsmfq82xt",
-   "notes": "Global, all-language rollout started August 26 and completed September 22, 2025 (26 days, 15 hours); Google named no specific target."
+   "notes": "Global, all-language rollout started August 26 and completed September 22, 2025 (26 days, 15 hours); Google named no specific target.",
+   "end_date": "2025-09-22"
   },
   {
    "date": "2025-09-11",
@@ -165,21 +173,24 @@
    "name": "December 2025 Core Update",
    "kind": "core",
    "source": "https://status.search.google.com/products/rGHU1u87FJnkP6W2GwMi/history",
-   "notes": "The rollout completed after 18 days and was the third core update of 2025."
+   "notes": "The rollout completed after 18 days and was the third core update of 2025.",
+   "end_date": "2025-12-29"
   },
   {
    "date": "2026-02-05",
    "name": "February 2026 Discover Update",
    "kind": "discover",
    "source": "https://developers.google.com/search/blog/2026/02/discover-core-update",
-   "notes": "Official dashboard name: February 2026 Discover update (started Feb 5, ~21d rollout, English/US first). Google's blog framed it as a core update to Discover (not general web Search). Rewards original/in-depth/local content; reduces sensational/clickbait."
+   "notes": "Official dashboard name: February 2026 Discover update (started Feb 5, ~21d rollout, English/US first). Google's blog framed it as a core update to Discover (not general web Search). Rewards original/in-depth/local content; reduces sensational/clickbait.",
+   "end_date": "2026-02-27"
   },
   {
    "date": "2026-03-24",
    "name": "March 2026 Spam Update",
    "kind": "spam",
    "source": "https://status.search.google.com/products/rGHU1u87FJnkP6W2GwMi/history",
-   "notes": "The rollout completed in under one day, before the March 2026 core update."
+   "notes": "The rollout completed in under one day, before the March 2026 core update.",
+   "end_date": "2026-03-25"
   },
   {
    "date": "2026-03-27",
@@ -236,7 +247,8 @@
    "name": "May 2026 Core Update",
    "kind": "core",
    "source": "https://status.search.google.com/incidents/wdAXJk6LRRihEjpzEeWE",
-   "notes": "The global, all-language rollout completed on June 2, 2026."
+   "notes": "The global, all-language rollout completed on June 2, 2026.",
+   "end_date": "2026-06-02"
   },
   {
    "date": "2026-06-03",
@@ -257,7 +269,8 @@
    "name": "June 2026 Spam Update",
    "kind": "spam",
    "source": "https://status.search.google.com/products/rGHU1u87FJnkP6W2GwMi/history",
-   "notes": "The global, all-language rollout started June 24 and completed June 26, 2026."
+   "notes": "The global, all-language rollout started June 24 and completed June 26, 2026.",
+   "end_date": "2026-06-26"
   },
   {
    "date": "2026-06-30",
@@ -313,7 +326,8 @@
    "name": "August 2026 Spam Update",
    "kind": "spam",
    "source": "https://status.search.google.com/incidents/LEubPCm2octf2uMqCFKE",
-   "notes": "The global, all-language rollout started August 18 and completed August 21, 2026."
+   "notes": "The global, all-language rollout started August 18 and completed August 21, 2026.",
+   "end_date": "2026-08-21"
   },
   {
    "date": "2026-08-20",
@@ -432,7 +446,8 @@
    "name": "September 2026 Spam Update",
    "kind": "spam",
    "source": "https://status.search.google.com/incidents/XhUDXP7A67iHCD2kmbVu",
-   "notes": "Global, all-language rollout from September 24 at 09:15 PDT to October 8, 2026 (13 days 16 hours on the dashboard); Google named no specific target."
+   "notes": "Global, all-language rollout from September 24 at 09:15 PDT to October 8, 2026 (13 days 16 hours on the dashboard); Google named no specific target.",
+   "end_date": "2026-10-08"
   },
   {
    "date": "2026-09-24",
