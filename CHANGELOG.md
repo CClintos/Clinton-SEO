@@ -5,6 +5,7 @@
 Ready for the January 2027 core update. Built from ROADMAP-NEXT.md.
 
 - J1: the Google update log records when an update was preannounced, started, posted by Google and completed. `updates_check.py` no longer treats a preannouncement as a rollout, warns when rollouts overlap, shows Australian local time (`--tz`, default sydney), prints a pre-update checklist (`--baseline`) and rejects damaged data files or a bad `--days` with a clear error.
+["- J2: drop_triage.py warns about the 20 December to 31 January season, unequal window lengths or weekday mixes, the 5 December 2026 branded filter change and unfinished or recent rollouts, and `--year-ago FILE` prints the change on last year beside the change on the period before.", "- J2: the traffic-drop triage sheet gains public holidays, office closure, paused ad spend, stock or booking limits and which surface fell; references/21 documents the December and January traps. An empty export or a JSON file that is not a list of rows now gives a plain error."]
 <!--3.2.0-->
 ## v3.1.0 (2026-12-22)
 
