@@ -19,6 +19,8 @@ A builder on top of WordPress: read wordpress.md too. These notes cover only wha
 - Widget and add-on bloat slows pages: limit add-on packs, compress images, disable unused features.
 - Template or library post types showing in the sitemap: exclude them.
 - Editing generated CSS files by hand: they are rebuilt.
+- Dates: builder pages are WordPress posts, so the date traps in wordpress.md apply. Whether saving a page with no visible change, or re-saving a shared template, moves page dates is (unverified).
+- Dates check: the Post Info widget help describes the publication date only, so confirm where any "Updated" line comes from. On staging, note the sitemap `lastmod`, re-save the template, then compare.
 
 ## JSON-LD and tracking
 - JSON-LD: prefer the SEO plugin. An HTML widget works for page-specific markup; validate it and do not duplicate the plugin's.
@@ -40,3 +42,4 @@ A builder on top of WordPress: read wordpress.md too. These notes cover only wha
 ## Sources
 Checked 2026-12-22 (sources/evidence-register.md). Menus change: confirm in the live screen.
 - https://elementor.com/help/
+- https://elementor.com/help/post-info-widget/

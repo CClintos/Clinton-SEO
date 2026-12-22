@@ -19,6 +19,8 @@ Hosted visual builder with good control of on-page SEO. Changes go live only whe
 - Draft or template pages linked from menus.
 - CMS collection templates producing many thin pages.
 - Styled text used as headings.
+- Dates: the automatic sitemap has a `lastmod` for each page, tracked per page, so publishing a change sets it. Whether publishing with no content change moves it is (unverified). On CMS pages, check which date the template shows.
+- Dates check: save /sitemap.xml, publish with no content change, then compare.
 
 ## JSON-LD and tracking
 - JSON-LD: custom code on the template, with CMS fields, then validate a few items.
@@ -40,5 +42,6 @@ Hosted visual builder with good control of on-page SEO. Changes go live only whe
 
 ## Sources
 Checked 2026-12-22 (sources/evidence-register.md). Menus change: confirm in the live screen.
+- https://webflow.com/updates/lastmod-timestamp
 - https://help.webflow.com/hc/en-us/articles/33961244069395-Save-and-restore-backups
 - https://help.webflow.com/hc/en-us/articles/33961294898835-How-do-I-set-up-redirects-in-Webflow

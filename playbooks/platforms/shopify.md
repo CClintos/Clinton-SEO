@@ -22,6 +22,8 @@ Hosted store platform. Collections are the main category pages: give each a uniq
 - App bloat: each app can add scripts, and removed apps can leave code in the theme. Audit both.
 - Changing a handle without a redirect. Deleted products returning 404 when a close substitute exists.
 - Duplicate Product schema from theme and review apps.
+- Dates: blog articles have both `published_at` and `updated_at`. Check which one the theme shows and puts in `dateModified`. Whether app or bulk edits move `updated_at` or sitemap `lastmod` is (unverified).
+- Dates check: the sitemap is automatic. After a bulk edit, import or app change, compare `lastmod` in the child sitemaps and shown article dates with what really changed.
 
 ## JSON-LD and tracking
 - JSON-LD: usually in the theme's Liquid. Edit in the duplicate theme, preview, then validate.
@@ -48,3 +50,5 @@ Checked 2026-12-22 (sources/evidence-register.md). Menus change: confirm in the 
 - https://help.shopify.com/en/manual/promoting-marketing/seo/editing-robots-txt
 - https://help.shopify.com/en/manual/promoting-marketing/seo/hide-a-page-from-search-engines
 - https://help.shopify.com/en/manual/your-account/users/security/collaborator-accounts
+- https://shopify.dev/docs/api/liquid/objects/article
+- https://help.shopify.com/en/manual/promoting-marketing/seo/find-site-map

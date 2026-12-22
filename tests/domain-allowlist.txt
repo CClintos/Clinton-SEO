@@ -372,6 +372,7 @@ serviceseeking.com.au
 sharp.pixelplumbing.com
 shop.matomo.org
 shopify.com
+shopify.dev
 similarweb.com
 site1.com.au
 site10.com.au
@@ -459,6 +460,7 @@ washingtonpost.com
 web.archive.org
 web.dev
 web3forms.com
+webflow.com
 webmd.com
 webpagetest.org
 webz.io

@@ -1722,5 +1722,30 @@
   "flags": "i",
   "pattern": "ausnew|weflex|bedshed|thermomix",
   "note": "no company names in client-facing wording"
+ },
+ {
+  "id": "CR-M5-01",
+  "wp": "M5",
+  "glob": "playbooks/platforms/wordpress.md",
+  "mode": "present",
+  "pattern": "post_modified",
+  "note": "WordPress date source must stay documented"
+ },
+ {
+  "id": "CR-M5-02",
+  "wp": "M5",
+  "glob": "playbooks/platforms/nextjs-javascript.md",
+  "mode": "present",
+  "pattern": "lastModified: new Date\\(\\).*not when the page changed",
+  "note": "Next.js build or generation time is not a last modified date"
+ },
+ {
+  "id": "CR-M5-03",
+  "wp": "M5",
+  "glob": "playbooks/platforms/webflow.md",
+  "mode": "only_with",
+  "pattern": "publish(ing)? with no content change moves",
+  "with": "unverified",
+  "note": "Webflow republish behaviour is not in vendor docs"
  }
 ]
