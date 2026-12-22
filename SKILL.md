@@ -1,6 +1,6 @@
 ---
 name: clinton-seo
-description: SEO, local SEO and AI search lead generation for small business clients (trades, construction, accounting, legal, health, finance, retail and other non-IT businesses), free tools first. Use for an SEO audit, quick audit, local SEO or Google Maps visibility, Google Business Profile work, AI search or AI Overviews visibility, keyword and content planning, website page copy and service or suburb pages, website leads and conversion, lead tracking in GA4, a monthly SEO report, safe publishing of site changes, or onboarding a new SEO client. Not for paid ads management, social media campaigns, building a new website from scratch, or general web development.
+description: SEO, local SEO and AI search lead generation for small business clients (trades, construction, accounting, legal, health, finance, retail, IT and managed service providers and other businesses), free tools first. Use for an SEO audit, quick audit, local SEO or Google Maps visibility, Google Business Profile work, AI search or AI Overviews visibility, keyword and content planning, website page copy and service or suburb pages, website leads and conversion, lead tracking in GA4, a monthly SEO report, safe publishing of site changes, or onboarding a new SEO client. Not for paid ads management, social media campaigns, building a new website from scratch, or general web development.
 ---
 
 # Clinton SEO: organic growth and lead generation
@@ -30,12 +30,12 @@ Full index of references with "load when" notes: references/README.md.
 | ai-visibility | 12 | ai_crawler_check, bot_log_check | 20-prompt baseline recorded | ai-visibility-tracker.csv |
 | publish | 06 | backup_verify, html_check, check_copy, sitemap_check, redirect_check, indexnow | live page checked, rollback ready | change log entry |
 | traffic-drop (traffic, rankings or leads fell) | templates/traffic-drop-triage.md, references 27, 21 | updates_check, drop_triage, seo_diff | cause named with evidence, nothing changed before that | completed triage sheet |
-| review | 21, 08 | content_decay, seo_diff | constraint found, next action chosen | decisions list |
+| review | 21, 08 | content_decay, seo_diff, freshness_audit | constraint found, next action chosen | decisions list |
 | report | 08, 16 | lead_report, gsc_opportunities | owner can see leads and next steps | client-monthly-report.md |
 | links | 25 | links_merge, link_verify, mentions_check, disavow_build | prospects vetted, nothing bought | link prospect list |
 | migration or hacked | 26, 27 | wayback_urls, redirect_map, redirect_check | redirects tested, site verified clean | runbook, change log |
 | surfaces | 34, 28, 29 | hreflang_check, feed_check | only surfaces that apply to the business | actions list |
-| tools | 02, 31 | | stack set up within free limits | access register |
+| tools | 02, 31 | doctor | stack set up within free limits | access register |
 
 **Existing page stuck or not ranking** (including "rewrite it"): if it has no position or may not be indexed, check crawlable, indexable and canonical first (references/11). Then check page type and intent before writing copy (templates/sxo-check.md). Compare our page with the types now ranking for the target search. If you cannot see those results, ask for them (top 10 results or a screenshot, Search Console queries for the page, and the current page text), say why, and stop there: no draft copy yet. If the types do not match, plan the right page or a merge instead of a rewrite. Draft untested copy only if the owner, having heard this, replies that they still want it.
 
@@ -56,9 +56,9 @@ Other SEO skills may be installed (for example seo-technical, seo-schema, seo-lo
 
 ## Scripts (Python 3.10+, standard library only)
 Run with `python scripts/NAME.py` on Windows and `python3 scripts/NAME.py` on macOS and Linux (on Windows `python3` is often the Microsoft Store stub). Self test: `python -I tests/test_scripts.py` and `python -I tests/test_content_rules.py`.
-- Evidence: crawl_audit (sitemap index, redirect chains, soft 404, staging, --prospect, --rendered, --topic-check), internal_links, gsc_opportunities (CSV or API/MCP JSON; --mode page-query|ai-share; --regex-preset), index_coverage, drop_triage, gsc_snapshot, content_decay, ai_crawler_check (AI bots can reach the site), keyword_cluster (--serps), topical_map, content_overlap (--all-pairs, --ngrams), schema_validate, conversion_check, performance_check, seo_diff, lead_report (--redact).
+- Evidence: crawl_audit (sitemap index, redirect chains, soft 404, staging, --prospect, --rendered, --topic-check), internal_links, gsc_opportunities (CSV or API/MCP JSON; --mode page-query|ai-share|query-length; --compare, --parts; --regex-preset), index_coverage, drop_triage (--year-ago, holiday and rollout warnings), gsc_snapshot, content_decay, ai_crawler_check (AI bots can reach the site), keyword_cluster (--serps), topical_map, content_overlap (--all-pairs, --ngrams), schema_validate, conversion_check, performance_check, seo_diff, freshness_audit (misleading or stale dates; needs seo_diff snap --history for F1 and F7), lead_report (--redact).
 - Publishing safety: backup_verify, check_copy (--style per client), html_check, sitemap_check, redirect_check, indexnow. Local: gbp_score (profile completeness).
-- Also: change_impact, title_rewrite_check, geo_grid, nap_compare, review_velocity, osm_competitors, bot_log_check, wayback_urls, redirect_map, hreflang_check, feed_check, links_merge, link_verify, mentions_check, disavow_build, lead_to_ga4, clarity_snapshot, gbp_report, monthly_report, bing_wmt, siteone_to_triage, sf_to_triage.
+- Also: change_impact, title_rewrite_check, geo_grid, nap_compare, review_velocity, osm_competitors, bot_log_check, wayback_urls, redirect_map, hreflang_check, feed_check, links_merge, link_verify, mentions_check, disavow_build, lead_to_ga4, clarity_snapshot, gbp_report, monthly_report, bing_wmt, siteone_to_triage, sf_to_triage, updates_fetch (maintainer: proposes new Google update log entries; check the wording first).
 - Metered or paid, only with the owner's approval and a budget (references/31): serp_fetch, dfs_client, ai_prompt_runner, entity_gap.
 Selling and running the retainer: references/30 and the packages, SOW and report templates.
 Tracking code: tracking/ (GA4 bridge and lead snippets; credits in THIRD_PARTY_NOTICES.md). Connected mode (Search Console, GA4 via MCP or API) only when the owner authorises it: integrations/README.md.

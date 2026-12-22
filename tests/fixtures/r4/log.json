@@ -1,0 +1,16 @@
+{
+ "last_verified": "2026-01-01",
+ "credit": "Test log for R4 (claude-seo layout).",
+ "updates": [
+  {
+   "date": "2026-11-10",
+   "name": "November 2026 core update",
+   "kind": "core",
+   "source": "https://status.search.google.com/incidents/WLxcJyC6jMWMfryxsKMc",
+   "notes": "Hand-written note: keep me.",
+   "end_date": "2026-11-24"
+  },
+  {"date": "2026-12-01", "name": "One-line entry", "kind": "documentation", "source": "https://developers.google.com/search/updates", "notes": "Has \"status\": quoted text."}
+ ],
+ "unverified": []
+}

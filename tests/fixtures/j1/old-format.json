@@ -1,0 +1,5 @@
+{"last_verified": "2030-12-31", "updates": [
+  {"date": "2030-03-01", "name": "Example old core update", "kind": "core", "end_date": "2030-03-10", "source": "https://status.search.google.com/incidents/example1"},
+  {"date": "2030-03-20", "name": "Example old spam update", "kind": "spam", "source": "https://status.search.google.com/incidents/example2"},
+  {"date": "2030-03-05", "name": "Example third party claim", "kind": "core", "source": "https://example.com.au/claim"}
+]}

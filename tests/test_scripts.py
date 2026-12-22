@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Offline tests for every script. Run: python -I tests/test_scripts.py  (Windows)  or  python3 -I tests/test_scripts.py
 Optional filter: python -I tests/test_scripts.py crawl   (runs tests whose name contains "crawl").
-Known defects are marked xfail with the work package that owns the fix (see ROADMAP.md).
+Known defects are marked xfail with the work package that owns the fix (see docs/archive/roadmap-2026.md).
 No test touches the internet: everything runs against tests/fixtures on 127.0.0.1."""
-import csv, json, os, pathlib, re, subprocess, sys
+import csv, importlib, json, os, pathlib, re, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from harness import FixtureServer, bash_path, FIXTURES, ROOT, SCRIPTS, have, main, run_script, skip, tempdir, test
 
@@ -423,7 +423,7 @@ HEADS = ["GBP categories", "Schema subtype", "Page set", "Buyer question pattern
          "Directories, registers and associations", "Review platforms", "Google free surfaces", "Social platforms",
          "Compliance", "Do not say", "Review requests"]
 SLUGS = ["accounting", "automotive", "beauty-wellness", "childcare", "cleaning", "construction", "ecommerce", "education-tutoring",
-         "engineering", "finance", "healthcare", "hospitality", "landscaping", "legal", "manufacturing", "ndis-providers",
+         "engineering", "finance", "healthcare", "hospitality", "landscaping", "legal", "manufacturing", "msp-it-services", "ndis-providers",
          "pest-control", "real-estate", "removalists", "trades", "veterinary"]
 
 
@@ -1015,7 +1015,9 @@ def tech_schema_hook_exit_codes():
     json.loads((ROOT / "integrations" / "claude-hooks.example.json").read_text(encoding="utf-8"))
 
 
-BIZ_SALES = ['prospect-snapshot.md', 'audit-report.md', '90-day-plan.md', 'qbr.md', 'proposal.md', 'packages.md', 'sow.md', 'how-we-work.md', 'sla.md', 'owner-one-pagers/job-photos.md', 'owner-one-pagers/ask-for-reviews.md', 'owner-one-pagers/post-on-gbp.md']
+BIZ_SALES = ['prospect-snapshot.md', 'audit-report.md', '90-day-plan.md', 'qbr.md', 'proposal.md', 'packages.md', 'sow.md', 'how-we-work.md', 'sla.md', 'owner-one-pagers/job-photos.md', 'owner-one-pagers/ask-for-reviews.md', 'owner-one-pagers/post-on-gbp.md',
+             'owner-one-pagers/holiday-hours-and-contact-sync.md', 'owner-one-pagers/annual-service-and-pricing-check.md',
+             'owner-one-pagers/why-we-dont-fake-dates.md', 'owner-one-pagers/spot-seo-scams.md']
 
 
 @test
@@ -1386,8 +1388,9 @@ def gate_evals(*extra, rc, expect=(), env=None, card=None):
 
 @test
 def gate_evals_scenarios_parse():
-    out, _ = gate_evals("--dry-run", rc=0, expect=["28 scenario(s)"])
-    assert len(list((ROOT / "evals" / "scenarios").glob("EV-*.md"))) == 28, out
+    out, _ = gate_evals("--dry-run", rc=0, expect=["scenario(s)"])
+    n = len(list((ROOT / "evals" / "scenarios").glob("EV-*.md")))
+    assert n >= 33 and f"{n} scenario(s)" in out, out
 
 
 @test
@@ -1986,7 +1989,8 @@ def updates_check_overlap():
     run_script("updates_check.py", "--around", "2025-03-20", "--days", "10", expect=["March 2025 Core Update"])
     run_script("updates_check.py", "2026-01-02", "2025-01-01", rc=2, expect=["END is before START"])
     run_script("updates_check.py", "not-a-date", "2025-01-01", rc=2, expect=["not a YYYY-MM-DD date"])
-    run_script("updates_check.py", "2099-01-01", "2099-02-01", expect=["0 confirmed update(s)", "past the log's last check"])
+    # frozen log: in the live one, an update still rolling out has no end date and matches every later window
+    run_script("updates_check.py", "2099-01-01", "2099-02-01", "--data", FIXTURES / "j1" / "log-2026-12-22.json", expect=["0 confirmed update(s)", "past the log's last check"])
 
 
 # ---------------- repo hygiene (E2; gathered into test_repo_lint.py by F2) ----------------
@@ -2039,10 +2043,15 @@ def skill_router_structure():
 # ---------------- coverage guard ----------------
 @test
 def every_script_has_a_test():
-    src = pathlib.Path(__file__).read_text(encoding="utf-8")
+    here = pathlib.Path(__file__).resolve()
+    src = "\n".join(f.read_text(encoding="utf-8") for f in [here, *sorted(here.parent.glob("cases_*.py"))])
     missing = [p.name for p in SCRIPTS.iterdir() if p.suffix in (".py", ".sh") and not p.name.startswith("_") and f'"{p.name}"' not in src]
     assert not missing, f"scripts with no test: {missing}"
 
+
+# Each work package after v3.1 keeps its tests in its own tests/cases_<wp>.py; importing a module registers its tests.
+for _case in sorted(pathlib.Path(__file__).resolve().parent.glob("cases_*.py")):
+    importlib.import_module(_case.stem)
 
 if __name__ == "__main__":
     main()

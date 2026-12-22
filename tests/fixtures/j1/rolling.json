@@ -1,0 +1,4 @@
+{"last_verified": "2030-12-31", "updates": [
+  {"date": "2030-05-01", "name": "Example rolling core update", "kind": "core", "status": "rolling_out", "started_at": "2030-05-01T15:00:00Z", "source": "https://status.search.google.com/incidents/example3"},
+  {"date": "2030-06-30", "name": "Example late spam update", "kind": "spam", "status": "complete", "started_at": "2030-06-30T20:00:00+00:00", "completed_at": "2030-06-30T22:00:00+00:00", "end_date": "2030-06-30", "source": "https://status.search.google.com/incidents/example4"}
+]}

@@ -45,3 +45,10 @@ Added after the first real runs
 - Use the owner's country for sources and examples; label overseas evidence.
 - Do not assume tools exist on the owner's machine; check what is installed and connected before proposing a new one.
 - Search features change: FAQ rich results disappeared for all sites in May 2026. Recheck references/20 and the evidence register before promising any SERP feature, and never sell llms.txt, AI detectors or "E-E-A-T scores".
+
+Added after the first live site audit
+- Click through the whole enquiry path yourself, from the home page button to the thank you message. Every link can work and the path still be too long. Aim for the form on the first page the button opens.
+- A test enquiry can arrive by email and still be missing from GA4, for example when the tester's browser blocks trackers. Check with DebugView or a clean browser before calling tracking broken.
+- Compare the file list on the server with the backup, by count and by name. A filter meant to skip "backup" folders can also skip a real page with that word in its name.
+- Reload any browser tab where a test blocked or faked form sending. Otherwise the owner's next real test fails and looks like a site fault.
+- Verify uploads by file hash and by fetching the live page. A quiet upload window does not mean it failed.

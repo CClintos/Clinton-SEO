@@ -21,6 +21,8 @@ Code based sites: changes go through the developer's repository and deployment, 
 - Preview or staging deployments indexable.
 - Slow taps from hydration and third-party scripts: measure INP in the field first (tracking/snippets/web-vitals.js).
 - Paginated and filtered routes: see references/03.
+- Dates: `lastModified: new Date()` in `sitemap.ts`, as in the docs example, records when the sitemap was generated, not when the page changed. The file is cached by default, so that is often build time and each deploy moves all those dates. With Cache Components or a request-time API it can change between deploys.
+- Dates check: search the code for `new Date()` near `lastModified` or `dateModified`; compare /sitemap.xml before and after a deploy with no content change. Use a date stored with the content (CMS field or front matter), or leave it out: Google uses `lastmod` only when it is consistently accurate.
 
 ## JSON-LD and tracking
 - JSON-LD: a `<script type="application/ld+json">` in the page or layout; escape `<` as `\u003c` in the JSON.
@@ -44,3 +46,5 @@ Checked 2026-12-22 (sources/evidence-register.md). Menus change: confirm in the 
 - https://nextjs.org/docs/app/getting-started/metadata-and-og-images
 - https://nextjs.org/docs/app/guides/redirecting
 - https://nextjs.org/docs/app/guides/json-ld
+- https://nextjs.org/docs/app/api-reference/file-conventions/metadata/sitemap
+- https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap

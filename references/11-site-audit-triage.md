@@ -21,6 +21,15 @@ Free audits (for example Ahrefs Webmaster Tools Site Audit on a verified site) l
 3. Fix in one batch with backups. Bump dateModified only on pages really changed.
 4. Re-crawl and compare. Record scores before and after.
 
+## Dates and freshness
+Audit tools miss dates that mislead readers. Run `python scripts/freshness_audit.py --sitemap https://example.com.au/sitemap.xml --history DIR --gsc EXPORT`, then:
+- F1 to F3 (date moved without a change, dates that disagree, future dates): fix first. They mislead readers, and rater guidelines rate fake dates Low or Lowest.
+- F4 and F7 (old year on a current page, unchanged and ranking 4 to 12 with high impressions): check the facts, then make a real update or remove the claim. If nothing is wrong, leave the page alone. Old news, dated posts and case studies are fine (`--archive-pattern` for other archive paths).
+- F5 (one date on most pages): look for a build step, plugin or bulk save that writes dates. It can be genuine after a real site-wide rewrite or a new launch.
+- F6: replace dead sources and name the real author. "Could not check" (403, 429, timeout) is not broken: open those by hand.
+- The 98%, 80%, 7-day and 12-month figures are our own heuristics. Read each finding before acting.
+- "Not enough history" means no earlier snapshot with a text fingerprint: run `seo_diff.py snap --history DIR` now and check again after the next change.
+
 ## 404 and "Page Not Found" workflow (GA4)
 1. In GA4, filter page title to the site's 404 title (for example "Page Not Found") and list the page paths and sources. Direct traffic to old URLs means old links, bookmarks, printed material or a past site version.
 2. Ignore junk: spam probes, hacked leftovers (return 410), random query strings.

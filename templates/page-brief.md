@@ -24,6 +24,7 @@ Pass if 2 or more are ticked, otherwise fail: get the material or do not write t
 - Schema: Article or Service, BreadcrumbList (FAQPage optional)
 - Questions to answer (observed in Search Console, customer emails or People Also Ask, or anticipated; note which):
 - Evidence and assets needed (photos, data, quotes, sources, primary sources preferred):
+- Parts of the question (service, place, price, timing, condition, comparison). Which parts of the question does this page answer? Which are missing? A missing part goes into this page, or is left out on purpose; it is not a reason for a new page:
 - Out of scope (topics left to other pages to avoid cannibalisation):
 - Outline: H1, direct answer first, H2s that make sense when skimmed alone, where a table, checklist or calculator beats prose. No word count target.
 - Owner approval:

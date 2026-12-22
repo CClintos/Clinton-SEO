@@ -20,6 +20,8 @@ Self-hosted WordPress (WordPress.org). Hardening is in references/27; do it befo
 - Staging left indexable, or live left with the discourage box ticked.
 - Theme and plugin both printing schema or meta tags.
 - Hacked, nulled or abandoned plugins creating spam pages (references/27).
+- Dates: the modified date is `post_modified`. WordPress sets it on every post update, including bulk edit and plugins that save through the standard functions. The core sitemap uses it as `lastmod`; what SEO plugins use is (unverified).
+- Dates check: after a bulk category, author or plugin change, look for many sitemap entries with the same new time and no text change (compare revisions). Google wants `lastmod` to mark the last significant update.
 
 ## JSON-LD and tracking
 - JSON-LD: through the SEO plugin, or a code snippet plugin or child theme. Never edit a parent theme (updates overwrite it).
@@ -46,3 +48,7 @@ Checked 2026-12-22 (sources/evidence-register.md). Menus change: confirm in the 
 - https://developer.wordpress.org/advanced-administration/security/backup/
 - https://wordpress.org/documentation/article/settings-reading-screen/
 - https://make.wordpress.org/core/2023/10/16/changes-to-attachment-pages/
+- https://developer.wordpress.org/reference/functions/wp_insert_post/
+- https://developer.wordpress.org/reference/functions/bulk_edit_posts/
+- https://developer.wordpress.org/reference/classes/wp_sitemaps_posts/get_url_list/
+- https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap

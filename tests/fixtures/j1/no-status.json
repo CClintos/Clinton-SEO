@@ -1,0 +1,4 @@
+{"last_verified": "2030-12-31", "updates": [
+  {"date": "2030-02-01", "name": "Example announced only", "kind": "core", "preannounced_at": "2030-02-01", "source": "https://status.search.google.com/incidents/example6"},
+  {"date": "2030-02-01", "name": "Example begun", "kind": "spam", "status": "preannounced", "preannounced_at": "2030-01-20", "started_at": "2030-02-01", "source": "https://status.search.google.com/incidents/example7"}
+]}

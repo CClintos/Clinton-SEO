@@ -44,7 +44,7 @@ Fast, clean access means faster results. Client-owned accounts build trust, and 
 | Sign | sow.md, how-we-work.md, sla.md, data-processing-disclosure.md | Lawyer reviews the statement of work |
 | Deliver | audit-report.md, 90-day-plan.md | Include what we will not do |
 | Review | qbr.md | Leads, wins, misses, next quarter, tool costs |
-| Owner education | owner-one-pagers/ (job photos, asking for reviews, Business Profile posts) | Hand over at onboarding |
+| Owner education | owner-one-pagers/ (job photos, asking for reviews, Business Profile posts, holiday hours, yearly check, fake dates, SEO scams) | Hand over at onboarding |
 
 - Never promise a position, traffic or lead number. If asked about page one, say no one can promise it, then offer a baseline and measures.
 - Templates are Markdown with `{name}` placeholders. Fill every one, then make a PDF with the browser's print dialog or Word. No paid tool is needed.

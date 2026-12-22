@@ -18,6 +18,8 @@ Hosted builder. Several editors exist (Wix Editor, Studio, Harmony), so menu nam
 - Changing a page slug usually creates a redirect, but not for Blog pages: add those by hand.
 - Redirect limit per site (5,000 reported; unverified) and no server level or htaccess control.
 - Heavy apps and large media slow pages. Check the mobile layout separately.
+- Dates: Wix sets sitemap `lastmod` itself, as the date the page was last updated. It does not say which actions count, so whether a publish, design or app change moves it is (unverified).
+- Dates check: note `lastmod` in /sitemap.xml (follow the index) before and after a publish and compare with what really changed. Do not change shown dates without a real edit.
 
 ## JSON-LD and tracking
 - JSON-LD: the page's advanced SEO or structured data fields, then validate the live page.
@@ -42,3 +44,4 @@ Checked 2026-12-22 (sources/evidence-register.md). Menus change: confirm in the 
 - https://support.wix.com/en/article/setting-up-a-301-redirect-for-a-page-on-your-site
 - https://support.wix.com/en/article/editing-your-sites-robotstxt-file
 - https://support.wix.com/en/article/viewing-and-managing-your-site-history
+- https://support.wix.com/en/article/understanding-your-sites-sitemap-file

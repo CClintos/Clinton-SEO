@@ -1,0 +1,6 @@
+{"last_verified": "2030-12-31", "updates": [
+ {"date": "2030-03-05", "end_date": "2030-03-10", "name": "Example March core update", "kind": "core", "source": "https://status.search.google.com/incidents/example"},
+ {"date": "2030-05-05", "name": "Example policy note", "kind": "policy", "source": "https://developers.google.com/search/updates"},
+ {"date": "2030-06-05", "name": "Example announced core update", "kind": "core", "status": "preannounced", "source": "https://status.search.google.com/incidents/example2"},
+ {"date": "2030-08-05", "name": "Example rolling spam update", "kind": "spam", "status": "rolling_out", "source": "https://status.search.google.com/incidents/example3"}
+]}

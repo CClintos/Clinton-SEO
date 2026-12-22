@@ -63,9 +63,18 @@ Risk awareness, not legal advice. Full rules: references/23 and templates/regula
 - All businesses: single total price, evidenced environmental claims, Spam Act consent (references/23).
 
 ## Do not say
-- "Registered provider" or "official NDIS provider" if unregistered.
-- "Free" supports that are charged to the plan.
-- "Guaranteed funding" or "NDIS approved".
+Each line has a safer wording. Funding depends on the person's plan and circumstances, so no page or ad can promise it. Risk awareness, not legal advice.
+
+- Never "Registered provider" or "official NDIS provider" if unregistered. Instead: "We support NDIS participants. We are not a registered provider."
+- Never "NDIS approved" products or services (also "NDIS permitted"). Instead: "Ask us, or your support coordinator, whether this suits your plan."
+- Never "NDIS endorsed", or a business name or service label that suggests an NDIS link (such as "NDIS therapies"). Instead: "Therapy for NDIS participants."
+- Never "covered by the NDIS", "NDIS funded" or "If you have NDIS funding, it's covered". Instead: "May be funded, depending on your plan and circumstances. Check before you buy." Use it only for a support that can be claimed (check the NDIS website).
+- Never "use up your funding" or other pressure to spend a budget (our advice). Instead: "Talk with us about the supports your plan is meant for."
+- Never "all inclusive" holidays paid by a plan: general holiday costs are not covered. Instead: list the disability support you provide on a trip, priced apart from travel, food and accommodation.
+- Never say meals are paid for by the NDIS (food is not covered), or publish how to use funding codes for things the scheme does not cover. Instead: say which part, if any, is a support and which the person pays.
+- Never "Guaranteed funding". Instead: "We can explain our prices and service agreement. Funding decisions are not ours."
+- Never "Free" for supports charged to the plan. Instead: state the price and what is charged to the plan.
+- No fake "was" prices, countdown timers or "last chance" sales that keep coming back.
 
 ## Review requests
 - Ask gently with no pressure; never confirm someone is a participant in a reply.

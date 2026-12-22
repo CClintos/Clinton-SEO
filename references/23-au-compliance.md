@@ -49,6 +49,13 @@ The OMARA Code of Conduct requires an agent to take reasonable steps to show at 
 ## NDIS
 The NDIS Code of Conduct applies to registered and unregistered providers; falsely claiming, in words or logos, to be a registered provider is misconduct (NDIS Commission provider guidance). No one may use the NDIS logo without NDIA written consent; only registered providers may use the registered-provider logos, and an unregistered provider must not say "registered provider" or "official NDIS provider" (NDIA logo guidelines; the NDIS Commission logo page was not found). Check the NDIS Commission's registered provider search before writing any claim.
 
+**NDIS advertising and the ACCC** (media releases read in a browser 2026-12-22; links in sources/evidence-register.md):
+- The NDIS does not approve or endorse particular goods or services, and no category is automatically funded for every participant. Funding depends on the needs and goals in each person's plan (release of 13 Nov 2024).
+- Examples the ACCC gives of advertising that may be false or misleading (release of 13 Nov 2024): "NDIS approved"; suggesting funds cover "all inclusive" holidays or the cost of meals; instructions for using funding codes on recreation the scheme does not cover; and using "NDIS" in a business name or service description so it suggests affiliation or endorsement, for example "NDIS therapies".
+- Enforcement examples (not a full list): a retailer paid $39,600 under two infringement notices for allegedly misleading claims of "NDIS approved" and "NDIS permitted" (21 May 2025; paying is not an admission). A fitness support provider paid $19,800 under an infringement notice for an allegedly misleading ad saying "If you have NDIS funding, it's covered" (19 June 2026). The Federal Court ordered a registered provider to pay $800,000 for several breaches it admitted, including "NDIS approved" claims, discount and urgency claims in its sales, and its refund policy (4 Dec 2026).
+- The Australian Consumer Law applies to every business selling to participants, not only providers. Changes clarifying which supports can be claimed started on 3 Oct 2024: check the NDIS website before naming one.
+- Safe wording for each claim: playbooks/industries/ndis-providers.md.
+
 ## Building and trade licences
 Most states require the licence or registration number in advertising. Show the licensee's name and number on every page and ad, including the Business Profile description where practical.
 | State | What was found | Status |

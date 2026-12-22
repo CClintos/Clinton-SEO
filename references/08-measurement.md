@@ -26,6 +26,8 @@ Lead with the result. Table of before and now. Say what is measured, what is inf
 
 GA4 check: templates/ga4-audit-checklist.md. Dashboard: templates/looker-studio-spec.md. Archive Search Console monthly (scripts/gsc_snapshot.py) so year-on-year reports survive the history limit.
 
+Branded and non-brand figures: from 5 December 2026 Search Console classifies branded queries more precisely, so clicks and impressions under the branded filter may fall. Google says Search itself did not change (https://support.google.com/webmasters/answer/6211453). Note the date on any brand against non-brand comparison that crosses it.
+
 ## Bing Webmaster Tools and IndexNow
 The Bing index feeds Copilot. Set up Bing Webmaster Tools (it can import from Search Console), then:
 - Weekly: crawl issues and query data (`scripts/bing_wmt.py crawl SITE`, `queries SITE`). The API key comes from BING_WEBMASTER_API_KEY, one key per user, verified sites only.
@@ -41,4 +43,5 @@ Free option: SerpBear, self-hosted, fed by a licensed SERP API (integrations/ser
 - Track only the top 5 to 10 money keywords, weekly. 10 keywords weekly is about 43 searches a month per client. The SerpApi free plan (250 a month across all clients) covers about 5 clients, with nothing left for clustering.
 - Never use SerpBear's proxy mode or direct scraping of Google.
 - Its searches share the free quota in the usage ledger (`CLINTON_SEO_LEDGER`, templates/api-usage-ledger.csv): add the month's figure there.
+- Past position 30: rank trackers may show sudden drops from about 16 December 2026, because Google is reported to ask signed-out desktop searches to sign in after three pages (trade press; no Google documentation; could change). Check Search Console before acting. Write "not checked beyond position 30", never that the keyword has dropped out. `scripts/serp_fetch.py` warns above `--depth 30` and records `depth_checked`.
 - Reports: Search Console average position and clicks come first. A tracked position is one sample from one place and device. Map pack visibility is a geo grid job.

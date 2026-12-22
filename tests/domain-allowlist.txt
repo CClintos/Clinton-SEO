@@ -68,6 +68,7 @@ business.apple.com
 business.facebook.com
 business.google.com
 business.gov.au
+business.sa.gov.au
 businesslistings.net.au
 businessprofileperformance.googleapis.com
 businesssearch.com.au
@@ -160,6 +161,7 @@ echobox.com
 edu.au
 elementor.com
 elevenlabs.io
+en-gb.facebook.com
 en.wikipedia.com
 en.wikipedia.org
 etsy.com
@@ -206,6 +208,7 @@ healthline.com
 help.ahrefs.com
 help.alsoasked.com
 help.brightlocal.com
+help.instagram.com
 help.joomla.org
 help.klaviyo.com
 help.mangools.com
@@ -366,8 +369,10 @@ serpjournal.com
 serverfault.com
 services.google.com
 serviceseeking.com.au
+sharp.pixelplumbing.com
 shop.matomo.org
 shopify.com
+shopify.dev
 similarweb.com
 site1.com.au
 site10.com.au
@@ -410,6 +415,7 @@ support.duda.co
 support.google.com
 support.productreview.com.au
 support.squarespace.com
+support.tiktok.com
 support.wix.com
 surfer.ai
 surferseo.com
@@ -454,6 +460,7 @@ washingtonpost.com
 web.archive.org
 web.dev
 web3forms.com
+webflow.com
 webmd.com
 webpagetest.org
 webz.io
@@ -509,9 +516,11 @@ www.cpaaustralia.com.au
 www.cpomagazine.com
 www.crawlspider.com
 www.cronyxdigital.com
+www.cyber.gov.au
 www.databloo.com
 www.deque.com
 www.diffbot.com
+www.facebook.com
 www.factset.com
 www.fairtrading.nsw.gov.au
 www.framer.com
@@ -546,6 +555,7 @@ www.lawsocietywa.asn.au
 www.legislation.gov.au
 www.legislation.qld.gov.au
 www.linguee.com
+www.linkedin.com
 www.liv.asn.au
 www.localfalcon.com
 www.localsearch.com.au
@@ -628,10 +638,3 @@ you.com
 yourdomain.com.au
 youtube.com
 zoho.com
-business.sa.gov.au
-en-gb.facebook.com
-help.instagram.com
-sharp.pixelplumbing.com
-support.tiktok.com
-www.facebook.com
-www.linkedin.com

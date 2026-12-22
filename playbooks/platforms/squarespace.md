@@ -18,6 +18,8 @@ Hosted builder. There is no full site export, so keep your own records.
 - You cannot redirect away from the home page `/`.
 - An old page still live at the source address defeats a redirect.
 - Disabled or cover pages left linked, and large unoptimised banner images.
+- Dates: the sitemap updates automatically when content is added or removed and cannot be edited. Where its `lastmod` comes from, and what moves it, is not documented (unverified).
+- Dates check: open /sitemap.xml and compare `lastmod` and shown post dates with your own change log. Do not re-date posts to look fresh.
 
 ## JSON-LD and tracking
 - JSON-LD: code injection or a code block, then validate. Check the template does not already output the same type.
@@ -43,3 +45,4 @@ Checked 2026-12-22 (sources/evidence-register.md). Menus change: confirm in the 
 - https://support.squarespace.com/hc/en-us/articles/206566687-Exporting-your-site
 - https://support.squarespace.com/hc/en-us/articles/216107348-Code-based-customizations
 - https://support.squarespace.com/hc/en-us/articles/206537297-Contributor-roles-and-permissions
+- https://support.squarespace.com/hc/en-us/articles/206543547-View-your-site-map

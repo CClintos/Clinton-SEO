@@ -19,3 +19,11 @@ Seed from Bing grounding queries and Search Console query groups. Use real wordi
 
 ## Branded checks (optional, 3)
 "Is [business] any good?", "[business] reviews", "[business] services". Fix wrong facts at their source.
+
+## Optional: multi-part questions (5)
+Not part of the 20-prompt baseline. ai_prompt_runner.py skips these unless you add --multi-part, and each one costs extra searches. The runner counts them separately from the baseline totals. If you run them by hand, record them apart too.
+- M1. Who does [service] in [suburb], can they come this week, and what should I expect to pay?
+- M2. I need [service] and [second service] in [suburb]. Who does both, and how do I check they are licensed?
+- M3. Compare [option A] and [option B] for [problem] in [city]: what does each cost, how long does it take and who can do it?
+- M4. There is [problem] at my place in [suburb]. What could be causing it, is it urgent and who should I call?
+- M5. Find a [trade or profession] near [suburb] that offers [service] after hours, and explain why you chose them.

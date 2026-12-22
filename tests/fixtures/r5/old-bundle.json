@@ -1,0 +1,3 @@
+{"label": "API answers are a proxy, not what users see in apps.", "date": "2026-11-01", "model": "gemini-3.5-flash-lite",
+ "items": [{"prompt": "Best plumber near Ryde", "model": "gemini-3.5-flash-lite"}],
+ "rows": [{"prompt": "Best plumber near Ryde", "mentioned": "no", "competitors_named": "", "cited_domain_class": ""}]}

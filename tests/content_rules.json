@@ -1603,5 +1603,167 @@
   "flags": "i",
   "pattern": "off by default",
   "note": "the schema hook is opt-in only"
+ },
+ {
+  "id": "CR-J4-01",
+  "wp": "J4",
+  "glob": "templates/page-brief.md",
+  "mode": "present",
+  "flags": "i",
+  "pattern": "Which parts of the question does this page answer\\? Which are missing\\?",
+  "note": "J4 multi-part check"
+ },
+ {
+  "id": "CR-J4-02",
+  "wp": "J4",
+  "glob": "references/19-original-content-and-expertise.md",
+  "mode": "present",
+  "flags": "i",
+  "pattern": "Do not make a page per query",
+  "note": "J4 no page per query"
+ },
+ {
+  "id": "CR-M1-01",
+  "wp": "M1",
+  "glob": "playbooks/industries/msp-it-services.md",
+  "mode": "present",
+  "flags": "m",
+  "pattern": "^- \"Partner\" status .*confirmed in writing",
+  "note": "MSP playbook keeps the partner status 'do not say' line"
+ },
+ {
+  "id": "CR-M1-02",
+  "wp": "M1",
+  "glob": "playbooks/industries/msp-it-services.md",
+  "mode": "present",
+  "flags": "m",
+  "pattern": "^- \"Certified\" .*current certificate",
+  "note": "MSP playbook keeps the certification 'do not say' line"
+ },
+ {
+  "id": "CR-M1-03",
+  "wp": "M1",
+  "glob": "playbooks/industries/msp-it-services.md",
+  "mode": "present",
+  "flags": "m",
+  "pattern": "^- \"24/7\" unless .*confirmed in writing",
+  "note": "MSP playbook keeps the 24/7 'do not say' line"
+ },
+ {
+  "id": "CR-M1-04",
+  "wp": "M1",
+  "glob": "playbooks/industries/msp-it-services.md",
+  "mode": "present",
+  "flags": "m",
+  "pattern": "^- Response-time or uptime guarantees .*written service agreement",
+  "note": "MSP playbook keeps the guarantee 'do not say' line"
+ },
+ {
+  "id": "CR-M1-05",
+  "wp": "M1",
+  "glob": "playbooks/industries/msp-it-services.md",
+  "mode": "present",
+  "flags": "m",
+  "pattern": "^- \"Fully secure\"",
+  "note": "MSP playbook keeps the 'fully secure' 'do not say' line"
+ },
+ {
+  "id": "CR-M1-06",
+  "wp": "M1",
+  "glob": "playbooks/industries/msp-it-services.md",
+  "mode": "present",
+  "flags": "m",
+  "pattern": "^- Client names, logos, systems or incidents without written consent",
+  "note": "MSP playbook keeps the client consent 'do not say' line"
+ },
+ {
+  "id": "CR-M4-01",
+  "wp": "M4",
+  "glob": "playbooks/industries/ndis-providers.md",
+  "mode": "present",
+  "pattern": "(?s)(?=.*Never \"NDIS approved\")(?=.*Never \"NDIS endorsed\")(?=.*Never \"covered by the NDIS\")(?=.*Never \"use up your funding\")(?=.*Never \"all inclusive\" holidays)",
+  "note": "NDIS do-not-say lines"
+ },
+ {
+  "id": "CR-M4-02",
+  "wp": "M4",
+  "glob": "playbooks/industries/ndis-providers.md",
+  "mode": "only_with",
+  "flags": "i",
+  "pattern": "NDIS approved|NDIS endorsed|NDIS funded|covered by the NDIS|use up your funding|all.inclusive",
+  "with": "Never .*Instead:",
+  "note": "risky NDIS wording only appears as a do-not-say with a safe alternative"
+ },
+ {
+  "id": "CR-M4-03",
+  "wp": "M4",
+  "glob": "playbooks/industries/ndis-providers.md",
+  "mode": "present",
+  "pattern": "depends on the person's plan and circumstances",
+  "note": "funding is never promised"
+ },
+ {
+  "id": "CR-M4-04",
+  "wp": "M4",
+  "glob": "references/23-au-compliance.md",
+  "mode": "present",
+  "flags": "i",
+  "pattern": "does not approve or endorse particular goods or services",
+  "note": "ACCC position on NDIS approval"
+ },
+ {
+  "id": "CR-M4-05",
+  "wp": "M4",
+  "glob": [
+   "playbooks/industries/ndis-providers.md",
+   "references/23-au-compliance.md"
+  ],
+  "mode": "absent",
+  "flags": "i",
+  "pattern": "ausnew|weflex|bedshed|thermomix",
+  "note": "no company names in client-facing wording"
+ },
+ {
+  "id": "CR-M5-01",
+  "wp": "M5",
+  "glob": "playbooks/platforms/wordpress.md",
+  "mode": "present",
+  "pattern": "post_modified",
+  "note": "WordPress date source must stay documented"
+ },
+ {
+  "id": "CR-M5-02",
+  "wp": "M5",
+  "glob": "playbooks/platforms/nextjs-javascript.md",
+  "mode": "present",
+  "pattern": "lastModified: new Date\\(\\).*not when the page changed",
+  "note": "Next.js build or generation time is not a last modified date"
+ },
+ {
+  "id": "CR-M5-03",
+  "wp": "M5",
+  "glob": "playbooks/platforms/webflow.md",
+  "mode": "only_with",
+  "pattern": "publish(ing)? with no content change moves",
+  "with": "unverified",
+  "note": "Webflow republish behaviour is not in vendor docs"
+ },
+ {
+  "id": "CR-R5-01",
+  "wp": "R5",
+  "glob": "templates/ai-prompt-panel.md",
+  "mode": "present",
+  "flags": "i",
+  "pattern": "Not part of the 20-prompt baseline",
+  "note": "multi-part prompts are optional and kept out of the baseline"
+ },
+ {
+  "id": "CR-R5-02",
+  "wp": "R5",
+  "glob": "scripts/ai_prompt_runner.py",
+  "mode": "present",
+  "flags": "",
+  "pattern": "add --force to compare anyway",
+  "note": "diff refuses different regions or models without --force"
  }
 ]
