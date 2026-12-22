@@ -1,0 +1,5 @@
+{"dimensions": ["query", "page"], "rows": [
+ {"keys": ["emergency plumber open now near me", "https://example.com.au/"], "clicks": 1, "impressions": 30, "ctr": 0.033, "position": 2},
+ {"keys": ["emergency plumber open now near me", "https://example.com.au/emergency/"], "clicks": 2, "impressions": 10, "ctr": 0.2, "position": 10},
+ {"keys": ["blocked drain", "https://example.com.au/drains/"], "clicks": 0, "impressions": 60, "ctr": 0, "position": 6}
+]}

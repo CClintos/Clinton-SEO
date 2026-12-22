@@ -301,6 +301,7 @@ Authoritative sources behind the rule corrections in references/20. Re-check a p
 | UptimeRobot free plan | https://uptimerobot.com/pricing/ | 50 monitors, 5 minutes, commercial use; SSL monitoring on free plan is inconsistent on the page (E5) | Confirmed (SSL unverified) | 2026-12-22 content |
 | Uptime Kuma monitors and expiry alerts | https://github.com/louislam/uptime-kuma | MIT; keyword and DNS monitors with conditions; certificate and domain expiry day lists (E5) | Confirmed (source read) | 2026-12-22 content |
 | Internet.nl test coverage | https://internet.nl/faqs/report/ | HTTPS, security headers, DNSSEC, SPF, DKIM, DMARC (E5) | Confirmed | 2026-12-22 content |
+| Anonymised (rare) queries are left out of Search Console tables; chart totals include them unless a query filter is applied | https://developers.google.com/search/blog/2022/10/performance-data-deep-dive | references/19; long-query totals from gsc_opportunities.py are understated | Confirmed | 2026-12-22 content |
 
 ## Related projects and what was actually used
 See THIRD_PARTY_NOTICES.md for licences and credit. Read in full for v2.1: coreyhaines31/marketingskills (CRO, form, conversion tracking snippets), EshaRana17/claude-seo-skill (keywords, brief), SiteOne Crawler and Lighthouse CI (README and configuration docs). AgriciDaniel/claude-seo was only seen in a summary; nothing taken. Keep one set of instructions in this skill to avoid contradictory guidance from overlapping skills.

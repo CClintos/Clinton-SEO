@@ -1603,5 +1603,23 @@
   "flags": "i",
   "pattern": "off by default",
   "note": "the schema hook is opt-in only"
+ },
+ {
+  "id": "CR-J4-01",
+  "wp": "J4",
+  "glob": "templates/page-brief.md",
+  "mode": "present",
+  "flags": "i",
+  "pattern": "Which parts of the question does this page answer\\? Which are missing\\?",
+  "note": "J4 multi-part check"
+ },
+ {
+  "id": "CR-J4-02",
+  "wp": "J4",
+  "glob": "references/19-original-content-and-expertise.md",
+  "mode": "present",
+  "flags": "i",
+  "pattern": "Do not make a page per query",
+  "note": "J4 no page per query"
  }
 ]

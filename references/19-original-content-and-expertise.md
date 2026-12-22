@@ -19,6 +19,13 @@ Generic articles written from other articles add nothing. Extract real knowledge
 - Expert byline and review date where it adds trust (health, legal, money, safety, technical pages). Not mandatory on every page. On YMYL pages, the brief names the author and the qualified reviewer as separate fields, or asks who each one is; do not merge them into "write or review".
 - One clear next step for the reader.
 
+## Long and multi-part questions
+Google said its December 2026 core update focused on relevance, including longer and complex questions (data/google-updates.json). A question such as "how much to replace a leaking hot water system on a weekend" has several parts: the work, the price, the fault and the timing. One good page can answer all of them.
+- Find them: `gsc_opportunities.py EXPORT --mode query-length --parts` (add `--compare PREVIOUS` for change by length, and `--services` or `--places` to name your own words).
+- The split is a word-list guess. A person reads the page and marks which parts it answers and which are missing (templates/page-brief.md). No script scores the page.
+- Search Console leaves rare queries out of its tables, so long-query totals are understated (https://developers.google.com/search/blog/2022/10/performance-data-deep-dive).
+- Improve the page that fits. Do not make a page per query: that breaks Google's scaled content abuse policy (references/20).
+
 ## Quality tests before publishing
 1. Would a customer who read this contact the business or trust it more?
 2. Could a competitor write the same page from the web alone? If yes, add owned knowledge or do not publish.
