@@ -35,7 +35,7 @@ Full index of references with "load when" notes: references/README.md.
 | links | 25 | links_merge, link_verify, mentions_check, disavow_build | prospects vetted, nothing bought | link prospect list |
 | migration or hacked | 26, 27 | wayback_urls, redirect_map, redirect_check | redirects tested, site verified clean | runbook, change log |
 | surfaces | 34, 28, 29 | hreflang_check, feed_check | only surfaces that apply to the business | actions list |
-| tools | 02, 31 | | stack set up within free limits | access register |
+| tools | 02, 31 | doctor | stack set up within free limits | access register |
 
 **Existing page stuck or not ranking** (including "rewrite it"): if it has no position or may not be indexed, check crawlable, indexable and canonical first (references/11). Then check page type and intent before writing copy (templates/sxo-check.md). Compare our page with the types now ranking for the target search. If you cannot see those results, ask for them (top 10 results or a screenshot, Search Console queries for the page, and the current page text), say why, and stop there: no draft copy yet. If the types do not match, plan the right page or a merge instead of a rewrite. Draft untested copy only if the owner, having heard this, replies that they still want it.
 

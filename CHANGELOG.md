@@ -5,6 +5,7 @@
 Repo health and automation.
 
 - R1: added SECURITY.md (private vulnerability reporting, no client data in reports), CONTRIBUTING.md (test commands, licence gate, credit and evidence rules) and pyproject.toml (metadata, Python 3.10 minimum), with tests in tests/cases_r1.py. No licence chosen yet, so no LICENSE file.
+["- R3: added `scripts/doctor.py`, a read-only setup check (Python, console encoding, time zone data, optional tools, write access, API keys and settings as set or not set, never values; no network calls).", "- R3: README now has a CI badge, quick starts for an MSP, a business owner and a contributor, and a free versus paid table; the v2.2 rename note moved to the bottom."]
 <!--3.4.0-->
 ## v3.3.0 (unreleased)
 
