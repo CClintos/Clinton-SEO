@@ -180,6 +180,8 @@ def j3_f6_authors():
     d = tempdir()
     art = {"@type": "Article", "headline": "x"}
     j3_audit(j3_page(d, j3_html(ld=art)), rc=1, expect=["[F6]", "no named author"])
+    j3_audit(j3_page(d, j3_html(ld=dict(art, author={"@id": "#nobody"}))), rc=1, expect=["no named author"])
+    j3_audit(j3_page(d, j3_html(ld=dict(art, author={"@id": "https://example.com.au/#business"}))), expect=["0 finding(s)"])
     graph = {"@graph": [dict(art, author={"@id": "#j"}), {"@type": "Person", "@id": "#j", "name": "Jordan Sample"}]}
     for html in (j3_html(ld=dict(art, author={"@type": "Person", "name": "Jordan Sample"})), j3_html(ld=graph),
                  j3_html("<p>By Jordan Sample</p>", ld=art), j3_html(ld=art, head='<meta name="author" content="Jordan Sample">'),

@@ -297,7 +297,8 @@ def has_author(doc):
         if isinstance(v, list):
             return any(named(x) for x in v)
         if isinstance(v, dict):
-            return bool(v.get("name")) or v.get("@id") in by_id
+            # a full-address @id usually points at a business or person defined on another page: not proof of a missing author
+            return bool(v.get("name")) or v.get("@id") in by_id or bool(re.match(r"https?://", str(v.get("@id") or "")))
         return bool(str(v or "").strip())
     if doc.marked_author or doc.page.meta.get("author", "").strip() or any(named(n.get("author")) for n in doc.nodes):
         return True
