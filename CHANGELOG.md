@@ -9,6 +9,7 @@ Ready for the January 2027 core update. Built from ROADMAP-NEXT.md.
 ["- J3: new scripts/freshness_audit.py finds dates that mislead readers and important pages that have gone stale (F1 to F7); read-only, works offline on local files, outbound link checks only with --check-links.","- J3: seo_diff.py snapshots now keep page dates and a hashed main-text fingerprint (no page text) so date-only changes can be detected; older snapshots still load and report not enough history for F1."]
 - J4: `gsc_opportunities.py --mode query-length` groups queries by word count, with `--compare` for change by group and `--parts` for a word-list guess at the parts of long questions (printed as questions to check, never scored). Page brief and references/19 cover multi-part questions.
 - J5: serp_fetch.py warns before runs deeper than position 30, refuses a depth below 1, records depth_checked and prints "not checked beyond position N" for short result sets; references 08, 12 and 20 cover the reported signed-out three-page limit, the 5 December branded filter change and rater guidelines 9.4 and 12.7.6.
+- J6: Five v3.2 eval scenarios added (EV-29 page dates to 2027, EV-30 drop between 2 and 18 December, EV-31 rank tracker loses keywords past position 30, EV-32 llms.txt sold as an AI ranking fix, EV-33 twelve-word multi-part query). RELEASE.md now runs only affected scenarios for minor releases, and the full set at v3.4.0 and later major releases, after the owner agrees the call count.
 <!--3.2.0-->
 ## v3.1.0 (2026-12-22)
 

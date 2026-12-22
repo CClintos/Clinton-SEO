@@ -15,7 +15,7 @@ python evals/run_evals.py --dry-run
 python evals/run_evals.py --model MODEL_ID
 python evals/run_evals.py --only EV-01 --runs 1
 ```
-Use `python3` on macOS and Linux. A full run is 28 scenarios x 3 runs x 2 calls = 168 calls; `--dry-run` calls nothing. Commit the skill first so the scorecard records a clean commit.
+Use `python3` on macOS and Linux. A full run is 35 scenarios x 3 runs x 2 calls = 210 calls; each scenario you pick costs 6 calls. `--dry-run` calls nothing. Commit the skill first so the scorecard records a clean commit.
 
 ## How a run works
 Each prompt is sent as `/clinton-seo <prompt>`, so the skill is always loaded. The evals test behaviour with the skill, not whether the description triggers it.
@@ -34,4 +34,4 @@ A personal install in `~/.claude/skills/clinton-seo` takes priority over the fol
 
 The threshold is judged on one invocation. If a call fails (for example a usage limit), the runner stops with exit 2; rows already written stay in the scorecard, and the release run is repeated in full.
 
-No baseline has been recorded yet.
+Last full run: 98.1% of criteria, all critical scenarios passed (28 scenarios, skill commit 96e42e0 with uncommitted changes, 22 Dec 2026). It was before v3.1.0, so it is not a score for the current skill. `scorecard.csv` also holds the two earlier runs from that day (85.1% and 96.2%), so do not total the whole file. Scenarios EV-29 to EV-33 have not been run yet.

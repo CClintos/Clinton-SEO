@@ -1386,8 +1386,9 @@ def gate_evals(*extra, rc, expect=(), env=None, card=None):
 
 @test
 def gate_evals_scenarios_parse():
-    out, _ = gate_evals("--dry-run", rc=0, expect=["28 scenario(s)"])
-    assert len(list((ROOT / "evals" / "scenarios").glob("EV-*.md"))) == 28, out
+    out, _ = gate_evals("--dry-run", rc=0, expect=["scenario(s)"])
+    n = len(list((ROOT / "evals" / "scenarios").glob("EV-*.md")))
+    assert n >= 33 and f"{n} scenario(s)" in out, out
 
 
 @test
