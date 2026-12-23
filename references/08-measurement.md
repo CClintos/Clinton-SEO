@@ -24,7 +24,7 @@ Compare year on year for seasonal businesses. Pick the next action from the bigg
 ## Reports
 Lead with the result. Table of before and now. Say what is measured, what is inferred, what is unknown. Name next three actions. Template: templates/weekly-routine.md.
 
-GA4 check: templates/ga4-audit-checklist.md. Dashboard: templates/looker-studio-spec.md. Archive Search Console monthly (scripts/gsc_snapshot.py) so year-on-year reports survive the history limit.
+GA4 check: templates/ga4-audit-checklist.md. Google AI clicks by page also show in GA4 once Search Console is linked and its report collection is published (references/12). Dashboard: templates/looker-studio-spec.md. Archive Search Console monthly (scripts/gsc_snapshot.py) so year-on-year reports survive the history limit.
 
 Branded and non-brand figures: from 5 December 2026 Search Console classifies branded queries more precisely, so clicks and impressions under the branded filter may fall. Google says Search itself did not change (https://support.google.com/webmasters/answer/6211453). Note the date on any brand against non-brand comparison that crosses it.
 

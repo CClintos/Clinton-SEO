@@ -15,6 +15,15 @@ The skill works with no connections (free standalone mode): CSV exports, the cra
 | Maps grid | Manual sample of 5 to 9 points | seo-maps style tool if approved |
 | CRM or leads | templates/lead-register.csv | CRM export into scripts/lead_report.py |
 
+## Google's own Search Console MCP (optional, unannounced)
+Google runs an MCP server at `https://searchconsole.googleapis.com/mcp`. On 2026-12-23 it listed two read-only tools: `sites_list` and `query` (Search Analytics, up to 25,000 rows, with branded and `GENERATIVE_AI` scope options). Google has not announced or documented it (trade press, 22 Dec 2026), so it can change or vanish: keep the CSV or API route working and do not build a client promise on it. It has no URL inspection or sitemap tools. We listed its tools; a signed-in query has not been tested here.
+
+Setup, with the owner's authorisation: in your own Google Cloud project enable the Search Console API, set up the OAuth consent screen, and create a "Desktop app" OAuth client. Then, replacing the id (it asks for the secret; never put it in this repository):
+
+`claude mcp add --transport http --client-id YOUR_CLIENT_ID --client-secret gsc-google https://searchconsole.googleapis.com/mcp`
+
+Sign in with an account that has only the access it needs. It sees every property that account can open, so check `siteUrl` before each query. To remove it: `claude mcp remove gsc-google`.
+
 Never store API keys, tokens or client data in this repository. Use environment variables (for example PSI_API_KEY) or the local MCP configuration.
 
 Free limits, sign-up needs and links for every tool, plus a quota cheat-sheet: references/02-free-tool-stack.md.

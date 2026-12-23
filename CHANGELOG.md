@@ -1,5 +1,19 @@
 # Changelog
 
+## v3.5.0 (unreleased)
+
+Changes in search between October and December 2026, each checked on 2026-12-23. No evals were run for this release.
+
+- N1: corrected Google-Extended. It is not training only: Google says it also covers looking a site up for answers in products such as the Gemini app. `ai_crawler_check.py` now warns when it is blocked, and also fetches pages as Google-Agent (a problem there is a warning, never a fail).
+- N2: `conversion_check.py` prints "agent:" lines for form fields with no label, placeholder-only fields and clickable div or span elements, because AI agents and screen readers both rely on them. references/15 has a short agent enquiry check.
+- N3: claiming a business in ChatGPT (Business Hub), with limits and what not to promise. An Australian local claim is untested.
+- N4: Business Profile facts: promotional text banned in the listing, Message button, unexpected booking buttons, the "No reviews" display bug, sign-in to read all reviews, the single appeal form.
+- N5: Australia's unfair trading practices law from 1 July 2027 (references/23), replacing a one-line unverified note.
+- N6: do not write "best X" lists that rank the client first.
+- N7: GA4's Generative AI report, and Google's unannounced Search Console MCP as an optional connection.
+- Fixed: `conversion_check.py` did not recognise a `botcheck` honeypot and reported no spam control.
+- Tests: `--shard K/N` runs the main suite in parts at once.
+
 ## v3.4.0 (unreleased)
 
 Repo health and automation.

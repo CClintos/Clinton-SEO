@@ -1,10 +1,14 @@
 #!/usr/bin/env python3
-"""Check conversion pathways on pages: tap-to-call, forms, privacy and consent, price wording.
+"""Check conversion pathways on pages: tap-to-call, forms, privacy and consent, price wording, and whether an AI agent can use the form.
 Usage: conversion_check.py [--rendered] [--browser PATH] URL_OR_FILE...
 
 Static check only. It cannot prove a form delivers email, or see server-side spam checks. Always do a real
 test submission (owner approved) and confirm receipt. Privacy, spam and price lines are prompts to review
 (references/23), not legal findings.
+
+Lines starting "agent:" cover AI agents that fill in forms for people (references/15): fields with no name a machine can
+read, and buttons built from div or span. The same faults block screen readers. A clean result does not prove an agent can
+enquire: overlays, moving layouts and captchas need a real trial.
 
 --rendered loads each page in headless Chrome, Edge or Chromium first, so forms added by JavaScript (some
 form plugins and embed scripts) are seen. It cannot see inside a cross-origin iframe (hosted HubSpot,
@@ -17,7 +21,7 @@ CTA = re.compile(r"\b(call|book|get a quote|request|enquire|enquiry|contact|free
 NEXT = re.compile(r"(what happens next|we.ll (call|reply|respond|get back)|within \d+|same day|next business day)", re.I)
 NOTICE = re.compile(r"collection notice|personal (information|details|data)|\bwe(\s+will|.ll)?\s+(only\s+)?(collect|use)\b[^.]{0,40}\b(your|details|information)\b|\byour (details|information|data)\b[^.]{0,40}\b(used|collected|shared|stored)\b", re.I)
 MARKETING = re.compile(r"newsletter|marketing|special offers|\boffers\b|promotion|subscribe|\bupdates\b|mailing list", re.I)
-SPAM = re.compile(r"g-recaptcha|recaptcha/(api|enterprise)\.js|cf-turnstile|challenges\.cloudflare\.com/turnstile|h-captcha|hcaptcha|honey.?pot|gform_validation_container|_gotcha|name=[\"'](?:bot-field|hp_[\w-]*|[\w-]*_hp)[\"']", re.I)
+SPAM = re.compile(r"g-recaptcha|recaptcha/(api|enterprise)\.js|cf-turnstile|challenges\.cloudflare\.com/turnstile|h-captcha|hcaptcha|honey.?pot|gform_validation_container|_gotcha|name=[\"'](?:bot-field|botcheck|hp_[\w-]*|[\w-]*_hp)[\"']", re.I)
 HEARD = re.compile(r"how did you (hear|find)|heard?[-_ ]?about|referral[-_ ]?source", re.I)
 EMBED = re.compile(r"<iframe[^>]+(hubspot|hsforms|typeform|jotform|docs\.google\.com/forms)|hbspt\.forms|js\.hsforms\.net|elementor-popup|popup%3Aopen|gform_ajax_frame|data-tf-widget", re.I)
 FEE = re.compile(r"(\+|\bplus\b|\bexcl?\.?|\bexcluding\b)\s*gst\b|\b(call[- ]?out|booking|service|admin|delivery|card|processing)\s+fees?\b|\bsurcharge", re.I)
@@ -69,6 +73,46 @@ def form_checks(body):
     return out
 
 
+def attr(tag, name):
+    m = re.search(r"(?is)\s%s\s*=\s*(?:\"([^\"]*)\"|'([^']*)'|([^\s>]+))" % re.escape(name), tag)
+    return html.unescape(next((g for g in m.groups() if g is not None), "")).strip() if m else ""
+
+
+def agent_checks(body):
+    """Issues that stop a browser agent (or a screen reader) understanding or sending a contact form."""
+    out = []
+    clean = re.sub(r"(?is)<!--.*?-->|<(script|style|template)\b.*?</\1>", " ", body)
+    ids = {attr(m.group(0), "id") for m in re.finditer(r"(?s)<[a-zA-Z][^>]*\sid\s*=[^>]*>", clean)}
+    label_for = {attr(m.group(1), "for") for m in re.finditer(r"(?is)(<label\b[^>]*>)(.*?)</label>", clean) if visible(m.group(2))}
+    for i, m in enumerate(re.finditer(r"(?is)<form\b[^>]*>.*?(</form>|$)", clean), 1):
+        f = m.group(0)
+        if not re.search(r"(?i)<textarea|type=[\"']?(email|tel)|name=[\"']?[\w\[\]-]*(email|phone|name)", f):
+            continue
+        wrapped = [(w.start(), w.end()) for w in re.finditer(r"(?is)<label\b[^>]*>.*?</label>", f)
+                   if visible(re.sub(r"(?is)<select\b.*?</select>", " ", w.group(0)))]
+        unnamed, hint_only = [], []
+        for c in re.finditer(r"(?is)<(input|select|textarea)\b[^>]*>", f):
+            tag = c.group(0)
+            if attr(tag, "type").lower() in ("hidden", "submit", "button", "image", "reset"):
+                continue
+            if attr(tag, "tabindex") == "-1" or attr(tag, "aria-hidden").lower() == "true" or SPAM.search(tag):
+                continue  # honeypot: meant to be skipped
+            named = (attr(tag, "aria-label") or attr(tag, "title") or attr(tag, "id") in label_for - {""}
+                     or any(r in ids for r in attr(tag, "aria-labelledby").split())
+                     or any(a < c.start() < b for a, b in wrapped))
+            if named:
+                continue
+            (hint_only if attr(tag, "placeholder") else unnamed).append(attr(tag, "name") or attr(tag, "id") or c.group(1).lower())
+        if unnamed:
+            out.append(f"agent: form {i}: no label on {', '.join(unnamed)} (add <label for> or aria-label)")
+        if hint_only:
+            out.append(f"agent: form {i}: only placeholder text names {', '.join(hint_only)} (add a real label)")
+    fake = [t for t in re.findall(r"(?is)<(?:div|span)\b[^>]*\sonclick\s*=[^>]*>", clean) if attr(t, "role").lower() not in ("button", "link")]
+    if fake:
+        out.append(f"agent: {len(fake)} clickable div or span with no role (use <button> or <a>)")
+    return out
+
+
 def price_hint(body):
     text = visible(body)
     if re.search(r"\$\s?\d", text) and FEE.search(text) and not TOTAL.search(text):
@@ -115,6 +159,7 @@ def check(t, rendered=False, browser=None):
         if f["fields"] > 6: issues.append(f"form {i}: {f['fields']} fields (long forms lower mobile conversion; ask only what is needed to respond)")
         if not f["action"]: issues.append(f"form {i}: no action attribute (JS handler? verify delivery)")
     issues += form_checks(body)
+    issues += agent_checks(body)
     if price_hint(body): issues.append(price_hint(body))
     if not CTA.search(txt[:1500]): issues.append("no call-to-action wording near the top of the page")
     if not NEXT.search(txt): issues.append("does not say what happens after an enquiry")

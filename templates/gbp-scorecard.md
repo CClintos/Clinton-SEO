@@ -23,7 +23,7 @@ Industry multipliers: not used. The upstream checklist adds multipliers per indu
 ## Important fields (9 to 16)
 | # | Field | 2 points when |
 |---|---|---|
-| 9 | Business description | Honest, specific, mentions the main service and area. Google's limit is 750 characters. The upstream 250-character minimum is a heuristic, not a Google rule |
+| 9 | Business description | Honest, specific, mentions the main service and area. Google's limit is 750 characters. The upstream 250-character minimum is a heuristic, not a Google rule. No offers with an end date, prices or "call now" lines (references/17) |
 | 10 | Services list | All core services listed with short descriptions |
 | 11 | Products | Key products or packages listed with prices only if the owner confirms them (never invent prices); NA if not relevant |
 | 12 | Photos | 10 or more real photos across types (work, team, premises, vehicles); never stock |
@@ -37,7 +37,7 @@ Industry multipliers: not used. The upstream checklist adds multipliers per indu
 |---|---|---|
 | 17 | Posts | Active posting, owner approved (a rhythm the owner can keep) |
 | 18 | Post recency | A post within the last 7 days (upstream heuristic) |
-| 19 | Booking link | An appointment or quote link configured, if the business takes bookings |
+| 19 | Booking link | An appointment or quote link configured, if the business takes bookings. Press every booking button on a phone; hide any provider the owner does not use |
 | 20 | Social profiles | Linked, and the same name and details as everywhere else |
 | 21 | Logo | A clear square logo |
 | 22 | Cover photo | On-brand and sharp |

@@ -15,7 +15,7 @@ Cloudflare Turnstile free plan: 20 widgets, 10 hostnames each (Cloudflare docs, 
 ```php
 <?php
 $secret = getenv('TURNSTILE_SECRET');            // never in the page or the repo
-if (!empty($_POST['website2']) || time() - (int)($_POST['t'] ?? 0) < 3) { http_response_code(200); exit('Thanks'); } // silent drop
+if (!empty($_POST['website2']) || time() - (int)($_POST['t'] ?? 0) < 3) { http_response_code(200); exit('Thanks'); } // silent drop: log the time and reason, no personal details, and check it monthly for real enquiries
 $ch = curl_init('https://challenges.cloudflare.com/turnstile/v0/siteverify');
 curl_setopt_array($ch, [CURLOPT_POST => true, CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 10,
   CURLOPT_POSTFIELDS => http_build_query(['secret' => $secret, 'response' => $_POST['cf-turnstile-response'] ?? '', 'remoteip' => $_SERVER['REMOTE_ADDR']])]);

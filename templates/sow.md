@@ -43,7 +43,7 @@ Working files are kept for the engagement plus {retention_days} days, then expor
 Each party's liability and indemnity is proportionate to its own fault. Liability terms: {liability_terms}.
 
 ## Unfair contract terms
-Since 9 November 2023 the Australian unfair contract terms rules cover many standard form small business contracts (fewer than 100 employees or turnover under $10 million), with penalties. Check before signing: no one-sided variation, mutual termination rights, proportionate liability, no silent renewal.
+Since 9 November 2023 the Australian unfair contract terms rules cover many standard form small business contracts (fewer than 100 employees or turnover under $10 million), with penalties. Check before signing: no one-sided variation, mutual termination rights, proportionate liability, no silent renewal. From 1 July 2027 new subscription contract rules also cover small business customers on standard form contracts: ask the lawyer whether this agreement is caught (references/23).
 
 ## Signatures
 {msp_name}: ____________________  Date: ________

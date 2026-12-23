@@ -18,6 +18,15 @@ Extra traffic is wasted on a site that does not convert. Do this review before o
 
 Run `scripts/conversion_check.py` for the static items (tel links, forms, viewport, CTA wording). It cannot test delivery.
 
+## Can an AI agent send the enquiry? (checked 2026-12-23)
+Some customers now ask an assistant to contact a business for them. Google's Gemini agent, which browses websites, was reported rolling out free in Australia from 16 December 2026 (trade press). How many enquiries come this way is unknown: treat this as a quick check that also helps screen reader users, not a project. Evidence informed; source for the fixes: https://web.dev/articles/ai-agent-site-ux.
+1. Run `python scripts/conversion_check.py --rendered URL` and fix the lines starting "agent:": fields with no label, placeholder-only fields, clickable div or span.
+2. By hand on a phone: nothing covers the form or button (chat bubble, cookie bar, sticky banner), and the layout does not jump while loading.
+3. Put the phone number, service area, hours and what you need for a quote in page text, not only in images or a popup.
+4. Run `scripts/ai_crawler_check.py`: a WARN on Google-Agent means a firewall may turn the agent away.
+5. Keep spam control. A captcha can stop an agent, and that is an acceptable trade when spam is a problem; always offer a phone number as well. A honeypot or "sent too fast" rule that silently drops messages should log what it dropped, so real enquiries can be found.
+Do not add WebMCP or other agent code for a small business site: it is still a proposal that Google says may change.
+
 ## Best primary action by business type
 | Business | Primary conversion |
 |---|---|
@@ -35,7 +44,7 @@ One primary action per page, one secondary. Match it to the page intent: a price
 For each issue deliver the actual proposed headline, button text, form field list, trust block or layout change, with a before and after. Put the top three on a one page for the owner. Test one change at a time where traffic allows; with small traffic, judge by qualified enquiries over a longer window, not days. Template: templates/cro-review.md.
 
 ## Rules
-- No fake urgency, fake scarcity, fake counts or invented testimonials.
+- No fake urgency, fake scarcity, fake counts or invented testimonials. No pre-selected extras and no hidden cancel path. In Australia these become an unfair trading practices risk from 1 July 2027 (references/23).
 - Do not change a live form without a backup and a delivery test afterwards.
 
 ## Form rules (adapted from Marketing Skills by Corey Haines, MIT; see THIRD_PARTY_NOTICES.md)

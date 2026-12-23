@@ -670,7 +670,7 @@
    "robots": "honours",
    "source": "https://developers.google.com/search/docs/crawling-indexing/overview-google-crawlers",
    "ip_list": "",
-   "note": "A control token, not a separate crawler. It does not affect Search, AI Overviews or AI Mode (references/20).",
+   "note": "A control token, not a separate crawler. It does not affect Search, AI Overviews or AI Mode (references/20). It limits both training and grounding (looking the site up for answers) in other Google AI products such as the Gemini app (Google gen-ai-controls page, checked 2026-12-23).",
    "key": true
   },
   "Google-Firebase": {
