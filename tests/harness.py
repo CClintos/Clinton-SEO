@@ -7,6 +7,7 @@
   the test is expected to fail until that WP fixes it. If it starts passing, the run FAILS
   with "XPASS" so the owner removes the marker in the same commit.
 - main(): runs the registered tests and exits non-zero on any failure or XPASS.
+  --shard K/N runs every Nth test starting at the Kth, so N processes at once cover all of them exactly once.
 
 Fixture routing file: <fixture>/_routes.json, for example
   {"/old": {"status": 301, "location": "/new"},
@@ -186,9 +187,19 @@ def test(fn=None, *, xfail=None, why=""):
 
 
 def main():
-    only = [a for a in sys.argv[1:] if not a.startswith("-")]
+    argv, shard = sys.argv[1:], (1, 1)
+    if "--shard" in argv:
+        i = argv.index("--shard")
+        try:
+            shard = tuple(int(x) for x in argv[i + 1].split("/"))
+            assert len(shard) == 2 and 1 <= shard[0] <= shard[1]
+        except (IndexError, ValueError, AssertionError):
+            print("--shard needs K/N with 1 <= K <= N, for example 2/6", file=sys.stderr)
+            sys.exit(2)
+        del argv[i:i + 2]
+    only = [a for a in argv if not a.startswith("-")]
     counts = dict(passed=0, failed=0, skipped=0, xfail=0, xpass=0)
-    for f, xf, why in _TESTS:
+    for f, xf, why in _TESTS[shard[0] - 1::shard[1]]:
         name = f.__name__
         if only and not any(o in name for o in only):
             continue

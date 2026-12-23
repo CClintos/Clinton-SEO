@@ -14,7 +14,7 @@ Standard library only. Python 3.10 must work; CI runs 3.10 and 3.14 on Windows a
     python -I tests/test_content_rules.py
     python -I tests/test_repo_lint.py
 
-On macOS and Linux, use `python3` instead of `python`. Run each command on its own. The tests are offline and use `tests/fixtures`.
+On macOS and Linux, use `python3` instead of `python`. Run each command on its own. To save time, run the first one in parts at once: `--shard 1/6` to `--shard 6/6` in six processes; together they run every test once. The tests are offline and use `tests/fixtures`.
 
 ## Rules for changes
 
