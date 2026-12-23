@@ -13,6 +13,7 @@ Changes in search between October and December 2026, each checked on 2026-12-23.
 - N7: GA4's Generative AI report, and Google's unannounced Search Console MCP as an optional connection.
 - Fixed: `conversion_check.py` did not recognise a `botcheck` honeypot and reported no spam control.
 - Tests: `--shard K/N` runs the main suite in parts at once.
+- README rewritten to say what the skill does and does not do. The price table is gone; prices stay in references/31. The client folder layout moved to references/21.
 
 ## v3.4.0 (unreleased)
 
