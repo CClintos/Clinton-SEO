@@ -9,9 +9,11 @@ What it does:
     rule wins, a tie goes to allow, a 4xx robots.txt means no restrictions, a 5xx or unreachable robots.txt may be treated as block-all.
  2. Reports by purpose: search (appear in answers), user-fetch (a person asked about your page), training (model training).
     FAIL if a search bot (OAI-SearchBot, Claude-SearchBot, PerplexityBot, Bingbot, Googlebot) is blocked from the key URLs.
-    Blocking a training bot is a business choice, not a lead problem. Google-Extended does not affect Google Search or AI Overviews.
- 3. Fetches up to --max-urls key URLs (the home page plus the sitemap or your list) as a normal browser, then with each search bot's user agent,
-    and compares status, final URL, size and text. It flags firewall challenge pages, redirects, a different status, more than 30% less text,
+    Blocking a training bot is a business choice, not a lead problem. Google-Extended is the exception:
+    it does not affect Google Search or AI Overviews, but it also controls whether Google looks the site up for answers in products such as
+    the Gemini app, so blocking it is a WARN.
+ 3. Fetches up to --max-urls key URLs (the home page plus the sitemap or your list) as a normal browser, then with each search bot's user agent
+    and Google-Agent (agents that browse for a person; a problem there is a WARN), and compares status, final URL, size and text. It flags firewall challenge pages, redirects, a different status, more than 30% less text,
     and a different noindex or title.
  4. Notes a Cloudflare managed robots.txt block and Content-Signal lines, and nosnippet or max-snippet:0.
 Limit: this changes only the User-Agent header from your own IP. A firewall that verifies real bots by IP address (published IP lists)
@@ -33,6 +35,8 @@ UA_STRINGS = {  # the product token inside a realistic user agent; the vendors p
     "PerplexityBot": "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; PerplexityBot/1.0; +https://perplexity.ai/perplexitybot)",
     "Bingbot": "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; bingbot/2.0; +http://www.bing.com/bingbot.htm) Chrome/116.0.1938.76 Safari/537.36",
     "Googlebot": "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)",
+    "Google-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko; compatible; Google-Agent; "
+                    "+https://developers.google.com/crawling/docs/crawlers-fetchers/google-agent) Chrome/131.0.0.0 Safari/537.36",
 }
 CHALLENGE = [  # (marker, who)
     (r"just a moment\.\.\.", "Cloudflare challenge"), (r"attention required! \| cloudflare", "Cloudflare block page"), (r"cf-chl|cf_chl_", "Cloudflare challenge"),
@@ -155,6 +159,10 @@ def main():
                 warns += 1
                 extra = " This bot may ignore robots.txt, so the block may not work." if honours.startswith(("may-ignore", "unclear")) else " Blocking stops it fetching pages when a person asks about the site."
                 print(f"  WARN  {purpose:10} {b:18} blocked from {where} ({group}).{extra}")
+            elif b == "Google-Extended":
+                warns += 1
+                print(f"  WARN  {purpose:10} {b:18} blocked from {where} ({group}). Search and AI Overviews are not affected, but this also stops Google "
+                      "using the site for answers in products such as the Gemini app, not only training. Confirm the owner wants both.")
             else:
                 print(f"  note  {purpose:10} {b:18} blocked from {where}: a training opt-out is a business choice, not a lead problem")
     low = robots_text.lower()
@@ -163,14 +171,14 @@ def main():
         print("\nCloudflare managed robots.txt / Content-Signal found: " + (f"{'; '.join(s.strip() for s in sig)}. " if sig else "") +
               "Check the AI bots above: a managed block can disallow AI crawlers you want (it is a Cloudflare setting, not a file you edit by hand).")
     if not a.no_fetch:
-        print(f"\nLive fetch of {len(urls)} URL(s) as a browser and as each search bot (user agent only, from this computer's IP):")
+        print(f"\nLive fetch of {len(urls)} URL(s) as a browser, each search bot and Google-Agent (user agent only, from this computer's IP):")
         for u in urls:
             bs, bf, bh, bb = get(u, BROWSER_UA); bfacts = page_facts(bb, bh)
             line = f"  {u}  browser: {bs}, {bfacts['words']} words" + (", noindex" if bfacts["noindex"] else "") + (", nosnippet or max-snippet:0" if bfacts["nosnippet"] else "")
             print(line)
             if bfacts["nosnippet"]:
                 print("      note: nosnippet or max-snippet:0 stops Google using the text in results and AI features (references/20); fine only if intended.")
-            for b in [x for x in bots if x in SEARCH_BOTS]:
+            for b in [x for x in bots if x in SEARCH_BOTS or x == "Google-Agent"]:
                 s, f, h, body = get(u, UA_STRINGS.get(b, f"Mozilla/5.0 (compatible; {b}/1.0)")); facts = page_facts(body, h)
                 issues = []
                 ch = challenge_of(s, h, body)
@@ -181,10 +189,11 @@ def main():
                 if facts["noindex"] != bfacts["noindex"]: issues.append("noindex differs from the browser view")
                 if bfacts["title"] and facts["title"] and facts["title"] != bfacts["title"] and not ch: issues.append(f"title differs ({facts['title'][:40]})")
                 if issues:
-                    fails += 1 if (ch or s in (401, 403, 429, 503) or s == 0) else 0
-                    warns += 0 if (ch or s in (401, 403, 429, 503) or s == 0) else 1
-                    tag = "FAIL" if (ch or s in (401, 403, 429, 503) or s == 0) else "WARN"
-                    print(f"      {tag}  {b}: " + "; ".join(issues))
+                    blocked = bool(ch or s in (401, 403, 429, 503) or s == 0) and b in SEARCH_BOTS
+                    fails += blocked
+                    warns += not blocked
+                    tag = "FAIL" if blocked else "WARN"
+                    print(f"      {tag}  {b}: " + "; ".join(issues) + ("" if b in SEARCH_BOTS else " (an agent browsing for a customer may not get in)"))
     print("\nSummary: %d FAIL, %d WARN." % (fails, warns))
     print("Do not fix a block by IP-blocking or allow-listing guesses: use the vendor's published IP lists (OpenAI https://openai.com/searchbot.json and "
           "https://openai.com/gptbot.json, Perplexity https://www.perplexity.ai/perplexitybot.json, Google and Bing via their crawler documentation) and the firewall's "

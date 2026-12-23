@@ -18,7 +18,7 @@
 | Industry page | sector intent | sector problems, compliance or software the business really supports, FAQs |
 | Guides (evergreen) | questions buyers ask | direct answer box, named author, published and reviewed dates, checklist, FAQ, soft call to action |
 | Dated guides | events with deadlines (end of support, law changes) | date driven; plan to update after the date |
-| Comparison or "how to choose" guide | broad buyer terms and AI answers | criteria table (no named rivals unless owner decides), questions to ask, red flags, FAQ |
+| Comparison or "how to choose" guide | broad buyer terms and AI answers | criteria table (no named rivals unless owner decides), questions to ask, red flags, FAQ. Never a ranked list with the client at the top (references/12) |
 | Free offer landing | lead magnet | specific promise, time to deliver, no strings, simple form (few fields) |
 | About, team, case studies, reviews | trust | real names (with consent), real outcomes approved by the client |
 

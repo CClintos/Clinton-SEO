@@ -17,7 +17,7 @@ Admin > Data display > Channel groups > Create new channel group (copy of the de
 4. Save. Custom channel groups also apply to past data, so you can report earlier months straight away.
 
 Rules:
-- Never add google.com or bing.com: AI Overviews and AI Mode clicks arrive as normal Google organic and cannot be split out in GA4. Use Search Console's generative AI reports for those (references/12).
+- Never add google.com or bing.com: AI Overviews and AI Mode clicks arrive as normal Google organic and cannot be split out in GA4's channel reports or tied to leads. For impressions, clicks and CTR by page use the Generative AI report in Search Console, or the same data in GA4's Search Console collection (references/12).
 - ChatGPT often appends `utm_source=chatgpt.com`, so the session source is already `chatgpt.com`; check Traffic acquisition for other spellings and add exact hostnames only.
 - Traffic from the desktop and phone apps often sends no referrer and lands in Direct. Pair this with the "How did you hear about us?" field (references/12) before claiming AI is or is not sending leads.
 - Review the list every quarter: new assistants appear and hostnames change.

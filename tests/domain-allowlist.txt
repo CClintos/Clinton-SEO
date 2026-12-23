@@ -2,6 +2,7 @@
 # The lint fails on any other domain. Add one only after checking it is not a client.
 # '*.name' allows subdomains. example.com(.au), .test, .example, .localhost and IPs need no entry.
 01.ai
+9to5google.com
 a.ai
 abc.net.au
 about.ads.microsoft.com
@@ -212,6 +213,7 @@ help.instagram.com
 help.joomla.org
 help.klaviyo.com
 help.mangools.com
+help.openai.com
 help.otterly.ai
 help.shopify.com
 help.webflow.com
@@ -350,6 +352,7 @@ search-off-the-record.libsyn.com
 search.google.com
 search.msn.com
 search.sofya.co
+searchconsole.googleapis.com
 searchenginejournal.com
 searchengineland.com
 searchenginewatch.com
@@ -491,6 +494,7 @@ www.airtasker.com
 www.aleydasolis.com
 www.allens.com.au
 www.anthropic.com
+www.aph.gov.au
 www.apple.com
 www.asic.gov.au
 www.athenahq.ai
@@ -506,6 +510,7 @@ www.capterra.com.au
 www.charteredaccountantsanz.com
 www.cite42.dev
 www.clarity.ms
+www.claytonutz.com
 www.clearscope.io
 www.connectively.us
 www.connexify.io
