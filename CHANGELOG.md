@@ -1,5 +1,14 @@
 # Changelog
 
+## v3.5.1 (unreleased)
+
+Fixes for three faults that could give a client a wrong result. No evals were run.
+
+- P1: `crawl_audit.py` treated ordinary redirects (http to https, www to non-www, adding a final slash) as loops and never read the page behind them, so an audit started from a redirecting address read one page and found nothing. Audits made that way, or that list loops, are worth running again. It also now follows redirects for robots.txt and sitemaps; before, a redirected robots.txt was ignored.
+- P2: `crawl_audit.py` exits 2 with the reason when no page could be read, instead of a report full of zeros, and warns when only some pages could be read.
+- P3: `monthly_report.py` and `lead_report.py --month` now read the dates Excel in Australia saves (3/12/2026, 3-Dec-26). Before, those leads were left out without a warning. Leads with a date that cannot be read are listed in a warning and in the report's caveats. The GA4 and Business Profile month columns read the same formats.
+- `crawl_audit.py --resume` no longer stops with an error when the saved crawl holds a redirect.
+
 ## v3.5.0 (unreleased)
 
 Changes in search between October and December 2026, each checked on 2026-12-23. No evals were run for this release.

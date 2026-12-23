@@ -1,6 +1,6 @@
 # Clinton-SEO roadmap
 
-Status on 2026-12-23: v3.2 to v3.5 are built. The evals have not been rerun and the release is not tagged.
+Status on 2026-12-23: v3.2 to v3.5.1 are built. The evals have not been rerun and the release is not tagged.
 
 Older plans: [v3 plan](docs/archive/roadmap-2026.md) (finished) and [v3.2 to v3.4 plan](docs/archive/roadmap-v3.2-to-v3.4.md), which has the full detail, sources and builder rules for the packages below.
 

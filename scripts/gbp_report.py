@@ -11,7 +11,7 @@ GBP_ACCESS_TOKEN. The token is never printed. It has not been tested against the
 "Calls" are clicks on the call button, not answered calls. Exit 0 ok, 1 API refused, 2 unusable input."""
 import os, sys, re, csv, json, argparse, datetime, urllib.request, urllib.error, urllib.parse
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from _common import read_text_any, ledger_append
+from _common import read_text_any, ledger_append, month_key
 
 METRICS = ["calls", "directions", "website_clicks", "views"]
 API = {"CALL_CLICKS": "calls", "BUSINESS_DIRECTION_REQUESTS": "directions", "WEBSITE_CLICKS": "website_clicks",
@@ -32,19 +32,6 @@ def metric_of(header):
     return None
 
 
-def month_of(value):
-    v = value.strip()
-    m = re.match(r"^(\d{4})-(\d{1,2})", v)
-    if m:
-        return f"{m.group(1)}-{int(m.group(2)):02d}"
-    for fmt in ("%d/%m/%Y", "%b %Y", "%B %Y", "%d %b %Y"):
-        try:
-            return datetime.datetime.strptime(v, fmt).strftime("%Y-%m")
-        except ValueError:
-            pass
-    return ""
-
-
 def load_csv(path, month=""):
     """Return {month: {metric: total}}."""
     rows = list(csv.DictReader(read_text_any(path).lstrip("\ufeff").splitlines()))
@@ -59,7 +46,7 @@ def load_csv(path, month=""):
         raise ValueError(f"{path}: no date column, so give --month YYYY-MM")
     out = {}
     for r in rows:
-        key = month_of(r.get(datecol) or "") if datecol else month
+        key = month_key(r.get(datecol)) if datecol else month
         values = {h: (r.get(h) or "").replace(",", "").strip() for h in cols}
         if not key or not any(v.isdigit() for v in values.values()):
             continue    # description and total rows

@@ -145,6 +145,21 @@ def pick(row, *names):
         if n.lower() in low: return low[n.lower()]
     return ""
 
+def month_key(value):
+    """"YYYY-MM" from a date or month cell, or "" when it cannot be read. Takes ISO dates, the day-first dates and "Dec-26" that
+    Excel in Australia writes when it saves a CSV, and the 202612 or 20261203 of a GA4 export. Month-first dates are not guessed."""
+    v = re.sub(r"[T ]+\d{1,2}:\d\d.*$", "", str(value or "").strip())
+    m = re.match(r"(\d{4})[-/.](\d{1,2})(?!\d)", v) or re.match(r"(20\d\d)(\d\d)(?:\d\d)?$", v)
+    if m:
+        return f"{m.group(1)}-{int(m.group(2)):02d}" if 1 <= int(m.group(2)) <= 12 else ""
+    v = re.sub(r"[-/. ]+", "/", v)
+    for fmt in ("%d/%m/%Y", "%d/%m/%y", "%b/%Y", "%B/%Y", "%b/%y", "%B/%y", "%d/%b/%Y", "%d/%B/%Y", "%d/%b/%y", "%d/%B/%y"):
+        try:
+            return datetime.datetime.strptime(v, fmt).strftime("%Y-%m")
+        except ValueError:
+            pass
+    return ""
+
 def norm_host(u):
     h = urllib.parse.urlparse(u).netloc.lower()
     return h[4:] if h.startswith("www.") else h

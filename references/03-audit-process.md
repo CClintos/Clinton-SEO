@@ -21,7 +21,7 @@ Deliver: a prioritised list (quick wins this week, one to four weeks, later), a 
 Check the Business Profile type first (storefront, service-area or hybrid: templates/business-profile.md). A service-area business (a mobile tradie) hides its address on purpose, so SAB profiles skip the map-embed check and the address-consistency check: never report "missing address" for one. Instead check the service areas and that the phone and name match the website. Score the profile with templates/gbp-scorecard.md.
 
 ## Running the crawl (scripts/crawl_audit.py)
-`python scripts/crawl_audit.py https://client.example.com.au --out crawl_out` crawls politely (0.5 s between requests; 429 and 503 retried with Retry-After), reads robots.txt with the crawler's own group, and finds pages through sitemap indexes (including .gz) as well as links. What each flag is for:
+`python scripts/crawl_audit.py https://client.example.com.au --out crawl_out` crawls politely (0.5 s between requests; 429 and 503 retried with Retry-After), reads robots.txt with the crawler's own group, and finds pages through sitemap indexes (including .gz) as well as links. If it says no pages could be read (exit 2), there is no audit yet: fix the address or access first, and never report it as a clean site. What each flag is for:
 | Need | Use |
 |---|---|
 | A prospect's site, before any agreement | `--prospect`: 1 request a second or slower, 200 page cap, normal pages only. Nothing else without the owner's go-ahead |

@@ -8,7 +8,7 @@ Writes <out>/crawl.csv (one row per URL) and <out>/links.csv (src,dst,anchor), p
 What it does
 - robots.txt is checked with RFC 9309 rules against this crawler's own user agent (a named group replaces *). Sitemaps come from robots.txt
   "Sitemap:" lines, /sitemap.xml and /sitemap_index.xml, including sitemap indexes and .gz files, so pages nothing links to are still found.
-- Redirects are walked hop by hop: chain, loops, redirect to the home page. Each row has response milliseconds, click depth, the resolved
+- Redirects are walked hop by hop: chain, loops (the same address twice), redirect to the home page. Each row has response milliseconds, click depth, the resolved
   canonical (self, other or cross-host) and the hreflang count.
 - URLs are normalised (lower-case host, fragment and tracking parameters removed). Query-string URLs are counted, not crawled, unless listed
   in a sitemap. Calendar and facet traps are capped per URL pattern (--max-per-pattern).
@@ -23,7 +23,8 @@ What it does
   (title, canonical, H1, links, words, forms). Skipped cleanly when no browser exists. A raw page with under 50 words or no links is warned.
 - --topic-check: groups pages by first folder and flags sections whose titles do not match the site's main topic, spam vocabulary and language
   mismatches (hacked or abused sections, see references/20). Candidates only: a human decides.
-- --resume continues a stopped crawl in the same --out folder."""
+- --resume continues a stopped crawl in the same --out folder.
+Exit 0 when at least one page was read, 2 when none could be (no findings are printed, because an unread site is not a clean one)."""
 import sys, os, re, csv, time, argparse, collections, shutil, subprocess, urllib.parse
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from _common import fetch_bytes, parse, decode_bytes, norm_host, UA
@@ -98,7 +99,7 @@ class Crawler:
 
     def get(self, url):
         """Follow redirects by hand. Returns dict(chain=[(status, url)], final=url, status, body_bytes, hdr, ms, loop)."""
-        chain, cur, seen, loop = [], url, {key(url)}, False
+        chain, cur, seen, loop = [], url, {norm(url)}, False     # whole addresses: http to https, www and a final slash are not loops
         total = 0
         for _ in range(8):
             st, body, hdr, ms = self.request(cur)
@@ -107,10 +108,10 @@ class Crawler:
             if 300 <= st < 400 and loc:
                 nxt = norm(urllib.parse.urljoin(cur, loc))
                 chain.append((st, nxt))
-                if key(nxt) in seen:
+                if nxt in seen:
                     loop = True
                     return {"chain": chain, "final": nxt, "status": st, "body": b"", "hdr": hdr, "ms": total, "loop": loop}
-                seen.add(key(nxt)); cur = nxt
+                seen.add(nxt); cur = nxt
                 continue
             return {"chain": chain, "final": cur, "status": st, "body": body, "hdr": hdr, "ms": total, "loop": loop}
         return {"chain": chain, "final": cur, "status": 0, "body": b"", "hdr": {}, "ms": total, "loop": True}
@@ -127,7 +128,8 @@ def read_sitemaps(cr, root, robots_text, host):
         if sm in done:
             continue
         done.add(sm)
-        st, body, hdr, _ = cr.request(sm)
+        r = cr.get(sm)
+        st, body = r["status"], r["body"]
         if st != 200 or not body.strip():
             if sm in cands and len(cands) == 1 or st not in (404, 0):
                 problems.append(f"{sm} returned {st}")
@@ -303,7 +305,8 @@ def main():
     inc, exc = (re.compile(a.include) if a.include else None), (re.compile(a.exclude) if a.exclude else None)
     cr = Crawler(a)
     log(f"Crawling {root}" + ("  [prospect mode: 1 request a second or slower, 200 page cap, normal pages only]" if a.prospect else ""))
-    st0, rb, _, _ = cr.request(urllib.parse.urljoin(root, "/robots.txt"))
+    rb = cr.get(urllib.parse.urljoin(root, "/robots.txt"))      # RFC 9309: follow redirects
+    st0, rb = rb["status"], rb["body"]
     if st0 >= 500:
         print(f"error: robots.txt returned {st0}; under RFC 9309 that means do not crawl. Try again later.", file=sys.stderr); return 2
     robots_text = decode_bytes(rb, None) if st0 == 200 else ""
@@ -319,7 +322,7 @@ def main():
             rows = [{k: v for k, v in r.items()} for r in csv.DictReader(f)]
         for r in rows:
             seen.add(key(r["url"]))
-            for k in ("words", "h1_count", "depth", "ms", "raw_links", "forms", "tel_links", "hreflang", "title_len", "desc_len", "imgs_no_alt", "jsonld_blocks"):
+            for k in ("redirect_hops", "words", "h1_count", "depth", "ms", "raw_links", "forms", "tel_links", "hreflang", "title_len", "desc_len", "imgs_no_alt", "jsonld_blocks"):
                 if r.get(k, "") != "":
                     try: r[k] = int(float(r[k]))
                     except ValueError: pass
@@ -373,7 +376,7 @@ def main():
                 if (fp.path in ("", "/")) and urllib.parse.urlparse(u).path not in ("", "/") and norm_host(final) == host:
                     src_row["redirect_to_home"] = "yes"
                 rows.append(src_row)
-                if resp["loop"] or norm_host(final) != host or key(final) in seen or not in_scope(final):
+                if resp["loop"] or norm_host(final) != host or (key(final) in seen and key(final) != k) or not in_scope(final):
                     continue
                 seen.add(key(final))
             else:
@@ -408,6 +411,8 @@ def main():
         w = csv.DictWriter(f, cols, extrasaction="ignore"); w.writeheader(); w.writerows(rows)
     with open(links_path, "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f); w.writerow(["src", "dst", "anchor"]); w.writerows(links)
+    if not any(r.get("status") == 200 and r.get("title") is not None for r in rows):
+        print(f"error: no pages could be read, so there are no findings: {why_unread(rows, host)}", file=sys.stderr); return 2
     report(rows, links, host, sm_urls, sm_read, sm_idx, sm_problems, sm_keys, qcount, qvariants, traps, a, cap, stopped_at_cap, extract, groups)
     if a.rendered and not a.prospect:
         rendered_diff(cr, rows, a.browser)
@@ -418,6 +423,25 @@ def main():
     return 0
 
 
+def why_unread(rows, host):
+    """One plain reason nothing was read, from the first URL tried (the start page)."""
+    if not rows:
+        return "no address matched --include or --exclude."
+    r = rows[0]
+    if r.get("status") == "blocked_by_robots":
+        return "robots.txt does not allow this crawler. Ask the site owner before going further."
+    if "(LOOP)" in (r.get("redirect_chain") or ""):
+        return f"{r['url']} redirects in a loop ({r['redirect_chain']})."
+    if r.get("final_url") and norm_host(r["final_url"]) != host:
+        return f"{r['url']} redirects to {r['final_url']}. If that is the right site, run this again with that address."
+    last = next((x for x in rows if not x.get("redirect_hops")), r)
+    if not last.get("status"):
+        return f"no response from {last['url']}. Check the address and that the site is up."
+    if last["status"] == 200:
+        return f"{last['url']} is not an HTML page."
+    return f"{last['url']} returned {last['status']}" + (". The site may be blocking automated visits: ask its owner or host to allow this crawler." if last["status"] in (401, 403, 429, 503) else ".")
+
+
 def report(rows, links, host, sm_urls, sm_read, sm_idx, sm_problems, sm_keys, qcount, qvariants, traps, a, cap, stopped, extract, groups):
     html = [r for r in rows if r.get("status") == 200 and r.get("title") is not None]
     redirects = [r for r in rows if r.get("redirect_hops")]
@@ -425,6 +449,9 @@ def report(rows, links, host, sm_urls, sm_read, sm_idx, sm_problems, sm_keys, qc
     log(f"Sitemaps: {sm_read} file(s) read" + (f" ({sm_idx} index)" if sm_idx else "") + f", {len(sm_urls)} URL(s) listed on this host" + (". " + "; ".join(sm_problems) if sm_problems else ""))
     if not sm_urls:
         log("  No sitemap found or it was empty (robots.txt Sitemap: lines, /sitemap.xml and /sitemap_index.xml were tried).")
+    unread = [r for r in rows if r.get("status") in (0, 401, 403, 429) or (isinstance(r.get("status"), int) and r["status"] >= 500)]
+    if unread:
+        log(f"WARNING: {len(unread)} of {len([r for r in rows if not r.get('redirect_hops')])} page(s) could not be read (blocked, or the server failed). The counts below leave them out.")
     # redirects
     chains = [r for r in redirects if r["redirect_hops"] >= 2]
     loops = [r for r in redirects if "(LOOP)" in r.get("redirect_chain", "")]
