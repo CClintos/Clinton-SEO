@@ -11,10 +11,11 @@ address columns are replaced by a short one-way hash (same person, same code), f
 message, comments) are dropped, and emails and phone numbers are masked in every other cell. Check the
 output before sharing: redaction cannot catch everything.
 Register columns: date,channel,landing_page,type,status,qualified,won,value,how_heard,notes (qualified/won: yes/no/blank)
+Dates: YYYY-MM-DD, or day first as Excel in Australia saves them (3/12/2026). With --month, rows whose date cannot be read are counted in a warning.
 Keep personal details OUT of the register; use a lead ID or initials."""
 import sys, os, re, csv, hashlib, argparse, collections
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from _common import read_csv, num
+from _common import read_csv, num, month_key
 
 PII_COL = re.compile(r"(^|_)(name|first|last|surname|email|e-mail|phone|mobile|tel|contact|address|street)($|_)", re.I)
 FREE_COL = re.compile(r"^(notes?|message|comments?|enquiry_text|details|description)$", re.I)
@@ -59,6 +60,16 @@ def is_spam(r):
     return cell(r, "status") == "spam" or yes(r.get("spam")) or (cell(r, "status") == "disqualified" and "spam" in cell(r, "lost_reason"))
 
 
+def undated(rows):
+    """Row numbers (as Excel shows them) of leads whose date cannot be read. Empty rows and spam are not leads."""
+    return [i for i, r in enumerate(rows, 2) if any(str(v or "").strip() for v in r.values()) and not month_key(r.get("date")) and not is_spam(r)]
+
+
+def undated_warning(lines):
+    shown = ", ".join(map(str, lines[:10])) + (", ..." if len(lines) > 10 else "")
+    return f"WARNING: {len(lines)} lead(s) have no date this script can read (rows {shown}), so they are not in any month. Use YYYY-MM-DD or day first, then run this again."
+
+
 def is_ai(r):
     return bool(AI.search(cell(r, "channel").replace("_", " ")) or AI.search(cell(r, "how_heard")))
 
@@ -88,7 +99,10 @@ def main():
     if a.redact:
         redact(a.csv, a.redact)
         return 0
-    everything = [r for r in read_csv(a.csv) if (not a.month or (r.get("date") or "").startswith(a.month))]
+    register = read_csv(a.csv)
+    everything = [r for r in register if not a.month or month_key(r.get("date")) == a.month]
+    lost = undated(register) if a.month else []
+    if lost: print(undated_warning(lost))
     rows = [r for r in everything if not is_spam(r)]
     spam = len(everything) - len(rows)
     n, q, w, v = summ(rows)

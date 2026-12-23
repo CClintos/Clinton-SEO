@@ -8,11 +8,12 @@ same month last year, including months Search Console no longer keeps (16 month 
 --ga4 is a CSV with columns month,organic_sessions. --gbp is a Business Profile performance CSV.
 --notes is JSON with any of: summary_why, work, working, maps_ai, next_steps, needed (text or list of lines).
 Writes the report and, beside it, an SVG chart. A missing figure says "no data", never zero.
+Register dates can be YYYY-MM-DD or day first (3/12/2026). Leads with a date it cannot read are listed in a warning and in the caveats.
 Check the draft before it goes to the client. Exit 0 written, 2 unusable input."""
 import os, sys, re, csv, json, argparse, datetime
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from _common import read_csv, read_text_any, num, pick
-from lead_report import summ, is_spam, is_ai, money, cell
+from _common import read_csv, read_text_any, num, pick, month_key
+from lead_report import summ, is_spam, is_ai, money, cell, undated, undated_warning
 from gbp_report import load_csv
 
 TEMPLATE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "templates", "client-monthly-report.md")
@@ -98,15 +99,15 @@ def main():
         register = read_csv(a.register)
         notes = json.loads(read_text_any(a.notes)) if a.notes else {}
         gbp = load_csv(a.gbp, a.month) if a.gbp else {}
-        ga4 = {pick(r, "month"): num(pick(r, "organic_sessions")) for r in read_csv(a.ga4)} if a.ga4 else {}
+        ga4 = {month_key(pick(r, "month")): num(pick(r, "organic_sessions")) for r in read_csv(a.ga4)} if a.ga4 else {}
     except (OSError, ValueError) as e:
         print("error:", e, file=sys.stderr); return 2
     folder = os.path.join(a.gsc_archive, a.site) if a.gsc_archive else None
     periods = [a.month, shift(a.month, -1), shift(a.month, -12)]
-    first = min((r.get("date") or "")[:7] for r in register if (r.get("date") or "")[:7]) if any(r.get("date") for r in register) else ""
+    first = min((m for m in (month_key(r.get("date")) for r in register) if m), default="")
 
     def leads(month):
-        rows = [r for r in register if (r.get("date") or "").startswith(month) and not is_spam(r)]
+        rows = [r for r in register if month_key(r.get("date")) == month and not is_spam(r)]
         if not rows and (not first or month < first):
             return None
         return rows
@@ -145,13 +146,17 @@ def main():
     fields["needed"] = bullets(notes.get("needed"), "Please update qualified and won for this month's enquiries.")
     used = ["lead register"] + (["Search Console archive"] if folder else []) + (["GA4 export"] if a.ga4 else []) + (["Business Profile export"] if a.gbp else [])
     fields["sources"] = ", ".join(used)
-    spam = sum(1 for r in register if (r.get("date") or "").startswith(a.month) and is_spam(r))
+    spam = sum(1 for r in register if month_key(r.get("date")) == a.month and is_spam(r))
     unknown = sum(1 for r in now if cell(r, "channel") in ("", "unknown"))
     caveats = ["Website figures miss visitors who decline the consent banner or block analytics.",
                "Visits from AI apps often show as Direct, so the AI figure is likely low.",
                f"Spam left out of the enquiry count: {spam}.",
                "Business Profile calls are button clicks, not answered calls.",
                "Small numbers move a lot from month to month."]
+    lost = undated(register)
+    if lost:
+        print(undated_warning(lost), file=sys.stderr)
+        caveats.append(f"{len(lost)} enquir{'y has' if len(lost) == 1 else 'ies have'} no readable date and {'is' if len(lost) == 1 else 'are'} not counted.")
     if unknown:
         caveats.append(f"{unknown} enquiries have no recorded source.")
     fields["caveats"] = "\n".join(f"- {c}" for c in caveats)

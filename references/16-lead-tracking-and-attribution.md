@@ -17,7 +17,7 @@ GA4 has recommended lead lifecycle events: generate_lead, qualify_lead, close_co
 - GA4 events for form success and tel: taps, tested in DebugView. Each form gets its own id and a data attribute naming the page.
 - Search Console linked to GA4. Google Business Profile calls and direction requests noted monthly.
 - Add "How did you hear about us?" to every form and to the phone script. Free and often more honest than analytics.
-- A lead register: templates/lead-register.csv (a Google Sheet or Excel file is enough). Columns: date, channel, landing page, type, status, qualified, won, value, quote value (AUD), lost reason, how heard, notes. No personal details and no credentials in the register or in this repository.
+- A lead register: templates/lead-register.csv (a Google Sheet or Excel file is enough; save it as CSV for the report scripts, which read 2026-12-03 and 3/12/2026). Columns: date, channel, landing page, type, status, qualified, won, value, quote value (AUD), lost reason, how heard, notes. No personal details and no credentials in the register or in this repository.
 - The owner or office updates qualified and won within the month. Agree who and when at intake.
 
 ## Reporting

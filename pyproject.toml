@@ -2,7 +2,7 @@
 
 [project]
 name = "clinton-seo"
-version = "3.5.0"
+version = "3.5.1"
 description = "Organic growth and lead generation skill for small and medium business websites, with free tools first."
 readme = "README.md"
 requires-python = ">=3.10"
