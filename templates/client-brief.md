@@ -1,6 +1,6 @@
 # Client brief: CLIENT NAME (client code: ABC)
 
-Keep this file in the client's working folder, OUTSIDE the skill repo (see README, "Client working folders"). Read it at the start of every session; add a dated history entry after every task. Never commit it.
+Keep this file in the client's working folder, OUTSIDE the skill repo (see references/21, "Client working folders"). Read it at the start of every session; add a dated history entry after every task. Never commit it.
 
 ## First-run intake (5 questions; ask these before anything else)
 1. What does the business sell, to whom, and which jobs or products make the most money?

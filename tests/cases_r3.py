@@ -109,31 +109,14 @@ def r3_readme_links_resolve():
 def r3_readme_required_content():
     text = _readme()
     assert "https://github.com/CClintos/Clinton-SEO/actions/workflows/tests.yml/badge.svg" in text
-    for need in ("Quick start: MSP", "Quick start: business owner", "Quick start: contributor", "| Job | Free (default) | Paid, optional |",
-                 "tests/test_scripts.py", "tests/cases_*.py", "scripts/doctor.py", "docs/archive/roadmap-2026.md"):
+    for need in ("## What it does", "## What it won't do", "## Install", "## Use", "scripts/doctor.py", "Python 3.10", "Never commit client data",
+                 "(references/02-free-tool-stack.md)", "(references/31-paid-tools-and-trials.md)", "(CONTRIBUTING.md)", "(SECURITY.md)", "[MIT](LICENSE)",
+                 "(THIRD_PARTY_NOTICES.md)"):
         assert need in text, f"README lacks {need!r}"
-    assert text.index("## Renamed in v2.2") > text.index("## Roadmap"), "the rename note belongs at the bottom"
-    assert "[LICENSE](LICENSE): MIT" in text
 
 
 @test
-def r3_readme_table_matches_references():
-    refs = "".join((ROOT / "references" / f).read_text(encoding="utf-8") for f in ("02-free-tool-stack.md", "31-paid-tools-and-trials.md"))
-    rows = [l for l in _readme().splitlines() if l.startswith("| ") and not l.startswith("| Job ")]
-    assert len(rows) >= 6
-    for row in rows:
-        paid = row.split("|")[3].strip()
-        name = re.split(r",| \(", paid)[0]
-        for word in ("licence", "call tracking", "pay as you go", "Local Rank Tracker", "Core"):
-            name = name.replace(word, "").strip()
-        assert name in refs, f"paid tool not in references: {name}"
-    # Each figure as the README writes it, and as the reference writes it.
-    figures = (("USD 129", "USD 129"), ("AUD 25 to 45", "AUD 25-45"), ("GBP 199", "GBP 199"), ("USD 14 a month on annual", "14/mo annual"),
-               ("USD 0.05 a credit", "0.05 per credit"), ("USD 50 minimum", "USD 50 minimum"), ("USD 100, unverified", "USD 100 minimum (unverified)"),
-               ("USD 84 a year", "USD 84/yr"), ("EUR 29", "EUR 29"), ("250 searches a month", "250 searches a month"),
-               ("500 URLs", "500 URLs"), ("1,000 rows", "1,000 rows"), ("credits (100)", "100 credits"),
-               ("1K backlinks", "1K backlinks"), ("over about 40%", "over about 40%"))
-    table = "\n".join(rows)
-    for shown, source in figures:
-        assert shown in table, f"README table no longer says {shown!r}"
-        assert source in refs, f"reference no longer says {source!r}: update the README table"
+def r3_readme_stays_short_and_has_no_prices():
+    text = _readme()
+    assert len(text.split()) <= 750, f"README is {len(text.split())} words: put detail in references/"
+    assert not re.search(r"\b(USD|AUD|GBP|EUR)\b|\$\s?\d", text), "prices go stale: keep them in references/31"

@@ -6,6 +6,17 @@
 3. Append a dated history entry: `YYYY-MM-DD | what changed | metric before -> after (or baseline) | source file`. Save exports under exports/ or snapshots/ with the date in the file name, so "why did X happen" can be answered later.
 New client: copy templates/client-brief.md and ask its 5 first-run questions first.
 
+## Client working folders
+One folder per client, outside this repository (for example Documents/SEO-clients/ABC). Never commit client data; .gitignore blocks clients/, exports/, *.client.* and *.env as a backstop.
+```
+client-brief.md            from templates/client-brief.md: facts, approvals, plan, history log
+locations/ABC-01.md        from templates/location-brief.md (multi-location)
+registers/                 leads, listings, opportunities, access, decisions, change log
+exports/                   raw GSC, GA4, Clarity, Semrush exports (dated file names)
+snapshots/gsc/  snapshots/gbp/   monthly saves so history outlives the Search Console window
+reports/YYYY-MM/           what the client was sent
+```
+
 ## Adaptive loop (run monthly, light version weekly)
 1. Collect latest data: GSC export, GA4 or Clarity, lead register, GBP numbers, crawl (scripts/crawl_audit.py), AI visibility prompts (references/12).
 2. Find the biggest constraint on leads, in this order:
